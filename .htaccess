@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /adivasi/
+
+    # Prevent directory listing
+    Options -Indexes
+
+    # Protect sensitive files
+    <FilesMatch "^\.(env|git|editorconfig|json|lock|xml|sql)">
+        Require all denied
+    </FilesMatch>
+
+    # Redirect root directory to public/
+    RewriteRule ^$ public/ [L,R=301]
+
+    # Route all requests to public folder
+    RewriteCond %{REQUEST_URI} !^/adivasi/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
