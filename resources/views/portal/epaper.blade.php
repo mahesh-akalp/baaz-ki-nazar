@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', 'E-paper | Adivasi Samachar')
+@section('title', 'E-paper | Baaz ki Nazar')
 
 @section('content')
     <section class="empty-state" style="max-width:760px;margin:40px auto;text-align:center;padding:48px 24px">

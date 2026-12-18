@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', $author->name.' | Adivasi Samachar')
+@section('title', $author->name.' | Baaz ki Nazar')
 
 @section('content')
     <section style="display:flex;align-items:center;gap:20px;background:var(--card-bg);border:1px solid var(--border-color);padding:24px;margin-bottom:24px">

@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', \App\Helpers\PortalLang::t('search_button').' | Adivasi Samachar')
+@section('title', \App\Helpers\PortalLang::t('search_button').' | Baaz ki Nazar')
 
 @push('head')
 <style>

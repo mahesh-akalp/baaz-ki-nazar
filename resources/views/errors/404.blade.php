@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', 'Page not found | Adivasi Samachar')
+@section('title', 'Page not found | Baaz ki Nazar')
 
 @section('content')
     <section class="empty-state" style="max-width:720px;margin:50px auto;text-align:center;padding:48px 24px">

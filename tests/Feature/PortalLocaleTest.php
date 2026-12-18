@@ -32,7 +32,7 @@ class PortalLocaleTest extends TestCase
         $enResponse->assertSessionHas('app_locale', 'en');
         $enResponse->assertViewHas('currentLang', 'en');
         $enResponse->assertSee('lang="en"', false);
-        $enResponse->assertSee('ADIVASI SAMACHAR');
+        $enResponse->assertSee('BAAZ KI NAZAR');
 
         $hiResponse = $this->withSession(['portal_lang' => 'en', 'app_locale' => 'en'])->get('/?lang=hi');
         $hiResponse->assertStatus(200);
@@ -75,7 +75,7 @@ class PortalLocaleTest extends TestCase
 
     public function test_adivasi_samachar_branding_and_no_dalit_copy_leaks(): void
     {
-        $this->assertSame('ADIVASI SAMACHAR', PortalLang::t('brand_name', 'en'));
+        $this->assertSame('BAAZ KI NAZAR', PortalLang::t('brand_name', 'en'));
         $this->assertSame('आदिवासी समाचार', PortalLang::t('brand_name', 'hi'));
 
         $enResponse = $this->get('/?lang=en');

@@ -1848,7 +1848,7 @@ if (audioBtn) {
         if (pageLang === 'hi') {
             textToSpeak = `आदिवासी समाचार मुख्य समाचार। ${title}। ${summary}`;
         } else {
-            textToSpeak = `Adivasi Samachar Morning Intelligence. Today's Lead Story: ${title}. ${summary}`;
+            textToSpeak = `Baaz ki Nazar Morning Intelligence. Today's Lead Story: ${title}. ${summary}`;
         }
 
         if (window.showToast) window.showToast('Generating neural audio dispatch...', 'info');

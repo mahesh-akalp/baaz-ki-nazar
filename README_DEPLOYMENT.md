@@ -1,6 +1,6 @@
-# Adivasi Samachar - Complete Project Setup & Hosting Guide
+# Baaz ki Nazar - Complete Project Setup & Hosting Guide
 
-This package contains the complete, standalone codebase and database for **Adivasi Samachar** (Portal, Admin CMS, and API). It is pre-configured so that you can simply copy and paste the entire directory to your hosting server (Hostinger, cPanel, VPS, or local XAMPP) and run it immediately.
+This package contains the complete, standalone codebase and database for **Baaz ki Nazar** (Portal, Admin CMS, and API). It is pre-configured so that you can simply copy and paste the entire directory to your hosting server (Hostinger, cPanel, VPS, or local XAMPP) and run it immediately.
 
 ---
 
@@ -19,7 +19,7 @@ This package contains the complete, standalone codebase and database for **Adiva
 ### Step 3: Configure `.env`
 Open or edit the **`.env`** file in `public_html` and set your live database credentials:
 ```env
-APP_NAME="Adivasi Samachar"
+APP_NAME="Baaz ki Nazar"
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://yourdomain.com

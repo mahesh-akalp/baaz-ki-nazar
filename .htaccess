@@ -1,6 +1,6 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /adivasi/
+    RewriteBase /baaz-ki-nazar/
 
     # Prevent directory listing
     Options -Indexes
@@ -14,6 +14,6 @@
     RewriteRule ^$ public/ [L,R=301]
 
     # Route all requests to public folder
-    RewriteCond %{REQUEST_URI} !^/adivasi/public/
+    RewriteCond %{REQUEST_URI} !^/baaz-ki-nazar/public/
     RewriteRule ^(.*)$ public/$1 [L,QSA]
 </IfModule>

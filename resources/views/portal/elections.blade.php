@@ -1,7 +1,7 @@
 @extends('layouts.portal')
 
-@section('title', 'General Elections 2026: Live Seat Tally & Battleground Tracker | Adivasi Samachar')
-@section('description', 'Live seat tally, party standings, declared results, VIP candidate races, and verified election coverage from Adivasi Samachar.')
+@section('title', 'General Elections 2026: Live Seat Tally & Battleground Tracker | Baaz ki Nazar')
+@section('description', 'Live seat tally, party standings, declared results, VIP candidate races, and verified election coverage from Baaz ki Nazar.')
 
 @push('head')
 <style>

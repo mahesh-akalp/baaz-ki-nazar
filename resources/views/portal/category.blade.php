@@ -1,7 +1,7 @@
 @extends('layouts.portal')
 
-@section('title', ($category->display_name.' | '.\App\Helpers\PortalLang::t('nav_home')).' | Adivasi Samachar')
-@section('description', 'Read the latest '.$category->display_name.' news, reports, updates and in-depth analysis on Adivasi Samachar.')
+@section('title', ($category->display_name.' | '.\App\Helpers\PortalLang::t('nav_home')).' | Baaz ki Nazar')
+@section('description', 'Read the latest '.$category->display_name.' news, reports, updates and in-depth analysis on Baaz ki Nazar.')
 
 @push('head')
 <style>

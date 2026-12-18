@@ -1,7 +1,7 @@
 @extends('layouts.portal')
 
 @section('title', 'Fact Check Desk | Debunking Rumors & Verified Reports')
-@section('description', 'Verified investigative fact checks, truth ratings, source verification, and disinformation analysis by Adivasi Samachar.')
+@section('description', 'Verified investigative fact checks, truth ratings, source verification, and disinformation analysis by Baaz ki Nazar.')
 
 @section('content')
 

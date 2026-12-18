@@ -1,5 +1,5 @@
 """
-Indic NLP Processing Module for Adivasi Samachar
+Indic NLP Processing Module for Baaz ki Nazar
 Provides safe, non-invasive Indic text normalization and sentence splitting.
 """
 import re

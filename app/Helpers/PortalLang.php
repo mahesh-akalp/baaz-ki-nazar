@@ -155,7 +155,7 @@ class PortalLang
             'more_breaking_headlines' => 'MORE BREAKING HEADLINES',
             'today' => 'Today',
             'recent' => 'Recent',
-            'adivasi_news_badge' => 'ADIVASI NEWS',
+            'baaz_ki_nazar_news_badge' => 'BAAZ KI NAZAR NEWS',
             'viral_velocity' => '🔥 VIRAL VELOCITY',
             'viral_rank_one' => '🔥 #01 VIRAL',
             'editorial_wire' => 'EDITORIAL WIRE',
@@ -586,8 +586,8 @@ class PortalLang
             'hi' => 'विश्व',
             'gu' => 'વિશ્વ',
         ],
-        'adivasi-news' => [
-            'en' => 'Adivasi News',
+        'baaz-ki-nazar-news' => [
+            'en' => 'Baaz ki Nazar News',
             'hi' => 'बाज़ की नज़र',
             'gu' => 'બાજની નજર',
         ],

@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', \App\Helpers\PortalLang::t('sports_hero_title').' | Adivasi Samachar')
+@section('title', \App\Helpers\PortalLang::t('sports_hero_title').' | Baaz ki Nazar')
 @section('description', \App\Helpers\PortalLang::t('sports_hero_desc'))
 
 @push('head')

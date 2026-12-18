@@ -1,6 +1,6 @@
 @extends('layouts.portal')
 
-@section('title', 'Video News | Adivasi Samachar')
+@section('title', 'Video News | Baaz ki Nazar')
 
 @section('content')
     <div class="section-head"><h1>Video news</h1></div>

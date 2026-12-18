@@ -401,7 +401,7 @@ class PublicController extends Controller
 
             if ($item->publish_date && $item->publish_date->diffInDays(now()) <= 2) {
                 $xml .= '<news:news>';
-                $xml .= '<news:publication><news:name>Adivasi Samachar</news:name><news:language>' . htmlspecialchars($item->language ?? config('app.locale', 'hi')) . '</news:language></news:publication>';
+                $xml .= '<news:publication><news:name>Baaz ki Nazar</news:name><news:language>' . htmlspecialchars($item->language ?? config('app.locale', 'hi')) . '</news:language></news:publication>';
                 $xml .= '<news:publication_date>' . $item->publish_date->toAtomString() . '</news:publication_date>';
                 $xml .= '<news:title>' . htmlspecialchars($item->title) . '</news:title>';
                 if ($item->meta_keywords) {

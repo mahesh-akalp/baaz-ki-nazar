@@ -1,12 +1,12 @@
 @extends('layouts.portal')
 
-@section('title', 'Staff Login | Adivasi Samachar')
+@section('title', 'Staff Login | Baaz ki Nazar')
 
 @section('content')
     <div style="max-width: 440px; margin: 40px auto; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 36px 30px; box-shadow: var(--shadow-md);">
         <div style="text-align: center; margin-bottom: 28px;">
             <div style="font-family:'Playfair Display', serif; font-size:24px; font-weight:900; color:var(--brand-color); text-transform:uppercase;">
-                Adivasi Samachar
+                Baaz ki Nazar
             </div>
             <h2 style="font-size: 20px; font-weight: 800; color: var(--text-main); margin-top: 6px;">
                 Editorial & Staff Login
