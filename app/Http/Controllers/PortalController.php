@@ -175,20 +175,39 @@ class PortalController extends Controller
     {
         $language = $this->resolveLocale($request);
         $category = Category::where('slug', $slug)->where('is_active', true)->firstOrFail();
-        
-        $hasCategoryLang = News::published()
-            ->where('category_id', $category->id)
-            ->where('language', $language)
-            ->exists();
 
-        $news = News::published()->where('category_id', $category->id)
+        // Optional division filter: ?sub=madhya-pradesh-bhopal
+        $subCategory = null;
+        if ($request->filled('sub')) {
+            $subCategory = \App\Models\SubCategory::where('category_id', $category->id)
+                ->where('slug', $request->query('sub'))
+                ->where('is_active', true)
+                ->firstOrFail();
+        }
+
+        // Base query: this category, narrowed to the division when one is selected
+        $base = News::published()
+            ->where('category_id', $category->id)
+            ->when($subCategory, function ($q) use ($subCategory) {
+                $q->where(function ($qq) use ($subCategory) {
+                    $qq->where('sub_category_id', $subCategory->id)
+                    ->orWhereJsonContains('sub_category_ids', $subCategory->id);
+                });
+            });
+
+        // Language fallback now checks inside the selected division too
+        $hasCategoryLang = (clone $base)->where('language', $language)->exists();
+
+        $news = (clone $base)
             ->when($hasCategoryLang, fn ($q) => $q->where('language', $language))
             ->with(['category', 'author'])
             ->latest('publish_date')
-            ->paginate(12);
+            ->paginate(12)
+            ->withQueryString();
 
         return view('portal.category', [
             'category' => $category,
+            'subCategory' => $subCategory,
             'news' => $news,
             'language' => $language,
             'categories' => Category::where('is_active', true)->orderBy('order_index')->get(),
