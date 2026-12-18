@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Role;
-use App\Models\Permission;
 use App\Models\Category;
 use App\Models\SubCategory;
 use App\Models\Tag;
@@ -23,6 +22,10 @@ use App\Models\ElectionResult;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * DEMO seeder for local development only (fake articles, comments, demo users).
+ * For the live server use: php artisan db:seed --class=ProductionSeeder --force
+ */
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -34,55 +37,9 @@ class DatabaseSeeder extends Seeder
             throw new \RuntimeException('The demo DatabaseSeeder is disabled in production.');
         }
 
-        // 1. Seed Permissions
-        $permissions = [
-            ['name' => 'Create News', 'slug' => 'create_news', 'description' => 'Create new news articles'],
-            ['name' => 'Edit News', 'slug' => 'edit_news', 'description' => 'Edit existing news articles'],
-            ['name' => 'Delete News', 'slug' => 'delete_news', 'description' => 'Delete news articles'],
-            ['name' => 'Publish News', 'slug' => 'publish_news', 'description' => 'Approve and publish news articles'],
-            ['name' => 'Manage Categories', 'slug' => 'manage_categories', 'description' => 'Manage categories and sub-categories'],
-            ['name' => 'Manage Tags', 'slug' => 'manage_tags', 'description' => 'Manage news tags'],
-            ['name' => 'Manage Users', 'slug' => 'manage_users', 'description' => 'Add, edit, delete users and authors'],
-            ['name' => 'Manage Ads', 'slug' => 'manage_ads', 'description' => 'Configure and schedule ads'],
-            ['name' => 'Manage SEO', 'slug' => 'manage_seo', 'description' => 'Configure global and page SEO settings'],
-            ['name' => 'View Analytics', 'slug' => 'view_analytics', 'description' => 'Access system traffic and report dashboard'],
-        ];
-
-        $permissionInstances = [];
-        foreach ($permissions as $p) {
-            $permissionInstances[$p['slug']] = Permission::create($p);
-        }
-
-        // 2. Seed Roles and Mappings
-        $roles = [
-            'super_admin' => ['name' => 'Super Admin', 'desc' => 'Full administrative access', 'permissions' => array_keys($permissionInstances)],
-            'admin' => ['name' => 'Admin', 'desc' => 'General administrative access', 'permissions' => ['create_news', 'edit_news', 'delete_news', 'publish_news', 'manage_categories', 'manage_tags', 'manage_ads', 'manage_seo', 'view_analytics']],
-            'editor' => ['name' => 'Editor', 'desc' => 'Review and publish content', 'permissions' => ['create_news', 'edit_news', 'delete_news', 'publish_news', 'manage_categories', 'manage_tags', 'view_analytics']],
-            'sub_editor' => ['name' => 'Sub Editor', 'desc' => 'Draft and edit content', 'permissions' => ['create_news', 'edit_news', 'manage_tags']],
-            'reporter' => ['name' => 'Reporter', 'desc' => 'Submit field reports', 'permissions' => ['create_news', 'edit_news']],
-            'content_writer' => ['name' => 'Content Writer', 'desc' => 'Write news articles', 'permissions' => ['create_news']],
-            'seo_manager' => ['name' => 'SEO Manager', 'desc' => 'Manage SEO metadata & keywords', 'permissions' => ['manage_seo', 'view_analytics']],
-            'advertisement_manager' => ['name' => 'Advertisement Manager', 'desc' => 'Manage banner/script ads', 'permissions' => ['manage_ads', 'view_analytics']],
-            'moderator' => ['name' => 'Moderator', 'desc' => 'Approve comments', 'permissions' => ['view_analytics']],
-            'guest_author' => ['name' => 'Guest Author', 'desc' => 'External contributor', 'permissions' => ['create_news']]
-        ];
-
-        $roleInstances = [];
-        foreach ($roles as $key => $r) {
-            $roleObj = Role::create([
-                'name' => $r['name'],
-                'slug' => $key,
-                'description' => $r['desc']
-            ]);
-            $roleInstances[$key] = $roleObj;
-
-            // Map permissions to role
-            $pIds = [];
-            foreach ($r['permissions'] as $pSlug) {
-                $pIds[] = $permissionInstances[$pSlug]->id;
-            }
-            $roleObj->permissions()->attach($pIds);
-        }
+        // 1-2. Permissions, roles and role mappings
+        $this->call(CoreAccessSeeder::class);
+        $roleInstances = Role::all()->keyBy('slug');
 
         // 3. Seed Users & Mappings
         $userAccounts = [
@@ -143,55 +100,7 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. Seed Categories & Sub-Categories
-        $categoriesData = [
-            ['name' => 'Politics', 'slug' => 'politics', 'icon' => 'Landmark'],
-            ['name' => 'Business', 'slug' => 'business', 'icon' => 'Briefcase'],
-            ['name' => 'Technology', 'slug' => 'technology', 'icon' => 'Cpu'],
-            ['name' => 'Sports', 'slug' => 'sports', 'icon' => 'Trophy'],
-            ['name' => 'Entertainment', 'slug' => 'entertainment', 'icon' => 'Tv'],
-            ['name' => 'Health', 'slug' => 'health', 'icon' => 'HeartPulse'],
-            ['name' => 'Lifestyle', 'slug' => 'lifestyle', 'icon' => 'Smile'],
-            ['name' => 'World', 'slug' => 'world', 'icon' => 'Globe'],
-        ];
-
-        $subCategoriesData = [
-            'politics' => ['National', 'State Assembly', 'Elections', 'Foreign Policy'],
-            'business' => ['Markets', 'Startups', 'Economy', 'Corporate'],
-            'technology' => ['Gadgets', 'AI', 'Software', 'Cybersecurity'],
-            'sports' => ['Cricket', 'Football', 'Olympics', 'Tennis'],
-            'entertainment' => ['Bollywood', 'Hollywood', 'OTT', 'Music'],
-            'health' => ['Wellness', 'Medicine', 'Fitness', 'Nutrition'],
-            'lifestyle' => ['Travel', 'Fashion', 'Food', 'Automobile'],
-            'world' => ['Americas', 'Asia-Pacific', 'Europe', 'Middle East']
-        ];
-
-        foreach ($categoriesData as $idx => $cat) {
-            $category = Category::create([
-                'name' => $cat['name'],
-                'slug' => $cat['slug'],
-                'icon' => $cat['icon'],
-                'banner' => 'https://picsum.photos/seed/' . $cat['slug'] . '/800/200',
-                'meta_title' => $cat['name'] . ' News - Latest Updates & Coverage',
-                'meta_description' => 'Read top stories, news updates, analysis, and columns regarding ' . $cat['name'] . '.',
-                'seo_keywords' => $cat['name'] . ' news, latest ' . $cat['name'] . ' updates, global ' . $cat['name'],
-                'order_index' => $idx + 1,
-                'is_active' => true
-            ]);
-
-            if (isset($subCategoriesData[$cat['slug']])) {
-                foreach ($subCategoriesData[$cat['slug']] as $subName) {
-                    SubCategory::create([
-                        'category_id' => $category->id,
-                        'name' => $subName,
-                        'slug' => Str::slug($cat['slug'] . '-' . $subName),
-                        'meta_title' => $subName . ' ' . $cat['name'] . ' News',
-                        'meta_description' => 'Latest updates in ' . $subName . ' under the ' . $cat['name'] . ' category.',
-                        'seo_keywords' => $subName . ', ' . $cat['slug'],
-                        'is_active' => true
-                    ]);
-                }
-            }
-        }
+        $this->call(CategorySeeder::class);
 
         // 6. Seed Tags
         $tagsData = ['Breaking', 'Trending', 'Gadgets', 'IPL 2026', 'Stock Market', 'Artificial Intelligence', 'Elections 2026', 'Hollywood', 'Startup Funding', 'Climate Change'];
@@ -207,7 +116,6 @@ class DatabaseSeeder extends Seeder
 
         // Fetch objects for creating news
         $cats = Category::all();
-        $subs = SubCategory::all();
         $auths = Author::all();
         $reps = Reporter::all();
         $allTags = Tag::all();
@@ -234,7 +142,7 @@ class DatabaseSeeder extends Seeder
                 'subtitle' => 'Sensex crosses crucial milestones; Nifty hovers near peak',
                 'short' => 'Benchmark equity indices Sensex and Nifty hit fresh historic highs on Monday, led by heavy buying in financial, IT, and metal stocks.',
                 'content' => '<p>India\'s financial markets witnessed spectacular growth today as investor sentiments surged on positive global cues and clarity regarding domestic fiscal policies. The BSE Sensex gained over 1,200 points to close above its previous record high, while the NSE Nifty inched closer to landmark figures.</p><p>Market analysts attribute this rally to strong quarterly earnings from tech giants and increased foreign portfolio investment (FPI) inflows. Sectors like banking, automotive, and clean energy led the charge, while pharmaceutical shares stabilized. Investors are optimistic about growth projections released by major global credit rating agencies, which forecast robust growth for the next fiscal year.</p>',
-                'category_slug' => 'business',
+                'category_slug' => 'national-news',
                 'is_breaking' => false,
                 'is_featured' => true,
                 'is_trending' => true,
@@ -397,7 +305,7 @@ class DatabaseSeeder extends Seeder
                 'state' => $art['state'],
                 'country' => 'India',
                 'language' => $art['lang'],
-                'meta_title' => $art['title'] . ' | Adivasi Samachar',
+                'meta_title' => $art['title'] . ' | Baaz ki Nazar',
                 'meta_description' => $art['short'],
                 'meta_keywords' => $art['category_slug'] . ', news, india, breaking',
                 'canonical_url' => 'http://localhost/news/' . Str::slug($art['title']),
@@ -474,38 +382,14 @@ class DatabaseSeeder extends Seeder
 
         // 9. Seed Menus
         $menuItems = [
-            [
-                'label' => 'Home',
-                'url' => '/'
-            ],
-            [
-                'label' => 'Politics',
-                'url' => '/category/politics'
-            ],
-            [
-                'label' => 'Business',
-                'url' => '/category/business'
-            ],
-            [
-                'label' => 'Technology',
-                'url' => '/category/technology'
-            ],
-            [
-                'label' => 'Sports',
-                'url' => '/category/sports'
-            ],
-            [
-                'label' => 'Entertainment',
-                'url' => '/category/entertainment'
-            ],
-            [
-                'label' => 'Lifestyle',
-                'url' => '/category/lifestyle'
-            ],
-            [
-                'label' => 'World',
-                'url' => '/category/world'
-            ]
+            ['label' => 'Home', 'url' => '/'],
+            ['label' => 'Politics', 'url' => '/category/politics'],
+            ['label' => 'Jobs & Education', 'url' => '/category/jobs-education'],
+            ['label' => 'Technology', 'url' => '/category/technology'],
+            ['label' => 'Sports', 'url' => '/category/sports'],
+            ['label' => 'Entertainment', 'url' => '/category/entertainment'],
+            ['label' => 'Lifestyle', 'url' => '/category/lifestyle'],
+            ['label' => 'World', 'url' => '/category/world'],
         ];
 
         Menu::create(['name' => 'Header Menu', 'items' => $menuItems]);
@@ -513,10 +397,10 @@ class DatabaseSeeder extends Seeder
 
         // 10. Seed Static Pages
         $staticPages = [
-            ['title' => 'About Us', 'slug' => 'about-us', 'content' => '<h1>About Adivasi Samachar</h1><p>Adivasi Samachar is a leading enterprise-grade digital news portal committed to delivering verified, high-quality, and objective news from all over India and the world. Established in 2026, we aim to deliver real-time news with deep analyses and rich multi-media stories.</p>'],
+            ['title' => 'About Us', 'slug' => 'about-us', 'content' => '<h1>About Baaz ki Nazar</h1><p>Baaz ki Nazar is a leading enterprise-grade digital news portal committed to delivering verified, high-quality, and objective news from all over India and the world. Established in 2026, we aim to deliver real-time news with deep analyses and rich multi-media stories.</p>'],
             ['title' => 'Contact Us', 'slug' => 'contact-us', 'content' => '<h1>Contact Us</h1><p>For editorial queries, contact us at editor@news.com.</p><p>For advertisement inquiries, email ads@news.com.</p><p>Phone: +91 75660 43133</p>'],
-            ['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'content' => '<h1>Privacy Policy</h1><p>Your privacy is important to us. Adivasi Samachar respects all user privacy regulations and ensures safe handling of personal data under applicable cybersecurity laws.</p>'],
-            ['title' => 'Terms & Conditions', 'slug' => 'terms-conditions', 'content' => '<h1>Terms & Conditions</h1><p>By accessing Adivasi Samachar, you agree to comply with our conditions of service, copyright notices, and code of conduct.</p>'],
+            ['title' => 'Privacy Policy', 'slug' => 'privacy-policy', 'content' => '<h1>Privacy Policy</h1><p>Your privacy is important to us. Baaz ki Nazar respects all user privacy regulations and ensures safe handling of personal data under applicable cybersecurity laws.</p>'],
+            ['title' => 'Terms & Conditions', 'slug' => 'terms-conditions', 'content' => '<h1>Terms & Conditions</h1><p>By accessing Baaz ki Nazar, you agree to comply with our conditions of service, copyright notices, and code of conduct.</p>'],
             ['title' => 'Disclaimer', 'slug' => 'disclaimer', 'content' => '<h1>Disclaimer</h1><p>All news articles and columns represent the investigative reporting and opinions of respective authors and journalists.</p>'],
             ['title' => 'Advertise With Us', 'slug' => 'advertise-with-us', 'content' => '<h1>Advertise With Us</h1><p>Get in touch with our marketing team to display your brands to millions of daily readers across multiple regions.</p>']
         ];
@@ -533,18 +417,16 @@ class DatabaseSeeder extends Seeder
         // 11. Seed SEO Settings
         SeoSetting::create([
             'page_type' => 'homepage',
-            'meta_title' => 'Adivasi Samachar - India\'s Leading Digital News Portal',
-            'meta_description' => 'Breaking News, Latest News, Business, Technology, Sports, Entertainment and State updates in English, Hindi, and Gujarati.',
-            'meta_keywords' => 'news, breaking news, india news, sports, technology, business, gujarat, hindi, gujarati'
+            'meta_title' => 'Baaz ki Nazar - India\'s Leading Digital News Portal',
+            'meta_description' => 'Breaking News, Latest News, Technology, Sports, Entertainment and State updates in English, Hindi, and Gujarati.',
+            'meta_keywords' => 'news, breaking news, india news, sports, technology, gujarat, hindi, gujarati'
         ]);
 
         // 12. Seed Analytics for Dashboard Charts
         $today = now();
         for ($i = 30; $i >= 0; $i--) {
             $date = (clone $today)->subDays($i);
-            // generate multiple hits per day
-            $hits = rand(100, 500);
-            for ($h = 0; $h < 5; $h++) { // aggregate chunks to save DB queries
+            for ($h = 0; $h < 5; $h++) {
                 Analytic::create([
                     'news_id' => rand(1, count($newsArticles)),
                     'page_url' => '/news/article-' . rand(1, 10),

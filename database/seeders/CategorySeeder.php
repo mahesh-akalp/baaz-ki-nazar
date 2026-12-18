@@ -1,0 +1,64 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Category;
+use App\Models\SubCategory;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
+
+class CategorySeeder extends Seeder
+{
+    public function run(): void
+    {
+        $categories = [
+            ['name' => 'National News', 'slug' => 'national-news', 'icon' => 'Flag', 'subs' => []],
+            ['name' => 'Madhya Pradesh', 'slug' => 'madhya-pradesh', 'icon' => 'MapPin', 'subs' => [
+                'Bhopal', 'Indore', 'Jabalpur', 'Gwalior', 'Ujjain',
+                'Sagar', 'Rewa', 'Shahdol', 'Narmadapuram', 'Chambal',
+            ]],
+            ['name' => 'Chhattisgarh', 'slug' => 'chhattisgarh', 'icon' => 'MapPin', 'subs' => [
+                'Raipur', 'Bilaspur', 'Durg', 'Bastar', 'Surguja',
+            ]],
+            ['name' => 'Uttar Pradesh', 'slug' => 'uttar-pradesh', 'icon' => 'MapPin', 'subs' => []],
+            ['name' => 'Politics', 'slug' => 'politics', 'icon' => 'Landmark', 'subs' => []],
+            ['name' => 'Entertainment', 'slug' => 'entertainment', 'icon' => 'Tv', 'subs' => []],
+            ['name' => 'Sports', 'slug' => 'sports', 'icon' => 'Trophy', 'subs' => []],
+            ['name' => 'Jobs & Education', 'slug' => 'jobs-education', 'icon' => 'GraduationCap', 'subs' => []],
+            ['name' => 'Health', 'slug' => 'health', 'icon' => 'HeartPulse', 'subs' => []],
+            ['name' => 'Lifestyle', 'slug' => 'lifestyle', 'icon' => 'Smile', 'subs' => []],
+            ['name' => 'Technology', 'slug' => 'technology', 'icon' => 'Cpu', 'subs' => []],
+            ['name' => 'World', 'slug' => 'world', 'icon' => 'Globe', 'subs' => []],
+        ];
+
+        foreach ($categories as $i => $cat) {
+            $category = Category::updateOrCreate(
+                ['slug' => $cat['slug']],
+                [
+                    'name' => $cat['name'],
+                    'icon' => $cat['icon'],
+                    'banner' => '',
+                    'meta_title' => $cat['name'] . ' News - Baaz ki Nazar',
+                    'meta_description' => 'Latest ' . $cat['name'] . ' news, updates and ground reports.',
+                    'seo_keywords' => $cat['name'] . ', news, latest updates',
+                    'order_index' => $i + 1,
+                    'is_active' => true,
+                ]
+            );
+
+            foreach ($cat['subs'] as $subName) {
+                SubCategory::updateOrCreate(
+                    ['slug' => Str::slug($cat['slug'] . '-' . $subName)],
+                    [
+                        'category_id' => $category->id,
+                        'name' => $subName,
+                        'meta_title' => $subName . ' News - ' . $cat['name'],
+                        'meta_description' => 'Latest news from ' . $subName . ' division, ' . $cat['name'] . '.',
+                        'seo_keywords' => $subName . ', ' . $cat['name'],
+                        'is_active' => true,
+                    ]
+                );
+            }
+        }
+    }
+}
