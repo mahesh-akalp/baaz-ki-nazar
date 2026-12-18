@@ -26,7 +26,6 @@ class PortalLang
             // Navigation
             'nav_home' => 'Home',
             'nav_world' => 'World',
-            'nav_business' => 'Business',
             'nav_live' => 'Live',
             'nav_sports' => 'Sports',
             'nav_arts' => 'Arts',
@@ -37,13 +36,14 @@ class PortalLang
             'nav_videos' => 'Videos',
             'nav_epaper' => 'e-Paper',
             'nav_fact_check' => 'Fact Check',
-            'nav_live_elections' => '🗳️ Live Election Standings',
+            // 'nav_live_elections' => '🗳️ Live Election Standings',
             'nav_live_sports' => '🏏 Live Match Centre',
             'nav_national_regional' => 'National & Regional',
             'nav_cinema_culture' => 'Cinema & Culture',
             'nav_all_sports' => 'All Sports Coverage',
             'nav_video_desk' => 'Video Desk',
             'nav_fact_check_desk' => 'Fact Check Desk',
+            'nav_more' => 'More',
             
             // Home Sections
             'section_breaking' => 'Breaking News & Timely Updates',
@@ -214,7 +214,6 @@ class PortalLang
             // Navigation
             'nav_home' => 'मुख्य पृष्ठ',
             'nav_world' => 'विश्व',
-            'nav_business' => 'व्यापार',
             'nav_live' => 'लाइव',
             'nav_sports' => 'खेल',
             'nav_arts' => 'कला व संस्कृति',
@@ -225,13 +224,14 @@ class PortalLang
             'nav_videos' => 'वीडियो',
             'nav_epaper' => 'ई-पेपर',
             'nav_fact_check' => 'फैक्ट चेक',
-            'nav_live_elections' => '🗳️ लाइव चुनाव स्थिति',
+            // 'nav_live_elections' => '🗳️ लाइव चुनाव स्थिति',
             'nav_live_sports' => '🏏 लाइव मैच सेंटर',
             'nav_national_regional' => 'राष्ट्रीय व क्षेत्रीय',
             'nav_cinema_culture' => 'सिनेमा और संस्कृति',
             'nav_all_sports' => 'संपूर्ण खेल कवरेज',
             'nav_video_desk' => 'वीडियो डेस्क',
             'nav_fact_check_desk' => 'फैक्ट चेक डेस्क',
+            'nav_more' => 'और',
             
             // Home Sections
             'section_breaking' => 'ताज़ा ख़बरें और मुख्य समाचार',
@@ -402,7 +402,6 @@ class PortalLang
             // Navigation
             'nav_home' => 'મુખ્ય પૃષ્ઠ',
             'nav_world' => 'વિશ્વ',
-            'nav_business' => 'વેપાર',
             'nav_live' => 'લાઈવ',
             'nav_sports' => 'રમતગમત',
             'nav_arts' => 'કળા અને સંસ્કૃતિ',
@@ -413,13 +412,14 @@ class PortalLang
             'nav_videos' => 'વિડિઓઝ',
             'nav_epaper' => 'ઈ-પેપર',
             'nav_fact_check' => 'ફેક્ટ ચેક',
-            'nav_live_elections' => '🗳️ લાઈવ ચૂંટણી પરિણામ',
+            // 'nav_live_elections' => '🗳️ લાઈવ ચૂંટણી પરિણામ',
             'nav_live_sports' => '🏏 લાઈવ મેચ સેન્ટર',
             'nav_national_regional' => 'રાષ્ટ્રીય અને પ્રાદેશિક',
             'nav_cinema_culture' => 'સિનેમા અને સંસ્કૃતિ',
             'nav_all_sports' => 'સમગ્ર રમતગમત કવરેજ',
             'nav_video_desk' => 'વિડિઓ ડેસ્ક',
             'nav_fact_check_desk' => 'ફેક્ટ ચેક ડેસ્ક',
+            'nav_more' => 'વધુ',
             
             // Home Sections
             'section_breaking' => 'તાજા સમાચાર અને મુખ્ય અપડેટ્સ',
@@ -551,11 +551,6 @@ class PortalLang
             'hi' => 'सोशल मीडिया',
             'gu' => 'સોશિયલ મીડિયા',
         ],
-        'business' => [
-            'en' => 'Business',
-            'hi' => 'व्यापार',
-            'gu' => 'વેપાર',
-        ],
         'technology' => [
             'en' => 'Technology',
             'hi' => 'प्रौद्योगिकी',
@@ -615,6 +610,21 @@ class PortalLang
             'en' => 'Madhya Pradesh News',
             'hi' => 'मध्य प्रदेश समाचार',
             'gu' => 'મધ્ય પ્રદેશ સમાચાર',
+        ],
+        'chhattisgarh' => [
+            'en' => 'Chhattisgarh',
+            'hi' => 'छत्तीसगढ़',
+            'gu' => 'છત્તીસગઢ',
+        ],
+        'uttar-pradesh' => [
+            'en' => 'Uttar Pradesh',
+            'hi' => 'उत्तर प्रदेश',
+            'gu' => 'ઉત્તર પ્રદેશ',
+        ],
+        'jobs-education' => [
+            'en' => 'Jobs & Education',
+            'hi' => 'नौकरी और शिक्षा',
+            'gu' => 'નોકરી અને શિક્ષણ',
         ],
     ];
 

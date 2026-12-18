@@ -193,40 +193,49 @@
         </div>
     </header>
 
-    <!-- 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) -->
+        <!-- 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) -->
     @php
         $navCategories = ($categories ?? null) ?: (\Illuminate\Support\Facades\Schema::hasTable('categories') ? \App\Models\Category::where('is_active', true)->with('subCategories')->orderBy('order_index')->get() : collect());
         $currSlug = request('slug', isset($category) ? $category->slug : '');
+        $navVisibleCount = 7; // categories shown in the bar; the rest go under "More"
         $defaultCategories = [
             'national-news' => 'National News',
             'madhya-pradesh' => 'Madhya Pradesh',
+            'chhattisgarh' => 'Chhattisgarh',
+            'uttar-pradesh' => 'Uttar Pradesh',
             'politics' => 'Politics',
-            'crime' => 'Crime',
-            'heroes' => 'Heroes',
-            'government-schemes' => 'Government Schemes',
-            'innovation' => 'Innovation',
-            'articles-interviews' => 'Articles & Interviews',
-            'social-media' => 'Social Media',
+            'entertainment' => 'Entertainment',
+            'sports' => 'Sports',
+            'jobs-education' => 'Jobs & Education',
+            'health' => 'Health',
+            'lifestyle' => 'Lifestyle',
+            'technology' => 'Technology',
+            'world' => 'World',
         ];
         $catIcons = [
             'national-news' => '🇮🇳',
             'madhya-pradesh' => '📍',
+            'chhattisgarh' => '📍',
+            'uttar-pradesh' => '📍',
             'politics' => '🏛️',
-            'crime' => '⚖️',
-            'heroes' => '✊',
-            'government-schemes' => '📜',
-            'innovation' => '💡',
-            'articles-interviews' => '🎙️',
-            'social-media' => '📱',
-            'baaz-ki-nazar-news' => '📢',
-            'sports' => '🏏',
-            'business' => '💼',
-            'technology' => '💻',
             'entertainment' => '🎬',
+            'sports' => '🏏',
+            'jobs-education' => '🎓',
             'health' => '🏥',
             'lifestyle' => '🌱',
+            'technology' => '💻',
             'world' => '🌍',
         ];
+
+        $usingDb = $navCategories->isNotEmpty();
+        $visibleCats = $navCategories->take($navVisibleCount);
+        $moreCats = $navCategories->slice($navVisibleCount);
+        $visibleDefaults = array_slice($defaultCategories, 0, $navVisibleCount, true);
+        $moreDefaults = array_slice($defaultCategories, $navVisibleCount, null, true);
+        $hasMore = $usingDb ? $moreCats->isNotEmpty() : !empty($moreDefaults);
+        $moreActive = $usingDb
+            ? $moreCats->contains(fn ($c) => $c->slug === $currSlug)
+            : array_key_exists($currSlug, $moreDefaults);
     @endphp
     <nav class="site-nav-bar" aria-label="Main Navigation">
         <div class="site-nav-inner">
@@ -235,10 +244,10 @@
                 <span>{{ \App\Helpers\PortalLang::t('nav_home') }}</span>
             </a>
 
-            @if($navCategories->isNotEmpty())
-                @foreach($navCategories as $catItem)
+            @if($usingDb)
+                @foreach($visibleCats as $catItem)
                     @php
-                        $hasSub = (isset($catItem->subCategories) && $catItem->subCategories->where('is_active', true)->isNotEmpty()) || $catItem->slug === 'politics';
+                        $hasSub = (isset($catItem->subCategories) && $catItem->subCategories->where('is_active', true)->isNotEmpty());
                         $isActive = ($currSlug === $catItem->slug);
                         $catName = $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name);
                     @endphp
@@ -268,7 +277,7 @@
                     @endif
                 @endforeach
             @else
-                @foreach($defaultCategories as $dSlug => $dName)
+                @foreach($visibleDefaults as $dSlug => $dName)
                     @if($dSlug === 'politics')
                         <div class="nav-item-wrap">
                             <a href="{{ route('category.show', 'politics') }}" class="nav-item-link {{ ($currSlug === 'politics') ? 'active' : '' }}">
@@ -287,6 +296,31 @@
                         </a>
                     @endif
                 @endforeach
+            @endif
+
+            @if($hasMore)
+                <!-- More menu: the categories that do not fit in the bar -->
+                <div class="nav-item-wrap nav-more">
+                    <button type="button" class="nav-item-link nav-more-btn {{ $moreActive ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">
+                        {{ \App\Helpers\PortalLang::t('nav_more') }}
+                        <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        @if($usingDb)
+                            @foreach($moreCats as $catItem)
+                                <a href="{{ route('category.show', $catItem->slug) }}" class="{{ $currSlug === $catItem->slug ? 'current' : '' }}">
+                                    {{ $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name) }}
+                                </a>
+                            @endforeach
+                        @else
+                            @foreach($moreDefaults as $dSlug => $dName)
+                                <a href="{{ route('category.show', $dSlug) }}" class="{{ $currSlug === $dSlug ? 'current' : '' }}">
+                                    {{ \App\Helpers\PortalLang::categoryName($dSlug, $dName) }}
+                                </a>
+                            @endforeach
+                        @endif
+                    </div>
+                </div>
             @endif
         </div>
     </nav>
@@ -330,9 +364,9 @@
             <div>
                 <h4 class="footer-col-title">{{ \App\Helpers\PortalLang::t('footer_quick_links') }}</h4>
                 <ul class="footer-link-list">
-                    <li><a href="{{ route('videos') }}">{{ \App\Helpers\PortalLang::t('nav_videos') }}</a></li>
+                    <!-- <li><a href="{{ route('videos') }}">{{ \App\Helpers\PortalLang::t('nav_videos') }}</a></li>
                     <li><a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a></li>
-                    <li><a href="{{ route('sports') }}">{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</a></li>
+                    <li><a href="{{ route('sports') }}">{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</a></li> -->
                     <li><a href="{{ route('login') }}">{{ \App\Helpers\PortalLang::t('staff_editor_login') }}</a></li>
                 </ul>
             </div>
@@ -417,10 +451,10 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     <span>{{ \App\Helpers\PortalLang::t('nav_home') }}</span>
                 </a>
-                <a href="{{ route('elections') }}" style="padding:11px 14px; border-radius:10px; font-weight:750; font-size:14.5px; color:var(--brand-color); display:flex; align-items:center; gap:8px; background:rgba(225, 6, 0, 0.08);">
+                <!-- <a href="{{ route('elections') }}" style="padding:11px 14px; border-radius:10px; font-weight:750; font-size:14.5px; color:var(--brand-color); display:flex; align-items:center; gap:8px; background:rgba(225, 6, 0, 0.08);">
                     <span style="width:7px; height:7px; background:var(--brand-color); border-radius:50%; display:inline-block; animation:pulseDot 1.4s infinite;"></span>
                     <span>🗳️ {{ \App\Helpers\PortalLang::t('nav_live_elections') }}</span>
-                </a>
+                </a> -->
                 <a href="{{ route('sports') }}" style="padding:11px 14px; border-radius:10px; font-weight:700; font-size:14.5px; color:var(--text-main); display:flex; align-items:center; gap:10px;">
                     <span>🏏</span>
                     <span>{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</span>
@@ -671,6 +705,15 @@
 
         // Run poll every 45s
         setInterval(pollLiveBreakingNews, 45000);
+
+        document.querySelectorAll('.nav-more-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const wrap = btn.closest('.nav-item-wrap');
+                const isOpen = wrap.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
     </script>
 
     @stack('scripts')

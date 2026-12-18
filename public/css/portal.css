@@ -581,29 +581,35 @@ body.light-theme .search-pill-btn {
     border-bottom: 1px solid var(--border-color, var(--border-color));
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: 1000;
+    overflow: visible;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
     transition: all 0.2s;
 }
+
 body.dark-theme .site-nav-bar {
     background: #161616;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: none;
 }
+
 .site-nav-inner {
     max-width: var(--max-w);
     margin: 0 auto;
     padding: 0 clamp(16px, 2.5vw, 40px);
     display: flex;
     align-items: center;
-    justify-content: center;
     justify-content: safe center;
     gap: 6px;
     position: relative;
-    overflow-x: auto;
+
+    /* Prevent dropdown clipping */
+    overflow: visible;
+
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
 }
+
 .site-nav-inner::-webkit-scrollbar {
     display: none;
 }
@@ -617,7 +623,7 @@ body.dark-theme .site-nav-bar {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 14px 14px;
+    padding: 14px 10px;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--nav-text);
@@ -694,7 +700,7 @@ body.dark-theme .nav-item-link.active::after {
     padding: 6px 0;
     min-width: 200px;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
-    z-index: 1000;
+    z-index: 1001;
 }
 .nav-dropdown-menu::before {
     content: '';
@@ -1542,3 +1548,18 @@ body.dark-theme .portal-toast {
 
 .brand-logo-img { height: 88px; width: 88px; border-radius: 50%; object-fit: cover; display: block; }
 @media (max-width: 768px) { .brand-logo-img { height: 60px; width: 60px; } }
+
+/* "More" menu */
+button.nav-item-link {
+    background: none;
+    border: none;
+    font-family: inherit;
+}
+.nav-more .nav-dropdown-menu {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+.nav-dropdown-menu a.current {
+    color: var(--blue-accent);
+}
