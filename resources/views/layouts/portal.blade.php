@@ -196,7 +196,6 @@
     <!-- 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) -->
     @php
         $navCategories = ($categories ?? null) ?: (\Illuminate\Support\Facades\Schema::hasTable('categories') ? \App\Models\Category::where('is_active', true)->with('subCategories')->orderBy('order_index')->get() : collect());
-        $navTags = \Illuminate\Support\Facades\Schema::hasTable('tags') ? \App\Models\Tag::take(7)->get() : collect();
         $currSlug = request('slug', isset($category) ? $category->slug : '');
         $defaultCategories = [
             'national-news' => 'National News',
@@ -219,7 +218,7 @@
             'innovation' => '💡',
             'articles-interviews' => '🎙️',
             'social-media' => '📱',
-            'adivasi-news' => '📢',
+            'baaz-ki-nazar-news' => '📢',
             'sports' => '🏏',
             'business' => '💼',
             'technology' => '💻',
@@ -291,35 +290,6 @@
             @endif
         </div>
     </nav>
-
-    <!-- 4. TRENDING TOPICS PILL BAR -->
-    <div class="trending-topics-bar">
-        <div class="trending-topics-inner">
-            <span class="trending-label">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                {{ \App\Helpers\PortalLang::t('section_trending_now') }}:
-            </span>
-            @if($navTags->isNotEmpty())
-                @foreach($navTags as $navTag)
-                    <a href="{{ route('search', ['q' => $navTag->name]) }}" class="trending-tag">#{{ preg_replace('/\s+/', '', $navTag->name) }}</a>
-                @endforeach
-            @elseif(\App\Helpers\PortalLang::current() === 'hi')
-                <a href="{{ route('search', ['q' => 'आदिवासी']) }}" class="trending-tag">#आदिवासी_अधिकार</a>
-                <a href="{{ route('search', ['q' => 'मध्य प्रदेश']) }}" class="trending-tag">#मध्यप्रदेश</a>
-                <a href="{{ route('search', ['q' => 'शिक्षा']) }}" class="trending-tag">#शिक्षा</a>
-                <a href="{{ route('search', ['q' => 'संस्कृति']) }}" class="trending-tag">#जनजातीय_संस्कृति</a>
-                <a href="{{ route('search', ['q' => 'स्वास्थ्य']) }}" class="trending-tag">#स्वास्थ्य</a>
-                <a href="{{ route('search', ['q' => 'पर्यावरण']) }}" class="trending-tag">#जल_जंगल_जमीन</a>
-            @else
-                <a href="{{ route('search', ['q' => 'Elections']) }}" class="trending-tag">#Elections2026</a>
-                <a href="{{ route('search', ['q' => 'Social Justice']) }}" class="trending-tag">#AdivasiWelfare</a>
-                <a href="{{ route('search', ['q' => 'Cricket']) }}" class="trending-tag">#CricketCup</a>
-                <a href="{{ route('search', ['q' => 'Technology']) }}" class="trending-tag">#TechInnovations</a>
-                <a href="{{ route('search', ['q' => 'Health']) }}" class="trending-tag">#Healthcare</a>
-                <a href="{{ route('search', ['q' => 'Environment']) }}" class="trending-tag">#ForestConservation</a>
-            @endif
-        </div>
-    </div>
 
     <!-- 5. MAIN BODY CONTENT -->
     <main class="page-main-wrap" id="mainContent" tabindex="-1">
