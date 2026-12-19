@@ -21,6 +21,58 @@
     <!-- 0. READING SCROLL PROGRESS BAR -->
     <div id="readingProgressBar"></div>
 
+
+    <!-- 2. MASTHEAD -->
+    <header class="masthead">
+        <div class="masthead-inner">
+            <!-- Left: Date & Weather -->
+            <div class="masthead-left">
+                <span class="masthead-date">{{ \App\Helpers\PortalLang::formatDate(now()) }}</span>
+                <span class="masthead-weather">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                    {{ \App\Helpers\PortalLang::t('weather_loc') }}
+                </span>
+            </div>
+
+            <!-- Center: Logo & Tagline -->
+            <div class="masthead-center">
+                <a href="{{ route('home') }}" class="brand-logo-wrap" aria-label="{{ \App\Helpers\PortalLang::t('brand_name') }}">
+                    <img src="{{ asset('images/baaz-logo.png') }}" alt="{{ \App\Helpers\PortalLang::t('brand_name') }}" class="brand-logo-img" width="88" height="88">
+                </a>
+                <!-- <div class="tagline-container">
+                    <span class="tagline-rule"></span>
+                    <span class="tagline-text">{{ \App\Helpers\PortalLang::t('tagline') }}</span>
+                    <span class="tagline-rule"></span>
+                </div> -->
+            </div>
+
+            <!-- Right: Search Button & Mobile Toggle -->
+            <div class="masthead-right">
+                <button type="button" class="search-pill-btn" onclick="openSearchModal()" title="{{ \App\Helpers\PortalLang::t('search_news') }} (Ctrl+K)" aria-label="{{ \App\Helpers\PortalLang::t('search_news') }}">
+                    <span style="display:flex; align-items:center; gap:6px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        <span class="search-label-text">{{ \App\Helpers\PortalLang::t('search_short') }}</span>
+                    </span>
+                    <span class="kbd-pill">⌘K</span>
+                </button>
+
+                <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="{{ \App\Helpers\PortalLang::t('open_nav_drawer') }}">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
     <!-- 1. TOP BAR WITH RUNNING TICKER -->
     <div class="top-bar">
         <div class="top-bar-inner">
@@ -141,57 +193,6 @@
             </div>
         </div>
     </div>
-
-    <!-- 2. MASTHEAD -->
-    <header class="masthead">
-        <div class="masthead-inner">
-            <!-- Left: Date & Weather -->
-            <div class="masthead-left">
-                <span class="masthead-date">{{ \App\Helpers\PortalLang::formatDate(now()) }}</span>
-                <span class="masthead-weather">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path>
-                        <path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path>
-                        <path d="m19.07 4.93-1.41 1.41"></path>
-                    </svg>
-                    {{ \App\Helpers\PortalLang::t('weather_loc') }}
-                </span>
-            </div>
-
-            <!-- Center: Logo & Tagline -->
-            <div class="masthead-center">
-                <a href="{{ route('home') }}" class="brand-logo-wrap" aria-label="{{ \App\Helpers\PortalLang::t('brand_name') }}">
-                    <img src="{{ asset('images/baaz-logo.png') }}" alt="{{ \App\Helpers\PortalLang::t('brand_name') }}" class="brand-logo-img" width="88" height="88">
-                </a>
-                <!-- <div class="tagline-container">
-                    <span class="tagline-rule"></span>
-                    <span class="tagline-text">{{ \App\Helpers\PortalLang::t('tagline') }}</span>
-                    <span class="tagline-rule"></span>
-                </div> -->
-            </div>
-
-            <!-- Right: Search Button & Mobile Toggle -->
-            <div class="masthead-right">
-                <button type="button" class="search-pill-btn" onclick="openSearchModal()" title="{{ \App\Helpers\PortalLang::t('search_news') }} (Ctrl+K)" aria-label="{{ \App\Helpers\PortalLang::t('search_news') }}">
-                    <span style="display:flex; align-items:center; gap:6px;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-                        <span class="search-label-text">{{ \App\Helpers\PortalLang::t('search_short') }}</span>
-                    </span>
-                    <span class="kbd-pill">⌘K</span>
-                </button>
-
-                <button type="button" class="mobile-menu-btn" onclick="toggleMobileDrawer()" aria-label="{{ \App\Helpers\PortalLang::t('open_nav_drawer') }}">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
-                </button>
-            </div>
-        </div>
-    </header>
 
         <!-- 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) -->
     @php
