@@ -267,7 +267,7 @@
                                         <a href="{{ route('fact-check') }}">{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</a>
                                     @endif
                                     @foreach($activeSubs as $sub)
-                                        <a href="{{ route('category.show', $catItem->slug) }}?sub={{ $sub->slug }}">{{ $sub->name }}</a>
+                                        <a href="{{ route('category.show', $catItem->slug) }}?sub={{ $sub->slug }}">{{ \App\Helpers\PortalLang::subCategoryName($sub->slug, $sub->name) }}</a>
                                     @endforeach
                                 </div>
                             </div>

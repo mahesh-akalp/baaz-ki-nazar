@@ -629,6 +629,90 @@ class PortalLang
     ];
 
     /**
+     * Subcategory translations mapping by slug.
+     */
+    protected static array $subCategories = [
+        // Madhya Pradesh
+        'madhya-pradesh-bhopal' => [
+            'en' => 'Bhopal',
+            'hi' => 'भोपाल',
+            'gu' => 'ભોપાલ',
+        ],
+        'madhya-pradesh-indore' => [
+            'en' => 'Indore',
+            'hi' => 'इंदौर',
+            'gu' => 'ઇન્દોર',
+        ],
+        'madhya-pradesh-jabalpur' => [
+            'en' => 'Jabalpur',
+            'hi' => 'जबलपुर',
+            'gu' => 'જબલપુર',
+        ],
+        'madhya-pradesh-gwalior' => [
+            'en' => 'Gwalior',
+            'hi' => 'ग्वालियर',
+            'gu' => 'ગ્વાલિયર',
+        ],
+        'madhya-pradesh-ujjain' => [
+            'en' => 'Ujjain',
+            'hi' => 'उज्जैन',
+            'gu' => 'ઉજ્જૈન',
+        ],
+        'madhya-pradesh-sagar' => [
+            'en' => 'Sagar',
+            'hi' => 'सागर',
+            'gu' => 'સાગર',
+        ],
+        'madhya-pradesh-rewa' => [
+            'en' => 'Rewa',
+            'hi' => 'रीवा',
+            'gu' => 'રીવા',
+        ],
+        'madhya-pradesh-shahdol' => [
+            'en' => 'Shahdol',
+            'hi' => 'शहडोल',
+            'gu' => 'શહડોલ',
+        ],
+        'madhya-pradesh-narmadapuram' => [
+            'en' => 'Narmadapuram',
+            'hi' => 'नर्मदापुरम',
+            'gu' => 'નર્મદાપુરમ',
+        ],
+        'madhya-pradesh-chambal' => [
+            'en' => 'Chambal',
+            'hi' => 'चंबल',
+            'gu' => 'ચંબલ',
+        ],
+
+        // Chhattisgarh
+        'chhattisgarh-raipur' => [
+            'en' => 'Raipur',
+            'hi' => 'रायपुर',
+            'gu' => 'રાયપુર',
+        ],
+        'chhattisgarh-bilaspur' => [
+            'en' => 'Bilaspur',
+            'hi' => 'बिलासपुर',
+            'gu' => 'બિલાસપુર',
+        ],
+        'chhattisgarh-durg' => [
+            'en' => 'Durg',
+            'hi' => 'दुर्ग',
+            'gu' => 'દુર્ગ',
+        ],
+        'chhattisgarh-bastar' => [
+            'en' => 'Bastar',
+            'hi' => 'बस्तर',
+            'gu' => 'બસ્તર',
+        ],
+        'chhattisgarh-surguja' => [
+            'en' => 'Surguja',
+            'hi' => 'सरगुजा',
+            'gu' => 'સરગુજા',
+        ],
+    ];
+
+    /**
      * Get current active locale.
      */
     public static function current(): string
@@ -663,6 +747,24 @@ class PortalLang
 
         if (isset(self::$categories[$slug][$lang])) {
             return self::$categories[$slug][$lang];
+        }
+
+        return $fallback ?: ucfirst($slug);
+    }
+
+    /**
+     * Get localized name for a subcategory.
+     */
+    public static function subCategoryName(
+        string $slug,
+        ?string $fallback = null,
+        ?string $lang = null
+    ): string {
+        $lang = $lang ?: self::current();
+        $slug = strtolower(trim($slug));
+
+        if (isset(self::$subCategories[$slug][$lang])) {
+            return self::$subCategories[$slug][$lang];
         }
 
         return $fallback ?: ucfirst($slug);
