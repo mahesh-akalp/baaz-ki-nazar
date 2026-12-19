@@ -247,9 +247,11 @@
             @if($usingDb)
                 @foreach($visibleCats as $catItem)
                     @php
-                        $hasSub = (isset($catItem->subCategories) && $catItem->subCategories->where('is_active', true)->isNotEmpty());
+                        $activeSubs = $catItem->subCategories->where('is_active', true);
+                        $hasSub = $activeSubs->isNotEmpty();
                         $isActive = ($currSlug === $catItem->slug);
                         $catName = $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name);
+                        $ddCount = $activeSubs->count() + ($catItem->slug === 'politics' ? 2 : 0);
                     @endphp
                     @if($hasSub)
                         <div class="nav-item-wrap">
@@ -257,17 +259,17 @@
                                 {{ $catName }}
                                 <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                             </a>
-                            <div class="nav-dropdown-menu">
-                                <a href="{{ route('category.show', $catItem->slug) }}">{{ $catName }}</a>
-                                @if($catItem->slug === 'politics')
-                                    <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a>
-                                    <a href="{{ route('fact-check') }}">{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</a>
-                                @endif
-                                @if(isset($catItem->subCategories))
-                                    @foreach($catItem->subCategories->where('is_active', true) as $sub)
+                            <div class="nav-dropdown-menu {{ $ddCount > 5 ? 'is-cols' : '' }}">
+                                <a href="{{ route('category.show', $catItem->slug) }}" class="dd-head">{{ $catName }}</a>
+                                <div class="dd-grid">
+                                    @if($catItem->slug === 'politics')
+                                        <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a>
+                                        <a href="{{ route('fact-check') }}">{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</a>
+                                    @endif
+                                    @foreach($activeSubs as $sub)
                                         <a href="{{ route('category.show', $catItem->slug) }}?sub={{ $sub->slug }}">{{ $sub->name }}</a>
                                     @endforeach
-                                @endif
+                                </div>
                             </div>
                         </div>
                     @else
@@ -300,25 +302,28 @@
 
             @if($hasMore)
                 <!-- More menu: the categories that do not fit in the bar -->
+                @php $moreCount = $usingDb ? $moreCats->count() : count($moreDefaults); @endphp
                 <div class="nav-item-wrap nav-more">
                     <button type="button" class="nav-item-link nav-more-btn {{ $moreActive ? 'active' : '' }}" aria-haspopup="true" aria-expanded="false">
                         {{ \App\Helpers\PortalLang::t('nav_more') }}
                         <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                     </button>
-                    <div class="nav-dropdown-menu">
-                        @if($usingDb)
-                            @foreach($moreCats as $catItem)
-                                <a href="{{ route('category.show', $catItem->slug) }}" class="{{ $currSlug === $catItem->slug ? 'current' : '' }}">
-                                    {{ $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name) }}
-                                </a>
-                            @endforeach
-                        @else
-                            @foreach($moreDefaults as $dSlug => $dName)
-                                <a href="{{ route('category.show', $dSlug) }}" class="{{ $currSlug === $dSlug ? 'current' : '' }}">
-                                    {{ \App\Helpers\PortalLang::categoryName($dSlug, $dName) }}
-                                </a>
-                            @endforeach
-                        @endif
+                    <div class="nav-dropdown-menu {{ $moreCount > 5 ? 'is-cols' : '' }}">
+                        <div class="dd-grid">
+                            @if($usingDb)
+                                @foreach($moreCats as $catItem)
+                                    <a href="{{ route('category.show', $catItem->slug) }}" class="{{ $currSlug === $catItem->slug ? 'current' : '' }}">
+                                        {{ $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name) }}
+                                    </a>
+                                @endforeach
+                            @else
+                                @foreach($moreDefaults as $dSlug => $dName)
+                                    <a href="{{ route('category.show', $dSlug) }}" class="{{ $currSlug === $dSlug ? 'current' : '' }}">
+                                        {{ \App\Helpers\PortalLang::categoryName($dSlug, $dName) }}
+                                    </a>
+                                @endforeach
+                            @endif
+                        </div>
                     </div>
                 </div>
             @endif
@@ -342,7 +347,7 @@
                     {{ \App\Helpers\PortalLang::t('footer_about_desc') }}
                 </p>
                 <div style="margin-top:16px;">
-                    <span style="display:inline-block; font-size:11px; padding:5px 10px; background:rgba(255,255,255,0.06); border-radius:6px; color:var(--border-color); border:1px solid rgba(255,255,255,0.08);">
+                    <span style="display:inline-block; font-size:11px; padding:5px 10px; background:rgba(255,255,255,0.06); border-radius:6px; color:var(--text-muted); border:1px solid rgba(255,255,255,0.08);">
                         {{ \App\Helpers\PortalLang::t('footer_ethics_badge') }}
                     </span>
                 </div>
