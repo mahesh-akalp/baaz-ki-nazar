@@ -355,26 +355,32 @@
 
         <!-- Right: Related Stories Column -->
         <aside id="articleSidebar">
-            <div class="top-stories-card">
-                <h3 class="aside-title">{{ \App\Helpers\PortalLang::t('related_stories') }}</h3>
-                @if($relatedNews->isNotEmpty())
-                    <ul class="numbered-story-list">
-                        @foreach($relatedNews as $index => $item)
-                            <li class="numbered-story-item">
-                                <span class="story-number {{ $index == 0 ? 'top-rank' : '' }}">{{ sprintf('%02d', $index + 1) }}</span>
-                                <div class="numbered-story-content">
-                                    <div class="kicker" style="font-size:10px; margin-bottom:2px;">
-                                        {{ $item->category?->name }}
-                                    </div>
-                                    <h4><a href="{{ route('news.show', $item->slug) }}">{{ $item->title }}</a></h4>
-                                    <div class="story-meta">{{ $item->publish_date?->format('M d, Y') }}</div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                @else
+            <h3 class="related-heading">{{ \App\Helpers\PortalLang::t('related_stories') }}</h3>
+
+            <div class="related-compact-list">
+                @forelse($relatedNews as $item)
+                    <article class="hero-compact-card">
+                        <a href="{{ route('news.show', $item->slug) }}" class="hero-compact-thumb" aria-label="{{ $item->title }}">
+                            <img src="{{ $item->thumbnail ?: $item->featured_image ?: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=400&auto=format&fit=crop&q=80' }}" alt="{{ $item->title }}" loading="lazy">
+                        </a>
+
+                        <div class="hero-compact-info">
+                            <span class="hero-compact-cat">
+                                {{ $item->category?->display_name ?? $item->category?->name ?? \App\Helpers\PortalLang::t('news_label') }}
+                            </span>
+
+                            <h3 class="hero-compact-title">
+                                <a href="{{ route('news.show', $item->slug) }}">{{ $item->title }}</a>
+                            </h3>
+
+                            <span class="hero-compact-time">
+                                {{ $item->publish_date?->diffForHumans() ?? \App\Helpers\PortalLang::t('recent') }}
+                            </span>
+                        </div>
+                    </article>
+                @empty
                     <p style="font-size:13px; color:var(--text-light);">{{ \App\Helpers\PortalLang::t('no_articles_found') }}</p>
-                @endif
+                @endforelse
             </div>
         </aside>
     </div>
@@ -525,6 +531,122 @@
             font-size: 11px !important;
             padding: 4px 10px !important;
         }
+    }
+
+    /* ================= RELATED STORIES (same card design as the home page) ================= */
+    #articleSidebar {
+        position: sticky;
+        top: 76px;
+        align-self: start;
+    }
+    .related-heading {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 14px;
+        padding-left: 12px;
+        border-left: 4px solid var(--brand-color);
+        line-height: 1.2;
+    }
+    .related-compact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    @media (max-width: 991px) {
+        #articleSidebar {
+            position: static;
+        }
+    }
+
+    .hero-compact-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #FFFFFF;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 8px 10px;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    body.dark-theme .hero-compact-card {
+        background: rgba(22, 22, 22, 0.6);
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+    .hero-compact-card:hover {
+        border-color: #CBD5E1;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        transform: translateY(-1px);
+    }
+    body.dark-theme .hero-compact-card:hover {
+        border-color: var(--border-color);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .hero-compact-thumb {
+        flex-shrink: 0;
+        width: 76px;
+        height: 74px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--page-bg);
+        display: block;
+    }
+    .hero-compact-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .hero-compact-card:hover .hero-compact-thumb img {
+        transform: scale(1.05);
+    }
+    .hero-compact-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .hero-compact-cat {
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: var(--brand-dark);
+        margin-bottom: 3px;
+        display: block;
+    }
+    body.dark-theme .hero-compact-cat {
+        color: var(--blue-accent);
+    }
+    .hero-compact-title {
+        font-size: 12.5px;
+        font-weight: 750;
+        line-height: 1.35;
+        color: var(--text-main);
+        margin: 0 0 4px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+    .hero-compact-title a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.15s;
+    }
+    .hero-compact-title a:hover {
+        color: var(--brand-dark);
+    }
+    body.dark-theme .hero-compact-title a:hover {
+        color: var(--blue-accent);
+    }
+    .hero-compact-time {
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 500;
     }
 </style>
 @endpush
