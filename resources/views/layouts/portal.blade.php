@@ -451,48 +451,59 @@
             </div>
 
             <!-- Navigation Links -->
-            <div style="padding:14px 16px; display:flex; flex-direction:column; gap:4px;">
-                <a href="{{ route('home') }}" style="padding:11px 14px; border-radius:10px; font-weight:700; font-size:14.5px; color:var(--text-main); display:flex; align-items:center; gap:10px; {{ request()->routeIs('home') ? 'background:var(--page-bg); color:var(--brand-color); font-weight:800;' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    <span>{{ \App\Helpers\PortalLang::t('nav_home') }}</span>
+            @php $currSub = request('sub'); @endphp
+            <div class="drawer-links">
+                <a href="{{ route('home') }}" class="drawer-link {{ request()->routeIs('home') ? 'active' : '' }}">
+                    <span class="drawer-ico">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    <span class="drawer-name">{{ \App\Helpers\PortalLang::t('nav_home') }}</span>
                 </a>
-                <!-- <a href="{{ route('elections') }}" style="padding:11px 14px; border-radius:10px; font-weight:750; font-size:14.5px; color:var(--brand-color); display:flex; align-items:center; gap:8px; background:rgba(225, 6, 0, 0.08);">
-                    <span style="width:7px; height:7px; background:var(--brand-color); border-radius:50%; display:inline-block; animation:pulseDot 1.4s infinite;"></span>
-                    <span>🗳️ {{ \App\Helpers\PortalLang::t('nav_live_elections') }}</span>
-                </a> -->
-                <a href="{{ route('sports') }}" style="padding:11px 14px; border-radius:10px; font-weight:700; font-size:14.5px; color:var(--text-main); display:flex; align-items:center; gap:10px;">
-                    <span>🏏</span>
-                    <span>{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</span>
-                </a>
-                <div style="height:1px; background:var(--border-color); margin:6px 0;"></div>
+
+                <div class="drawer-divider"></div>
+
                 @if($navCategories->isNotEmpty())
                     @foreach($navCategories as $catItem)
                         @php
                             $catIcon = $catIcons[$catItem->slug] ?? '📁';
                             $isActive = ($currSlug === $catItem->slug);
                             $catName = $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name);
+                            $activeSubs = $catItem->subCategories->where('is_active', true);
                         @endphp
-                        <a href="{{ route('category.show', $catItem->slug) }}" style="padding:10px 14px; border-radius:8px; font-weight:600; font-size:14px; color:var(--text-main); display:flex; align-items:center; gap:10px; {{ $isActive ? 'background:var(--page-bg); color:var(--brand-color); font-weight:700;' : '' }}">
-                            <span>{{ $catIcon }}</span>
-                            <span>{{ $catName }}</span>
-                        </a>
+
+                        @if($activeSubs->isNotEmpty())
+                            <details class="drawer-acc" {{ $isActive ? 'open' : '' }}>
+                                <summary class="drawer-link {{ $isActive ? 'active' : '' }}">
+                                    <span class="drawer-ico">{{ $catIcon }}</span>
+                                    <span class="drawer-name">{{ $catName }}</span>
+                                    <svg class="drawer-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </summary>
+                                <div class="drawer-sub">
+                                    <a href="{{ route('category.show', $catItem->slug) }}" class="drawer-sub-all {{ $isActive && !$currSub ? 'current' : '' }}">
+                                        {{ \App\Helpers\PortalLang::t($catName) }}
+                                    </a>
+                                    @foreach($activeSubs as $sub)
+                                        <a href="{{ route('category.show', $catItem->slug) }}?sub={{ $sub->slug }}" class="{{ $isActive && $currSub === $sub->slug ? 'current' : '' }}">
+                                            {{ $sub->name }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </details>
+                        @else
+                            <a href="{{ route('category.show', $catItem->slug) }}" class="drawer-link {{ $isActive ? 'active' : '' }}">
+                                <span class="drawer-ico">{{ $catIcon }}</span>
+                                <span class="drawer-name">{{ $catName }}</span>
+                            </a>
+                        @endif
                     @endforeach
                 @else
                     @foreach($defaultCategories as $dSlug => $dName)
-                        @php
-                            $catIcon = $catIcons[$dSlug] ?? '📁';
-                            $isActive = ($currSlug === $dSlug);
-                        @endphp
-                        <a href="{{ route('category.show', $dSlug) }}" style="padding:10px 14px; border-radius:8px; font-weight:600; font-size:14px; color:var(--text-main); display:flex; align-items:center; gap:10px; {{ $isActive ? 'background:var(--page-bg); color:var(--brand-color); font-weight:700;' : '' }}">
-                            <span>{{ $catIcon }}</span>
-                            <span>{{ \App\Helpers\PortalLang::categoryName($dSlug, $dName) }}</span>
+                        <a href="{{ route('category.show', $dSlug) }}" class="drawer-link {{ $currSlug === $dSlug ? 'active' : '' }}">
+                            <span class="drawer-ico">{{ $catIcons[$dSlug] ?? '📁' }}</span>
+                            <span class="drawer-name">{{ \App\Helpers\PortalLang::categoryName($dSlug, $dName) }}</span>
                         </a>
                     @endforeach
                 @endif
-                <a href="{{ route('fact-check') }}" style="padding:10px 14px; border-radius:8px; font-weight:600; font-size:14px; color:var(--text-main); display:flex; align-items:center; gap:10px;">
-                    <span>🛡️</span>
-                    <span>{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</span>
-                </a>
             </div>
 
             <!-- Drawer Footer -->
@@ -520,12 +531,6 @@
         <a href="{{ route('home') }}" class="dock-tab {{ request()->routeIs('home') ? 'active' : '' }}" aria-label="{{ \App\Helpers\PortalLang::t('nav_home') }}">
             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             <span class="dock-tab-label">{{ \App\Helpers\PortalLang::t('nav_home') }}</span>
-        </a>
-
-        <!-- Videos -->
-        <a href="{{ route('videos') }}" class="dock-tab {{ request()->routeIs('videos') ? 'active' : '' }}" aria-label="{{ \App\Helpers\PortalLang::t('nav_videos') }}">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-            <span class="dock-tab-label">{{ \App\Helpers\PortalLang::t('nav_videos') }}</span>
         </a>
 
         <!-- Search -->
