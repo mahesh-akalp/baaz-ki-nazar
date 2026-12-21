@@ -27,6 +27,7 @@ class CategorySeeder extends Seeder
             ['name' => 'Jobs & Education', 'slug' => 'jobs-education', 'icon' => 'GraduationCap', 'subs' => []],
             ['name' => 'Health', 'slug' => 'health', 'icon' => 'HeartPulse', 'subs' => []],
             ['name' => 'Lifestyle', 'slug' => 'lifestyle', 'icon' => 'Smile', 'subs' => []],
+            ['name' => 'Religion', 'slug' => 'religion', 'icon' => 'BookOpen', 'subs' => []],
             ['name' => 'Technology', 'slug' => 'technology', 'icon' => 'Cpu', 'subs' => []],
             ['name' => 'World', 'slug' => 'world', 'icon' => 'Globe', 'subs' => []],
         ];

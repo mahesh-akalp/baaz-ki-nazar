@@ -587,6 +587,11 @@ class PortalLang
             'hi' => 'विश्व',
             'gu' => 'વિશ્વ',
         ],
+        'religion' => [
+            'en' => 'Religion',
+            'hi' => 'धर्म',
+            'gu' => 'ધર્મ',
+        ],
         'baaz-ki-nazar-news' => [
             'en' => 'Baaz ki Nazar News',
             'hi' => 'बाज़ की नज़र',
