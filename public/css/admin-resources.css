@@ -1,0 +1,456 @@
+/* =========================
+    ADMIN PAGE HEADER
+========================= */
+
+.admin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 8px 0;
+}
+
+.admin-top h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    color: #1e293b;
+}
+
+.admin-top > span {
+    background: #e8efff;
+    color: #2454c4;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================
+    PANEL / CARD
+========================= */
+
+.panel {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+details.panel > summary {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    padding: 4px 0;
+    list-style-position: inside;
+}
+
+details.panel[open] > summary {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* =========================
+    FORM GRID
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.form-grid .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-grid .field.wide {
+    grid-column: 1 / -1;
+}
+
+.field > span,
+.field-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* =========================
+    INPUT FIELDS
+========================= */
+
+.form-grid input:not([type="checkbox"]),
+.form-grid select,
+.form-grid textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+}
+
+.form-grid textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-grid .field.check {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+}
+
+.form-grid input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+/* =========================
+    BUTTONS
+========================= */
+
+.admin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.admin-button:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.admin-button.light {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+}
+
+.admin-button.light:hover {
+    background: #dbeafe;
+}
+
+.admin-button.danger {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.admin-button.danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* =========================
+    DATA TABLE
+========================= */
+
+.data-table-wrap {
+    overflow-x: auto;
+    padding: 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table thead {
+    background: #f1f5f9;
+}
+
+.data-table th {
+    padding: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.data-table td {
+    padding: 15px 16px;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+.data-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.inline-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.inline-actions .admin-button {
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+.inline-actions details[open] {
+    flex-basis: 100%;
+}
+
+.inline-actions details[open] > form {
+    margin-top: 12px;
+}
+
+/* =========================
+    IMAGE UPLOAD WIDGET
+========================= */
+
+.image-widget {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.image-mode-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+.btn-img-tab {
+    padding: 9px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-img-tab.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-img-tab:hover {
+    border-color: #2563eb;
+}
+
+.img-preview-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.img-preview-tag {
+    width: 80px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.img-preview-text {
+    font-size: 12px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+    TAXONOMY / CATEGORIES
+========================= */
+
+.tax-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+}
+
+.tax-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tax-chip input {
+    margin: 0;
+}
+
+.tax-chip:has(input:checked) {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.tax-sub-group {
+    margin-top: 8px;
+    padding: 14px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* =========================
+    PAGINATION
+========================= */
+
+.pagination {
+    padding: 16px 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================
+    RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-top h1 {
+        font-size: 22px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .data-table-wrap {
+        padding: 0;
+    }
+
+    .admin-top {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================
+    Article Options DESIGN
+========================= */
+
+.form-grid .article-options {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.form-grid .article-options .field.check {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    margin: 0;
+    min-height: 48px;
+    background: #f8fafc;
+    border: 1px solid #dbe1e8;
+    border-radius: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.form-grid .article-options input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+}
+
+.form-grid .article-options .field.check:has(input:checked) {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+@media (max-width: 768px) {
+    .form-grid .article-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.form-grid .article-options {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+}

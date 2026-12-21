@@ -1473,7 +1473,7 @@ body.dark-theme .bento-footer {
 
                         <div class="hero-compact-info">
                             <span class="hero-compact-cat">
-                                {{ $item->category?->display_name ?? \App\Helpers\PortalLang::t('adivasi_news_badge') }}
+                                {{ $item->category?->display_name ?? \App\Helpers\PortalLang::t('baaz_ki_nazar_news_badge') }}
                             </span>
 
                             <h3 class="hero-compact-title">

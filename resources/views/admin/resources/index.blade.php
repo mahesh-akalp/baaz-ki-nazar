@@ -4,6 +4,7 @@
 
 @section('content')
     <header class="admin-top"><h1>{{ $definition['label'] }}</h1><span>{{ $items->total() }} records</span></header>
+    <link rel="stylesheet" href="{{ asset('css/admin-resources.css') }}">
 
     @if($resource !== 'comments')
         <details class="panel" open>
@@ -11,6 +12,9 @@
             <form method="post" action="{{ route('admin.resources.store', $resource) }}" enctype="multipart/form-data" class="form-grid" style="margin-top:18px">
                 @csrf
                 @foreach($fields as $field)
+                    @if($field['name'] === 'is_featured')
+                        <div class="article-options">
+                    @endif
                     @php
                         $default = match($field['name']) {
                             'publish_date' => now()->format('Y-m-d\TH:i'),
@@ -55,6 +59,9 @@
                             @endif
                         </label>
                     @endif
+                    @if($field['name'] === 'is_exclusive')
+                        </div>
+                    @endif  
                 @endforeach
                 @if($resource === 'users')<p class="muted field wide">Use a unique email and a password with at least 14 characters.</p>@endif
                 <div class="field wide"><button class="admin-button">Create</button></div>
@@ -69,7 +76,13 @@
                 @forelse($items as $item)
                     <tr>
                         @foreach($definition['columns'] as $column)
-                            @php($cell = data_get($item, $column))
+                            @php
+                                $cell = data_get($item, $column);
+
+                                if ($column === 'category_id') {
+                                    $cell = $item->category?->name ?? '-';
+                                }
+                            @endphp
                             <td>@if(is_bool($cell)){{ $cell ? 'Yes' : 'No' }}@elseif(is_array($cell)){{ \Illuminate\Support\Str::limit(json_encode($cell), 120) }}@else{{ \Illuminate\Support\Str::limit((string)$cell, 180) }}@endif</td>
                         @endforeach
                         <td><div class="inline-actions">
@@ -77,6 +90,9 @@
                                 <form method="post" action="{{ route('admin.resources.update', [$resource, $item->id]) }}" enctype="multipart/form-data" class="form-grid panel" style="min-width:min(620px,75vw)">
                                     @csrf @method('PUT')
                                     @foreach($fields as $field)
+                                        @if($field['name'] === 'is_featured')
+                                            <div class="article-options">
+                                        @endif
                                         @php($value = old($field['name'], $field['type'] === 'checkbox' ? (bool)data_get($item, $field['name']) : data_get($item, $field['name'], '')))
                                         @if($resource === 'users' && $field['name'] === 'role_id')@php($value = old('role_id', $item->roles->first()?->id))@endif
                                         @if($field['type'] === 'image')
@@ -115,6 +131,9 @@
                                                 @else<span>{{ $field['label'] }}</span><input type="{{ $field['type'] }}" name="{{ $field['name'] }}" value="{{ $field['type'] === 'datetime-local' && $value ? \Illuminate\Support\Carbon::parse($value)->format('Y-m-d\TH:i') : $value }}" @required($field['required'] ?? false) @if(!empty($field['max'])) maxlength="{{ $field['max'] }}" @endif>
                                                 @endif
                                             </label>
+                                        @endif
+                                        @if($field['name'] === 'is_exclusive')
+                                            </div>
                                         @endif
                                     @endforeach
                                     <div class="field wide"><button class="admin-button">Save changes</button></div>
