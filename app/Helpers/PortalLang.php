@@ -66,6 +66,8 @@ class PortalLang
             'section_live_tracking' => 'Live Ball-by-Ball Tracking • Cricket Tournament',
             'section_full_scorecards' => 'Full Scorecards →',
             'section_official_feed' => 'Live Tally • Official Election Commission Feed',
+            'hero_sub' => 'Every big story from the country, the states and the world, first',
+            'hero_more' => 'See more news',
             
             // Common News Badges & Actions
             'read_more' => 'Read Full Story',
@@ -254,7 +256,9 @@ class PortalLang
             'section_live_tracking' => 'लाइव बॉल-बाय-बॉल ट्रैकिंग • क्रिकेट टूर्नामेंट',
             'section_full_scorecards' => 'पूरा स्कोरकार्ड →',
             'section_official_feed' => 'लाइव टैली • चुनाव आयोग आधिकारिक फ़ीड',
-            
+            'hero_sub' => 'देश, राज्य और दुनिया की हर बड़ी खबर, सबसे पहले',
+            'hero_more' => 'और भी ख़बरें देखें',
+
             // Common News Badges & Actions
             'read_more' => 'पूरी खबर पढ़ें',
             'min_read' => 'मिनट पढ़ें',
@@ -343,7 +347,7 @@ class PortalLang
             'more_breaking_headlines' => 'अन्य ताज़ा सुर्खियाँ',
             'today' => 'आज',
             'recent' => 'हालिया',
-            'adivasi_news_badge' => 'बाज़ की नज़र',
+            'baaz_ki_nazar_badge' => 'बाज़ की नज़र',
             'viral_velocity' => '🔥 वायरल समाचार',
             'viral_rank_one' => '🔥 #01 वायरल',
             'editorial_wire' => 'संपादकीय वायर',
@@ -442,7 +446,9 @@ class PortalLang
             'section_live_tracking' => 'લાઈવ બોલ-બાય-બોલ ટ્રેકિંગ • ક્રિકેટ ટુર્નામેન્ટ',
             'section_full_scorecards' => 'સંપૂર્ણ સ્કોરકાર્ડ →',
             'section_official_feed' => 'લાઈવ ટેલી • ચૂંટણી પંચ સત્તાવાર ફીડ',
-            
+            'hero_sub' => 'દેશ, રાજ્ય અને દુનિયાના દરેક મોટા સમાચાર, સૌથી પહેલા',
+            'hero_more' => 'વધુ સમાચાર જુઓ',
+
             // Common News Badges & Actions
             'read_more' => 'સંપૂર્ણ અહેવાલ વાંચો',
             'min_read' => 'મિનિટ વાંચન',
