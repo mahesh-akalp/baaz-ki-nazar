@@ -80,17 +80,13 @@ class PortalController extends Controller
 
         $categories = Category::where('is_active', true)
             ->orderBy('order_index')->get();
-        $categoryBlocks = $categories->map(function (Category $category) use ($language) {
-            $hasCategoryLang = News::published()
-                ->where('category_id', $category->id)
-                ->where('language', $language)
-                ->exists();
 
+        // Category sections show every story filed under the category, in any language
+        $categoryBlocks = $categories->map(function (Category $category) {
             return [
                 'category' => $category,
                 'news' => News::published()
-                    ->where('category_id', $category->id)
-                    ->when($hasCategoryLang, fn ($q) => $q->where('language', $language))
+                    ->inCategory($category->id)
                     ->with('category')
                     ->latest('publish_date')
                     ->take(4)
@@ -100,7 +96,7 @@ class PortalController extends Controller
 
         $electionArticle = $published()
             ->where(function ($q) {
-                $q->whereHas('category', fn ($cat) => $cat->whereIn('slug', ['politics', 'elections', 'national']))
+                $q->whereHas('categories', fn ($cat) => $cat->whereIn('slug', ['politics', 'elections', 'national-news']))
                   ->orWhere('title', 'like', '%election%')
                   ->orWhere('title', 'like', '%चुनाव%')
                   ->orWhere('title', 'like', '%ચૂંટણી%')
@@ -111,7 +107,7 @@ class PortalController extends Controller
 
         $sportsArticle = $published()
             ->where(function ($q) {
-                $q->whereHas('category', fn ($cat) => $cat->whereIn('slug', ['sports', 'cricket', 'games']))
+                $q->whereHas('categories', fn ($cat) => $cat->whereIn('slug', ['sports', 'cricket', 'games']))
                   ->orWhere('title', 'like', '%cricket%')
                   ->orWhere('title', 'like', '%क्रिकेट%')
                   ->orWhere('title', 'like', '%ક્રિકેટ%')
@@ -156,9 +152,33 @@ class PortalController extends Controller
     {
         $language = $this->resolveLocale($request);
         $news = News::published()->where('slug', $slug)
-            ->with(['category', 'subCategory', 'author', 'reporter', 'tags'])
+            ->with(['category', 'subCategory', 'categories', 'subCategories', 'author', 'reporter', 'tags'])
             ->firstOrFail();
         $news->increment('view_count');
+
+        $catIds = $news->categories->pluck('id')->all() ?: [$news->category_id];
+
+        $relatedNews = News::published()
+            ->whereIn('news.id', function ($q) use ($catIds) {
+                $q->select('news_id')->from('category_news')->whereIn('category_id', $catIds);
+            })
+            ->where('news.id', '!=', $news->id)
+            ->with('category')
+            ->latest('publish_date')
+            ->take(4)
+            ->get();
+
+        if ($relatedNews->count() < 4) {
+            $exclude = $relatedNews->pluck('id')->push($news->id)->all();
+            $relatedNews = $relatedNews->concat(
+                News::published()
+                    ->whereNotIn('news.id', $exclude)
+                    ->with('category')
+                    ->latest('publish_date')
+                    ->take(4 - $relatedNews->count())
+                    ->get()
+            );
+        }
 
         return view('portal.news', [
             'news' => $news,
@@ -166,8 +186,7 @@ class PortalController extends Controller
             'categories' => Category::where('is_active', true)->orderBy('order_index')->get(),
             'comments' => Comment::where('news_id', $news->id)->where('status', 'approved')
                 ->whereNull('parent_id')->with('replies')->latest()->get(),
-            'relatedNews' => News::published()->where('category_id', $news->category_id)
-                ->where('id', '!=', $news->id)->with('category')->latest('publish_date')->take(4)->get(),
+            'relatedNews' => $relatedNews,
         ]);
     }
 
@@ -185,21 +204,10 @@ class PortalController extends Controller
                 ->firstOrFail();
         }
 
-        // Base query: this category, narrowed to the division when one is selected
-        $base = News::published()
-            ->where('category_id', $category->id)
-            ->when($subCategory, function ($q) use ($subCategory) {
-                $q->where(function ($qq) use ($subCategory) {
-                    $qq->where('sub_category_id', $subCategory->id)
-                    ->orWhereJsonContains('sub_category_ids', $subCategory->id);
-                });
-            });
-
-        // Language fallback now checks inside the selected division too
-        $hasCategoryLang = (clone $base)->where('language', $language)->exists();
-
-        $news = (clone $base)
-            ->when($hasCategoryLang, fn ($q) => $q->where('language', $language))
+        // Every story filed under this category (primary or extra), in any language
+        $news = News::published()
+            ->inCategory($category->id)
+            ->when($subCategory, fn ($q) => $q->inSubCategory($subCategory->id))
             ->with(['category', 'author'])
             ->latest('publish_date')
             ->paginate(12)
@@ -219,24 +227,15 @@ class PortalController extends Controller
         $language = $this->resolveLocale($request);
         $term = trim((string) $request->query('q', ''));
 
-        $hasSearchLang = News::published()
-            ->where('language', $language)
-            ->when(strlen($term) >= 2, function ($query) use ($term) {
-                $query->where(function ($search) use ($term) {
-                    $search->where('title', 'like', "%{$term}%")
-                        ->orWhere('subtitle', 'like', "%{$term}%")
-                        ->orWhere('short_description', 'like', "%{$term}%");
-                });
-            })
-            ->exists();
-
         $news = News::published()->with('category')
-            ->when($hasSearchLang, fn ($q) => $q->where('language', $language))
             ->when(strlen($term) >= 2, function ($query) use ($term) {
                 $query->where(function ($search) use ($term) {
                     $search->where('title', 'like', "%{$term}%")
                         ->orWhere('subtitle', 'like', "%{$term}%")
-                        ->orWhere('short_description', 'like', "%{$term}%");
+                        ->orWhere('short_description', 'like', "%{$term}%")
+                        ->orWhereHas('categories', fn ($c) => $c->where('name', 'like', "%{$term}%"))
+                        ->orWhereHas('subCategories', fn ($s) => $s->where('name', 'like', "%{$term}%"))
+                        ->orWhereHas('tags', fn ($t) => $t->where('name', 'like', "%{$term}%"));
                 });
             })
             ->when(strlen($term) < 2, fn ($query) => $query->whereRaw('1 = 0'))

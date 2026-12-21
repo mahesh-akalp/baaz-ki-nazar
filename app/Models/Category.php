@@ -36,6 +36,12 @@ class Category extends Model
         return $this->hasMany(News::class);
     }
 
+    // Every story listed in this category (primary or extra)
+    public function allNews()
+    {
+        return $this->belongsToMany(News::class, 'category_news');
+    }
+
     public function getDisplayNameAttribute(): string
     {
         return \App\Helpers\PortalLang::categoryName($this->slug, $this->name);

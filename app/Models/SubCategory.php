@@ -32,4 +32,10 @@ class SubCategory extends Model
     {
         return $this->hasMany(News::class);
     }
+
+    // Every story listed in this division (primary or extra)
+    public function allNews()
+    {
+        return $this->belongsToMany(News::class, 'news_sub_category');
+    }
 }

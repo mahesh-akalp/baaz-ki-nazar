@@ -48,6 +48,8 @@
                                 <span>{{ $field['label'] }}</span><select name="{{ $field['name'] }}" @required($field['required'] ?? false)><option value="">Choose…</option>@foreach($field['options'] as $option=>$label)<option value="{{ $option }}" @selected((string)$value === (string)$option)>{{ $label }}</option>@endforeach</select>
                             @elseif($field['type'] === 'textarea')
                                 <span>{{ $field['label'] }}</span><textarea name="{{ $field['name'] }}" @required($field['required'] ?? false) @if(!empty($field['max'])) maxlength="{{ $field['max'] }}" @endif>{{ $value }}</textarea>
+                            @elseif($field['type'] === 'taxonomy')
+                                @include('admin.resources._taxonomy', ['selectedCats' => old('category_ids', []), 'selectedSubs' => old('sub_category_ids', [])])
                             @else
                                 <span>{{ $field['label'] }}</span><input type="{{ $field['type'] }}" name="{{ $field['name'] }}" value="{{ $value }}" @required($field['required'] ?? false) @if(!empty($field['max'])) maxlength="{{ $field['max'] }}" @endif>
                             @endif
@@ -108,6 +110,8 @@
                                                 @if($field['type'] === 'checkbox')<input type="checkbox" name="{{ $field['name'] }}" value="1" @checked($value)><span>{{ $field['label'] }}</span>
                                                 @elseif($field['type'] === 'select')<span>{{ $field['label'] }}</span><select name="{{ $field['name'] }}" @required($field['required'] ?? false)><option value="">Choose…</option>@foreach($field['options'] as $option=>$label)<option value="{{ $option }}" @selected((string)$value === (string)$option)>{{ $label }}</option>@endforeach</select>
                                                 @elseif($field['type'] === 'textarea')<span>{{ $field['label'] }}</span><textarea name="{{ $field['name'] }}" @required($field['required'] ?? false) @if(!empty($field['max'])) maxlength="{{ $field['max'] }}" @endif>@if(is_array($value)){{ json_encode($value, JSON_PRETTY_PRINT) }}@else{{ $value }}@endif</textarea>
+                                                @elseif($field['type'] === 'taxonomy')
+                                                    @include('admin.resources._taxonomy', ['selectedCats' => $item->categories->pluck('id')->all(), 'selectedSubs' => $item->subCategories->pluck('id')->all()])
                                                 @else<span>{{ $field['label'] }}</span><input type="{{ $field['type'] }}" name="{{ $field['name'] }}" value="{{ $field['type'] === 'datetime-local' && $value ? \Illuminate\Support\Carbon::parse($value)->format('Y-m-d\TH:i') : $value }}" @required($field['required'] ?? false) @if(!empty($field['max'])) maxlength="{{ $field['max'] }}" @endif>
                                                 @endif
                                             </label>
@@ -127,8 +131,45 @@
         <div class="pagination">{{ $items->links() }}</div>
     </section>
 
+    <style>
+        .tax-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+        .tax-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #c5d0d5;border-radius:999px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+        .tax-chip input{margin:0}
+        .tax-chip:has(input:checked){background:#e10600;border-color:#e10600;color:#fff}
+        .tax-sub-group{margin-top:4px;padding:10px 12px;background:#f7f9fa;border:1px dashed #c5d0d5;border-radius:6px}
+    </style>
+
     <script>
     document.addEventListener('DOMContentLoaded', function () {
+
+        document.querySelectorAll('.taxonomy-widget').forEach(function (w) {
+            const form = w.closest('form');
+            const primary = form ? form.querySelector('select[name="category_id"]') : null;
+
+            function sync() {
+                const p = primary ? primary.value : '';
+                // the primary category is always included, so hide its checkbox
+                w.querySelectorAll('.tax-cats .tax-chip').forEach(function (chip) {
+                    const isPrimary = chip.dataset.cat === p;
+                    chip.style.display = isPrimary ? 'none' : '';
+                    if (isPrimary) chip.querySelector('input').checked = false;
+                });
+                // show the divisions only for the primary + ticked categories
+                const active = new Set();
+                if (p) active.add(p);
+                w.querySelectorAll('.tax-cats input:checked').forEach(function (cb) { active.add(cb.value); });
+                w.querySelectorAll('.tax-sub-group').forEach(function (g) {
+                    const on = active.has(g.dataset.cat);
+                    g.style.display = on ? '' : 'none';
+                    g.querySelectorAll('input').forEach(function (i) { i.disabled = !on; if (!on) i.checked = false; });
+                });
+            }
+
+            if (primary) primary.addEventListener('change', sync);
+            w.addEventListener('change', sync);
+            sync();
+        });
+
         function initImageWidgets() {
             document.querySelectorAll('.image-widget').forEach(function (widget) {
                 if (widget.dataset.initialized) return;

@@ -58,7 +58,7 @@ class PublicController extends Controller
             $categories = Category::where('is_active', true)->orderBy('order_index')->get();
             $categoryBlocks = [];
             foreach ($categories as $cat) {
-                $newsList = (clone $baseQuery)->where('category_id', $cat->id)
+                $newsList = (clone $baseQuery)->inCategory($cat->id)
                                               ->orderBy('publish_date', 'desc')
                                               ->take(4)
                                               ->get();
@@ -124,8 +124,8 @@ class PublicController extends Controller
      */
     public function getNewsDetail(Request $request, $slug)
     {
-        $news = News::where('slug', $slug)->with(['category', 'subCategory', 'author', 'reporter', 'tags'])->firstOrFail();
-
+        $news = News::where('slug', $slug)->with(['category', 'subCategory', 'categories', 'subCategories', 'author', 'reporter', 'tags'])->firstOrFail();
+        
         // Increment view count asynchronously/safely
         $news->increment('view_count');
 
@@ -138,8 +138,12 @@ class PublicController extends Controller
             ->get();
 
         // Fetch related news (same category, same language, different id)
+        $catIds = $news->categories->pluck('id')->all() ?: [$news->category_id];
+
         $relatedNews = News::published()
-            ->where('category_id', $news->category_id)
+            ->whereIn('news.id', function ($q) use ($catIds) {
+                $q->select('news_id')->from('category_news')->whereIn('category_id', $catIds);
+            })
             ->where('id', '!=', $news->id)
             ->where('language', $news->language)
             ->orderBy('publish_date', 'desc')
@@ -186,7 +190,7 @@ class PublicController extends Controller
         $category = Category::where('slug', $slug)->where('is_active', true)->firstOrFail();
         
         $query = News::published()
-            ->where('category_id', $category->id)
+            ->inCategory($category->id)
             ->where('language', $request->get('lang', config('app.locale', 'hi')))
             ->with(['author', 'reporter', 'category'])
             ->orderBy('publish_date', 'desc');
@@ -194,7 +198,7 @@ class PublicController extends Controller
         if ($request->has('sub_category')) {
             $subCat = SubCategory::where('slug', $request->sub_category)->first();
             if ($subCat) {
-                $query->where('sub_category_id', $subCat->id);
+                $query->inSubCategory($subCat->id);
             }
         }
 
@@ -237,7 +241,7 @@ class PublicController extends Controller
         });
 
         if ($request->has('category_id')) {
-            $query->where('category_id', $request->category_id);
+            $query->inCategory((int) $request->category_id);
         }
         if ($request->has('author_id')) {
             $query->where('author_id', $request->author_id);

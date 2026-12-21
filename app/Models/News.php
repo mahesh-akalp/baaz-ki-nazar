@@ -137,4 +137,60 @@ class News extends Model
             fn ($q) => $q->where('language', $locale)
         );
     }
+
+    protected static function booted(): void
+    {
+        static::saved(function (News $news) {
+            if ($news->category_id && !$news->categories()->whereKey($news->category_id)->exists()) {
+                $news->categories()->attach($news->category_id);
+            }
+            if ($news->sub_category_id && !$news->subCategories()->whereKey($news->sub_category_id)->exists()) {
+                $news->subCategories()->attach($news->sub_category_id);
+            }
+        });
+    }
+
+        // All categories this story appears in (primary one included)
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_news');
+    }
+
+    // All divisions this story appears in
+    public function subCategories()
+    {
+        return $this->belongsToMany(SubCategory::class, 'news_sub_category');
+    }
+
+    public function scopeInCategory($query, int $categoryId)
+    {
+        return $query->whereIn('news.id', function ($q) use ($categoryId) {
+            $q->select('news_id')->from('category_news')->where('category_id', $categoryId);
+        });
+    }
+
+    public function scopeInSubCategory($query, int $subCategoryId)
+    {
+        return $query->whereIn('news.id', function ($q) use ($subCategoryId) {
+            $q->select('news_id')->from('news_sub_category')->where('sub_category_id', $subCategoryId);
+        });
+    }
+
+    /**
+     * Save the full category/division list. The primary category is always included.
+     * The old JSON columns are kept in step so nothing that still reads them breaks.
+     */
+    public function syncTaxonomy(array $categoryIds, array $subCategoryIds = []): void
+    {
+        $categoryIds = array_values(array_unique(array_map('intval', array_filter(array_merge([$this->category_id], $categoryIds)))));
+        $subCategoryIds = array_values(array_unique(array_map('intval', array_filter($subCategoryIds))));
+
+        $this->categories()->sync($categoryIds);
+        $this->subCategories()->sync($subCategoryIds);
+
+        $this->forceFill([
+            'category_ids' => $categoryIds,
+            'sub_category_ids' => $subCategoryIds,
+        ])->saveQuietly();
+    }
 }

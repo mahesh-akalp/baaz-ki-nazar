@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class AdminPortalController extends Controller
 {
@@ -41,11 +42,12 @@ class AdminPortalController extends Controller
         $image = fn (string $name, string $label, bool $required = false) => compact('name', 'label', 'required') + ['type' => 'image'];
         $roles = Role::query()->when(!Auth::user()->hasRole('super_admin'), fn ($query) => $query->where('slug', '!=', 'super_admin'))
             ->orderBy('name')->pluck('name', 'id')->all();
+        $taxonomy = fn (string $name, string $label) => compact('name', 'label') + ['type' => 'taxonomy'];    
 
         return [
             'news' => ['label' => 'News Desk', 'permission' => 'create_news', 'model' => News::class,
                 'columns' => ['title', 'category_id', 'status', 'language', 'publish_date'],
-                'fields' => [$text('title', 'Title', true, 255), $area('subtitle', 'Subtitle', false, 2000), $area('short_description', 'Summary'), $area('full_content', 'Article content', true), $select('category_id', 'Category', Category::orderBy('name')->pluck('name', 'id')->all(), true), $select('author_id', 'Author', Author::orderBy('name')->pluck('name', 'id')->all()), $image('featured_image', 'Featured image'), $select('language', 'Language', ['en' => 'English', 'hi' => 'Hindi', 'gu' => 'Gujarati'], true), $select('status', 'Status', ['draft' => 'Draft', 'pending_review' => 'Pending review', 'published' => 'Published', 'scheduled' => 'Scheduled', 'archived' => 'Archived'], true), $date('publish_date', 'Publish date'), $check('is_featured', 'Featured'), $check('is_breaking', 'Breaking'), $check('is_trending', 'Trending'), $check('is_exclusive', 'Exclusive')]],
+                'fields' => [$text('title', 'Title', true, 255), $area('subtitle', 'Subtitle', false, 2000), $area('short_description', 'Summary'), $area('full_content', 'Article content', true), $select('category_id', 'Primary category', Category::orderBy('order_index')->pluck('name', 'id')->all(), true), $taxonomy('taxonomy', 'Categories and divisions'), $select('author_id', 'Author', Author::orderBy('name')->pluck('name', 'id')->all()), $image('featured_image', 'Featured image'), $select('language', 'Language', ['en' => 'English', 'hi' => 'Hindi', 'gu' => 'Gujarati'], true), $select('status', 'Status', ['draft' => 'Draft', 'pending_review' => 'Pending review', 'published' => 'Published', 'scheduled' => 'Scheduled', 'archived' => 'Archived'], true), $date('publish_date', 'Publish date'), $check('is_featured', 'Featured'), $check('is_breaking', 'Breaking'), $check('is_trending', 'Trending'), $check('is_exclusive', 'Exclusive')]],
             'categories' => ['label' => 'Categories', 'permission' => 'manage_categories', 'model' => Category::class, 'columns' => ['name', 'slug', 'order_index', 'is_active'], 'fields' => [$text('name', 'Name', true), $text('slug', 'Slug', true), $text('icon', 'Icon name'), $text('banner', 'Banner URL'), $text('order_index', 'Display order'), $check('is_active', 'Active')]],
             'subcategories' => ['label' => 'Subcategories', 'permission' => 'manage_categories', 'model' => SubCategory::class, 'columns' => ['name', 'category_id', 'slug', 'is_active'], 'fields' => [$text('name', 'Name', true), $select('category_id', 'Category', Category::orderBy('name')->pluck('name', 'id')->all(), true), $text('slug', 'Slug', true), $check('is_active', 'Active')]],
             'tags' => ['label' => 'Tags', 'permission' => 'manage_tags', 'model' => Tag::class, 'columns' => ['name', 'slug'], 'fields' => [$text('name', 'Name', true), $text('slug', 'Slug', true), $text('meta_title', 'SEO title'), $area('meta_description', 'SEO description'), $text('seo_keywords', 'SEO keywords')]],
@@ -53,7 +55,7 @@ class AdminPortalController extends Controller
             'reporters' => ['label' => 'Reporters', 'permission' => 'manage_users', 'model' => Reporter::class, 'columns' => ['name', 'state', 'district', 'email'], 'fields' => [$text('name', 'Name', true), $text('state', 'State'), $text('district', 'District'), $text('contact', 'Contact'), $text('email', 'Email', true), $image('photo', 'Photo')]],
             'cricket' => ['label' => 'Cricket scores', 'permission' => 'create_news', 'model' => CricketMatch::class, 'columns' => ['match_title', 'team_a', 'team_a_score', 'team_b', 'team_b_score', 'is_live'], 'fields' => [$text('match_title', 'Match title', true), $text('team_a', 'Team A', true), $text('team_a_score', 'Team A score'), $text('team_b', 'Team B', true), $text('team_b_score', 'Team B score'), $area('status_message', 'Status'), $check('is_live', 'Live')]],
             'elections' => ['label' => 'Election results', 'permission' => 'create_news', 'model' => ElectionResult::class, 'columns' => ['election_name', 'party_name', 'alliance_name', 'seats_won', 'seats_leading'], 'fields' => [$text('election_name', 'Election', true), $text('party_name', 'Party', true), $text('alliance_name', 'Alliance'), $text('seats_won', 'Seats won'), $text('seats_leading', 'Seats leading'), $text('total_seats', 'Total seats'), $text('party_color', 'Party color')]],
-            'videos' => ['label' => 'Video news', 'permission' => 'create_news', 'model' => News::class, 'video_only' => true, 'columns' => ['title', 'video_url', 'youtube_embed_code', 'status'], 'fields' => [$text('title', 'Title', true, 255), $select('category_id', 'Category', Category::orderBy('name')->pluck('name', 'id')->all(), true), $area('short_description', 'Summary'), $area('full_content', 'Article content', true), $text('video_url', 'Video URL'), $text('youtube_embed_code', 'YouTube embed URL'), $image('featured_image', 'Thumbnail'), $select('language', 'Language', ['en' => 'English', 'hi' => 'Hindi', 'gu' => 'Gujarati'], true), $select('status', 'Status', ['draft' => 'Draft', 'published' => 'Published'], true), $date('publish_date', 'Publish date')]],
+            'videos' => ['label' => 'Video news', 'permission' => 'create_news', 'model' => News::class, 'video_only' => true, 'columns' => ['title', 'video_url', 'youtube_embed_code', 'status'], 'fields' => [$text('title', 'Title', true, 255), $select('category_id', 'Primary category', Category::orderBy('order_index')->pluck('name', 'id')->all(), true), $taxonomy('taxonomy', 'Categories and divisions'), $area('short_description', 'Summary'), $area('full_content', 'Article content', true), $text('video_url', 'Video URL'), $text('youtube_embed_code', 'YouTube embed URL'), $image('featured_image', 'Thumbnail'), $select('language', 'Language', ['en' => 'English', 'hi' => 'Hindi', 'gu' => 'Gujarati'], true), $select('status', 'Status', ['draft' => 'Draft', 'published' => 'Published'], true), $date('publish_date', 'Publish date')]],
             'users' => ['label' => 'User management', 'permission' => 'manage_users', 'model' => User::class, 'columns' => ['name', 'email', 'is_active'], 'fields' => [$text('name', 'Name', true), $text('email', 'Email', true), ['name' => 'password', 'label' => 'Password (leave blank when editing)', 'type' => 'password'], $select('role_id', 'Role', $roles, true), $check('is_active', 'Active')]],
             'ads' => ['label' => 'Advertisements', 'permission' => 'manage_ads', 'model' => Advertisement::class, 'columns' => ['title', 'position', 'type', 'is_active'], 'fields' => [$text('title', 'Title', true), $select('position', 'Position', ['header' => 'Header', 'sidebar' => 'Sidebar', 'in-content' => 'In content', 'footer' => 'Footer'], true), $select('type', 'Type', ['image' => 'Image', 'code' => 'Code'], true), $area('code', 'Ad code'), $text('image_path', 'Image path or URL'), $text('destination_url', 'Destination URL'), $date('start_date', 'Start date'), $date('end_date', 'End date'), $check('is_active', 'Active')]],
             'seo' => ['label' => 'SEO settings', 'permission' => 'manage_seo', 'model' => SeoSetting::class, 'columns' => ['page_type', 'meta_title', 'meta_description'], 'fields' => [$text('page_type', 'Page type', true), $text('meta_title', 'Meta title'), $area('meta_description', 'Meta description'), $text('meta_keywords', 'Meta keywords'), $area('additional_tags', 'Additional tags (JSON)')]],
@@ -94,6 +96,15 @@ class AdminPortalController extends Controller
         if ($resource === 'users') {
             $query->with('roles');
         }
+
+        $taxonomyCategories = collect();
+        if (in_array($resource, ['news', 'videos'], true)) {
+            $query->with(['categories', 'subCategories']);
+            $taxonomyCategories = Category::where('is_active', true)
+                ->with(['subCategories' => fn ($q) => $q->where('is_active', true)])
+                ->orderBy('order_index')->get();
+        }
+
         if ($resource === 'social-links') {
             $query->orderBy('order_index')->orderBy('id');
         } else {
@@ -104,6 +115,7 @@ class AdminPortalController extends Controller
             'definition' => $definition,
             'fields' => $definition['fields'],
             'items' => $query->paginate(20),
+            'taxonomyCategories' => $taxonomyCategories,
         ]);
     }
 
@@ -124,6 +136,9 @@ class AdminPortalController extends Controller
             $record->roles()->sync([$roleId]);
         } else {
             $record = $definition['model']::create($data);
+            if (in_array($resource, ['news', 'videos'], true)) {
+                $record->syncTaxonomy($data['category_ids'] ?? [], $data['sub_category_ids'] ?? []);
+            }
         }
 
         $this->flushNewsCache($resource);
@@ -148,6 +163,9 @@ class AdminPortalController extends Controller
             $record->roles()->sync([$roleId]);
         } else {
             $record->update($data);
+            if (in_array($resource, ['news', 'videos'], true)) {
+                $record->syncTaxonomy($data['category_ids'] ?? [], $data['sub_category_ids'] ?? []);
+            }
         }
 
         $this->flushNewsCache($resource);
@@ -260,6 +278,15 @@ class AdminPortalController extends Controller
                 $rules[$name] = ['nullable', 'integer', 'min:0'];
                 continue;
             }
+
+            if ($field['type'] === 'taxonomy') {
+                $rules['category_ids'] = ['nullable', 'array'];
+                $rules['category_ids.*'] = ['integer', 'exists:categories,id'];
+                $rules['sub_category_ids'] = ['nullable', 'array'];
+                $rules['sub_category_ids.*'] = ['integer', 'exists:sub_categories,id'];
+                continue;
+            }
+
             $required = !empty($field['required']) && !($updating && $resource === 'users' && $name === 'password');
             $rules[$name] = [$required ? 'required' : 'nullable'];
             if ($field['type'] === 'select') {
@@ -347,6 +374,10 @@ class AdminPortalController extends Controller
             }
         }
 
+        if (in_array($resource, ['news', 'videos'], true)) {
+            $this->prepareTaxonomy($data);
+        }
+
         if (isset($data['title']) && in_array($resource, ['news', 'videos'], true)) {
             $baseSlug = !empty($data['slug'])
                 ? \App\Helpers\PortalLang::slugify($data['slug'])
@@ -372,5 +403,34 @@ class AdminPortalController extends Controller
                 Cache::forget("homepage_{$language}");
             }
         }
+    }
+
+    /**
+     * Normalise the category/division choices:
+     * - the primary category is always part of the list
+     * - every division must belong to one of the chosen categories
+     * - the primary division is the first one inside the primary category
+     */
+    private function prepareTaxonomy(array &$data): void
+    {
+        $primary = (int) ($data['category_id'] ?? 0);
+
+        $cats = collect($data['category_ids'] ?? [])->map(fn ($v) => (int) $v)->push($primary)->filter()->unique()->values();
+        $subs = collect($data['sub_category_ids'] ?? [])->map(fn ($v) => (int) $v)->filter()->unique()->values();
+
+        $primarySub = null;
+        if ($subs->isNotEmpty()) {
+            $subModels = SubCategory::whereIn('id', $subs)->get(['id', 'category_id']);
+            if ($subModels->contains(fn ($s) => !$cats->contains($s->category_id))) {
+                throw ValidationException::withMessages([
+                    'sub_category_ids' => 'Each division must belong to one of the selected categories.',
+                ]);
+            }
+            $primarySub = $subModels->firstWhere('category_id', $primary) ?? $subModels->first();
+        }
+
+        $data['category_ids'] = $cats->all();
+        $data['sub_category_ids'] = $subs->all();
+        $data['sub_category_id'] = $primarySub?->id;
     }
 }
