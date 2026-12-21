@@ -576,7 +576,7 @@ body.light-theme .search-pill-btn {
 }
 /* ================= 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) ================= */
 .site-nav-bar {
-    background: #FFFFFF;
+    background: var(--brand-color, #e10600);
     border-top: none;
     border-bottom: 1px solid var(--border-color, var(--border-color));
     position: sticky;
@@ -588,7 +588,7 @@ body.light-theme .search-pill-btn {
 }
 
 body.dark-theme .site-nav-bar {
-    background: #161616;
+    background: var(--brand-color, #e10600);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: none;
 }
@@ -626,7 +626,7 @@ body.dark-theme .site-nav-bar {
     padding: 14px 10px;
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--nav-text);
+    color: #ffffff;
     white-space: nowrap;
     position: relative;
     transition: color 0.15s ease, background-color 0.15s ease;
@@ -646,10 +646,11 @@ body.dark-theme .site-nav-bar {
     font-weight: 700;
 }
 .nav-item-link.active {
-    color: var(--brand-color);
-    background: transparent;
+    color: #ffffff;
+    background: var(--brand-color, #e10600);
     font-weight: 700;
     box-shadow: none;
+    border-bottom: 2px solid #000000;
 }
 .nav-item-link.active::after {
     content: '';
@@ -1674,4 +1675,25 @@ body.dark-theme .drawer-link.active {
     background: var(--brand-color);
     border-color: var(--brand-color);
     color: #ffffff;
+}
+
+.site-nav-bar {
+    background-color: #b80500;
+}
+
+.site-nav-bar .nav-item-link {
+    color: #ffffff;
+    border-bottom: 3px solid transparent;
+}
+
+.site-nav-bar .nav-item-link:hover {
+    background-color: #a00400;
+    color: #ffffff;
+}
+
+.site-nav-bar .nav-item-link.active,
+.site-nav-bar .nav-item-link[aria-current="page"] {
+    background-color: var(--brand-color, #e10600);
+    color: #ffffff;
+    border-bottom: 3px solid #161616;
 }

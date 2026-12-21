@@ -78,7 +78,7 @@
                     <!-- 1. Text-to-Speech Player Controls (6 Languages Supported) -->
                     <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
                         <!-- Primary Play/Pause Button -->
-                        <button id="ttsPlayBtn" type="button" class="tts-action-btn" style="background:var(--brand-color); color:#070D0B; border:none; padding:8px 16px; border-radius:6px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s;">
+                        <button id="ttsPlayBtn" type="button" class="tts-action-btn" style="background:var(--brand-color); color:#fff; border:none; padding:8px 16px; border-radius:6px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all 0.2s;">
                             <span id="ttsPlayIcon" style="display:inline-flex; align-items:center;">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
                             </span>
@@ -249,7 +249,7 @@
                         Facebook
                     </button>
                     <!-- X / Twitter -->
-                    <button type="button" onclick="shareToPlatform('twitter')" style="background:#070D0B; color:#F8FAFC; border:none; padding:7px 13px; border-radius:6px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+                    <button type="button" onclick="shareToPlatform('twitter')" style="background:#070D0B; color:#fff; border:none; padding:7px 13px; border-radius:6px; font-size:12.5px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                         Post
                     </button>
@@ -290,7 +290,7 @@
                     $authorPerson = $news->author ?? $news->reporter;
                 @endphp
                 <div style="margin-top:20px; background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:22px; display:flex; gap:18px; align-items:flex-start; box-shadow:var(--shadow-sm);">
-                    <div style="width:56px; height:56px; border-radius:50%; background:var(--brand-color); color: #070D0B; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex-shrink:0;">
+                    <div style="width:56px; height:56px; border-radius:50%; background:var(--brand-color); color: #fff; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex-shrink:0;">
                         {{ strtoupper(substr($authorPerson->name, 0, 1)) }}
                     </div>
                     <div style="flex:1;">
@@ -332,7 +332,7 @@
                         <input name="email" required type="email" maxlength="255" placeholder="{{ \App\Helpers\PortalLang::t('your_email') }}" value="{{ old('email') }}" style="width:100%; min-width:0; padding:10px 14px; border:1px solid var(--border-color); border-radius:6px; font-size:13.5px; background:var(--card-bg); color:var(--text-main);">
                     </div>
                     <textarea name="comment" required maxlength="1000" rows="3" placeholder="{{ \App\Helpers\PortalLang::t('comment_placeholder') }}" style="width:100%; min-width:0; padding:12px 14px; border:1px solid var(--border-color); border-radius:6px; font-size:13.5px; resize:vertical; background:var(--card-bg); color:var(--text-main);">{{ old('comment') }}</textarea>
-                    <button type="submit" style="justify-self:start; background:var(--brand-color); color:#070D0B; border:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer;">
+                    <button type="submit" style="justify-self:start; background:var(--brand-color); color:#fff; border:none; padding:10px 20px; border-radius:6px; font-weight:700; font-size:13px; cursor:pointer;">
                         {{ \App\Helpers\PortalLang::t('submit_comment') }}
                     </button>
                 </form>
@@ -1158,7 +1158,7 @@
             grid.style.maxWidth = '840px';
             grid.style.margin = '0 auto';
             focusBtn.style.background = 'var(--brand-color)';
-            focusBtn.style.color = '#070D0B';
+            focusBtn.style.color = '#fff';
             focusBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>${@json(\App\Helpers\PortalLang::t('exit_focus'))}</span>`;
         } else {
             sidebar.style.display = 'block';

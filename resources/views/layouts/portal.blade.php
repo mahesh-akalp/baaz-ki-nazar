@@ -147,8 +147,8 @@
         <div class="masthead-inner">
             <!-- Left: Date & Weather -->
             <div class="masthead-left">
-                <span class="masthead-date">{{ \App\Helpers\PortalLang::formatDate(now()) }}</span>
-                <span class="masthead-weather">
+                <span class="masthead-date" id="current-date">{{ \App\Helpers\PortalLang::formatDate(now()) }}</span>
+                <!-- <span class="masthead-weather">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="4"></circle>
                         <path d="M12 2v2"></path>
@@ -161,7 +161,7 @@
                         <path d="m19.07 4.93-1.41 1.41"></path>
                     </svg>
                     {{ \App\Helpers\PortalLang::t('weather_loc') }}
-                </span>
+                </span> -->
             </div>
 
             <!-- Center: Logo & Tagline -->
@@ -723,6 +723,19 @@
                 const isOpen = wrap.classList.toggle('open');
                 btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const dateElement = document.getElementById('current-date');
+
+            if (!dateElement) return;
+
+            dateElement.textContent = new Intl.DateTimeFormat('hi-IN', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(new Date());
         });
     </script>
 

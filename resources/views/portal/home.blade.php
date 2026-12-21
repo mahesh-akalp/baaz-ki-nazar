@@ -179,7 +179,7 @@
                     <div>
                         <a href="{{ route('news.show', $trendingLeadArticle->slug) }}" style="display:block; border-radius:12px; overflow:hidden; aspect-ratio:16/9; background:#111A17; position:relative; margin-bottom:16px;">
                             <img src="{{ $trendingLeadArticle->thumbnail ?: $trendingLeadArticle->featured_image ?: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&auto=format&fit=crop&q=80' }}" alt="{{ $trendingLeadArticle->title }}" style="width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease;" loading="lazy">
-                            <span class="cyber-badge" style="position:absolute; top:12px; left:12px; background:var(--brand-color, var(--brand-color)); color:#070D0B; border-color:transparent; font-size:11px; padding:4px 10px;">
+                            <span class="cyber-badge" style="position:absolute; top:12px; left:12px; background:var(--brand-color, var(--brand-color)); color:#fff; border-color:transparent; font-size:11px; padding:4px 10px;">
                                 {{ \App\Helpers\PortalLang::t('viral_rank_one') }}
                             </span>
                         </a>

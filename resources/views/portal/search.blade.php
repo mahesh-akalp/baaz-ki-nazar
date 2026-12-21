@@ -27,7 +27,7 @@
     .search-page-btn {
         padding: 12px 22px;
         background: var(--brand-color);
-        color: #070D0B;
+        color: #fff;
         border: none;
         border-radius: var(--radius-sm);
         font-weight: 700;

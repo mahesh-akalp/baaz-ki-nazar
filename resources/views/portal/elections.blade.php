@@ -115,7 +115,7 @@
         left: 50%;
         transform: translateX(-50%);
         background: #ffffff;
-        color: #070D0B;
+        color: #fff;
         font-size: 10px;
         font-weight: 900;
         padding: 2px 7px;
@@ -235,7 +235,7 @@
         font-weight: 900;
         padding: 4px 12px;
         border-radius: 6px;
-        color: #070D0B;
+        color: #fff;
     }
     .alliance-total {
         font-size: 36px;
@@ -385,7 +385,7 @@
     }
     .refresh-btn:hover {
         background: var(--brand-color);
-        color: #070D0B;
+        color: #fff;
         border-color: var(--brand-color);
     }
 

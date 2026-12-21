@@ -46,7 +46,7 @@
                 </label>
             </div>
 
-            <button type="submit" style="background:var(--brand-color); color:#070D0B; border:none; padding:12px; border-radius:6px; font-weight:800; font-size:14px; cursor:pointer; margin-top:8px;">
+            <button type="submit" style="background:var(--brand-color); color:#fff; border:none; padding:12px; border-radius:6px; font-weight:800; font-size:14px; cursor:pointer; margin-top:8px;">
                 Sign In to CMS
             </button>
         </form>
