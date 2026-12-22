@@ -341,7 +341,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div>
-                <!-- <div class="footer-brand">{{ \App\Helpers\PortalLang::t('brand_name') }}</div> -->
+                <div class="footer-brand">{{ \App\Helpers\PortalLang::t('brand_name') }}</div>
                 <img src="{{ asset('images/baaz-logo.png') }}" alt="{{ \App\Helpers\PortalLang::t('brand_name') }}" style="height:70px;width:70px;border-radius:50%;display:block;margin-bottom:12px;">
                 <p class="footer-desc">
                     {{ \App\Helpers\PortalLang::t('footer_about_desc') }}
@@ -351,12 +351,12 @@
                         {{ \App\Helpers\PortalLang::t('footer_ethics_badge') }}
                     </span>
                 </div>
-                <!-- <div style="margin-top:18px;">
+                <div style="margin-top:18px;">
                     <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:#ffffff; margin-bottom:10px;">
                         {{ \App\Helpers\PortalLang::t('follow_us') }}
                     </div>
                     @include('components.social-links')
-                </div> -->
+                </div>
             </div>
             <div>
                 <h4 class="footer-col-title">{{ \App\Helpers\PortalLang::t('footer_categories') }}</h4>

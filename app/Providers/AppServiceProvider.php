@@ -69,7 +69,6 @@ class AppServiceProvider extends ServiceProvider
                                 ->orderBy('id')
                                 ->get();
                         });
-                        $socialLinks = [];
                         $view->with('socialLinks', $socialLinks);
                     } else {
                         $view->with('socialLinks', collect());
