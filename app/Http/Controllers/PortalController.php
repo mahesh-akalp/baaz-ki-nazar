@@ -53,10 +53,19 @@ class PortalController extends Controller
     {
         $language = $this->resolveLocale($request);
 
-        $hasLanguageArticles = News::where('status', 'published')->where('language', $language)->exists();
+        // Previously used to filter news based on the selected language.
+        // Currently disabled because language selection should only
+        // translate menus and section headings, not filter news content.
 
+        // $hasLanguageArticles = News::where('status', 'published')
+        //     ->where('language', $language)->exists();
+
+        // $published = fn () => News::published()
+        //     ->when($hasLanguageArticles, fn ($q) => $q->where('language', $language))
+        //     ->with(['category', 'author']);
+
+        // Fetch published news across all languages.
         $published = fn () => News::published()
-            ->when($hasLanguageArticles, fn ($q) => $q->where('language', $language))
             ->with(['category', 'author']);
 
         $breakingNews = $published()->where('is_breaking', true)
