@@ -32,7 +32,7 @@
             @csrf
             <div>
                 <label style="display:block; font-size:12.5px; font-weight:700; color:var(--text-main); margin-bottom:6px;">Staff Email Address</label>
-                <input required type="email" name="email" value="{{ old('email') }}" autocomplete="username" placeholder="editor@aadivasisamachar.com" style="width:100%; padding:10px 14px; border:1px solid var(--border-color); border-radius:6px; font-size:14px; background:var(--bg-color); color:var(--text-main);">
+                <input required type="email" name="email" value="{{ old('email') }}" autocomplete="username" placeholder="editor@baazkinazar.com" style="width:100%; padding:10px 14px; border:1px solid var(--border-color); border-radius:6px; font-size:14px; background:var(--bg-color); color:var(--text-main);">
             </div>
 
             <div>

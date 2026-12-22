@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/v1/admin/
 
-Sitemap: https://aadivasisamachar.com/api/v1/sitemap.xml
+Sitemap: https://baazkinazar.com/api/v1/sitemap.xml

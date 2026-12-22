@@ -12,7 +12,7 @@ This package contains the complete, standalone codebase and database for **Baaz 
 
 ### Step 2: Import the Database
 1. Open **phpMyAdmin** in your hosting control panel.
-2. Create a database (e.g. `aadivasi_news` or `rajm_news`) with collation `utf8mb4_unicode_ci`.
+2. Create a database (e.g. `baaz_ki_nazar_news`) with collation `utf8mb4_unicode_ci`.
 3. Go to the **Import** tab.
 4. Select the file **`latest_database_export.sql`** (included in the root of this project) and click **Import**.
 

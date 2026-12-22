@@ -366,7 +366,7 @@
                 <h4 class="footer-col-title">{{ \App\Helpers\PortalLang::t('footer_editorial_office') }}</h4>
                 <p style="font-size:13px; line-height:1.6; margin-bottom:12px;">
                     {{ \App\Helpers\PortalLang::t('footer_office_address') }}<br>
-                    Email: contact@aadivasisamachar.com
+                    Email: contact@baazkinazar.com
                 </p>
                 <p style="font-size:12px; color:var(--text-muted);">
                     {{ \App\Helpers\PortalLang::t('footer_office_tagline') }}

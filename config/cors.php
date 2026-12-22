@@ -21,7 +21,7 @@ return [
 
     'allowed_origins' => array_filter(explode(',', env(
         'CORS_ALLOWED_ORIGINS',
-        'http://localhost:5173,https://aadivasisamachar.com,https://www.aadivasisamachar.com'
+        'http://localhost:5173,https://baazkinazar.com,https://www.baazkinazar.com'
     ))),
 
     'allowed_origins_patterns' => [],
