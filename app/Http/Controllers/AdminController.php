@@ -513,7 +513,7 @@ class AdminController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'position' => 'required|in:header,sidebar,article,footer,popup',
-            'type' => 'required|in:adsense,admanager,banner',
+            'type' => 'required|in:adsense,admanager,banner,image,code',
         ]);
 
         $ad = Advertisement::create($request->all());
