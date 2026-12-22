@@ -15,6 +15,7 @@ class HtmlSanitizer
         'p' => [], 'br' => [], 'strong' => [], 'b' => [], 'em' => [], 'i' => [], 'u' => [],
         'h2' => [], 'h3' => [], 'blockquote' => [], 'ul' => [], 'ol' => [], 'li' => [],
         'a' => ['href', 'title'], 'img' => ['src', 'alt', 'title'],
+        'figure' => [], // only valid embed placeholders survive (handled separately)
     ];
 
     // removed together with everything inside them
@@ -23,7 +24,7 @@ class HtmlSanitizer
         'select', 'svg', 'math', 'link', 'meta', 'noscript', 'template', 'head', 'title',
     ];
 
-    private const BLOCKS = ['p', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote', 'div', 'table'];
+    private const BLOCKS = ['p', 'ul', 'ol', 'li', 'h2', 'h3', 'blockquote', 'div', 'table', 'figure'];
 
     public static function clean(?string $html): string
     {
@@ -56,13 +57,13 @@ class HtmlSanitizer
         return trim($out);
     }
 
-    /** True when there is no visible text and no image. */
+    /** True when there is no visible text, no image and no embed. */
     public static function isEmpty(string $html): bool
     {
         $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $text = preg_replace('/[\s\x{00A0}]+/u', '', $text);
 
-        return $text === '' && !preg_match('/<img\b/i', $html);
+        return $text === '' && !preg_match('/<(img|figure)\b/i', $html);
     }
 
     private static function walk(DOMNode $parent): void
@@ -91,6 +92,30 @@ class HtmlSanitizer
                     self::unwrap($node, $parent);
                     continue;
                 }
+            }
+
+            // Embed placeholder: <figure class="embed" data-embed="youtube" data-url="...">
+            if ($tag === 'figure') {
+                if (!$node->hasAttribute('data-embed')) {
+                    self::unwrap($node, $parent); // an ordinary figure: keep its content only
+                    continue;
+                }
+                $provider = strtolower($node->getAttribute('data-embed'));
+                $parsed = EmbedRenderer::parse($node->getAttribute('data-url'));
+                if (!$parsed || $parsed['provider'] !== $provider) {
+                    $parent->removeChild($node);
+                    continue;
+                }
+                while ($node->firstChild) {
+                    $node->removeChild($node->firstChild);
+                }
+                foreach (iterator_to_array($node->attributes) as $attr) {
+                    $node->removeAttribute($attr->name);
+                }
+                $node->setAttribute('class', 'embed');
+                $node->setAttribute('data-embed', $parsed['provider']);
+                $node->setAttribute('data-url', $parsed['url']);
+                continue;
             }
 
             foreach (iterator_to_array($node->attributes) as $attr) {

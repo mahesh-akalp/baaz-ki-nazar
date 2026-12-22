@@ -234,7 +234,7 @@
                         $body = nl2br(e($body));
                     }
                 @endphp
-                {!! $body !!}
+                {!! \App\Support\EmbedRenderer::render($body) !!}
             </div>
 
             <!-- ================= SOCIAL SHARE BAR ================= -->
@@ -664,6 +664,14 @@
     .article-rich-text blockquote { margin: 1.4em 0; padding: 12px 18px; border-left: 4px solid var(--brand-color); background: var(--page-bg); font-style: italic; }
     .article-rich-text a { color: var(--brand-color); text-decoration: underline; text-underline-offset: 3px; }
     .article-rich-text img { display: block; max-width: 100%; height: auto; margin: 1.4em auto; border-radius: 10px; }
+
+    .article-rich-text .embed-block { margin: 1.6em 0; }
+    .embed-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+    .article-rich-text .embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100% !important; max-width: none !important; aspect-ratio: auto !important; border: 0; }
+    .embed-frame.embed-tall { aspect-ratio: auto; height: 600px; max-width: 520px; margin: 0 auto; background: transparent; }
+    .embed-twitter, .embed-instagram { display: flex; justify-content: center; }
+    .article-rich-text .embed-block blockquote { border: 0; background: none; padding: 0; margin: 0 auto; font-style: normal; }
+    .embed-twitter .twitter-tweet { margin: 0 auto !important; }
 </style>
 @endpush
 
@@ -765,6 +773,7 @@
             const blockNodes = bodyElem.querySelectorAll('p, h1, h2, h3, h4, h5, h6, li, blockquote');
             if (blockNodes && blockNodes.length > 0) {
                 blockNodes.forEach(node => {
+                    if (node.closest('.embed-block')) return;
                     const txt = (node.innerText || node.textContent || '').trim();
                     if (txt.length > 1) rawSegments.push(txt);
                 });
