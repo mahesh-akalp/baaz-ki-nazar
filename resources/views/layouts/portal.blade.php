@@ -147,21 +147,8 @@
         <div class="masthead-inner">
             <!-- Left: Date & Weather -->
             <div class="masthead-left">
-                <span class="masthead-date" id="current-date">{{ \App\Helpers\PortalLang::formatDate(now()) }}</span>
-                <!-- <span class="masthead-weather">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="4"></circle>
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="m4.93 4.93 1.41 1.41"></path>
-                        <path d="m17.66 17.66 1.41 1.41"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="m6.34 17.66-1.41 1.41"></path>
-                        <path d="m19.07 4.93-1.41 1.41"></path>
-                    </svg>
-                    {{ \App\Helpers\PortalLang::t('weather_loc') }}
-                </span> -->
+                <span class="masthead-date" id="current-date"></span>
+                <span class="masthead-date" id="current-time"></span>
             </div>
 
             <!-- Center: Logo & Tagline -->
@@ -727,15 +714,29 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             const dateElement = document.getElementById('current-date');
+            const timeElement = document.getElementById('current-time');
 
-            if (!dateElement) return;
+            if (!dateElement || !timeElement) return;
 
-            dateElement.textContent = new Intl.DateTimeFormat('hi-IN', {
+            const now = new Date();
+
+            const date = new Intl.DateTimeFormat('hi-IN', {
                 weekday: 'long',
                 day: 'numeric',
                 month: 'long',
-                year: 'numeric'
-            }).format(new Date());
+                year: 'numeric',
+                timeZone: 'Asia/Kolkata'
+            }).format(now);
+
+            const time = new Intl.DateTimeFormat('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true,
+                timeZone: 'Asia/Kolkata'
+            }).format(now);
+
+            dateElement.textContent = date;
+            timeElement.textContent = time;
         });
     </script>
 
