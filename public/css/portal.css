@@ -575,7 +575,7 @@ body.light-theme .search-pill-btn {
     color: var(--text-main);
 }
 /* ================= 3. NAVIGATION BAR (CLEAN & MODERN EDITORIAL BAR) ================= */
-.site-nav-bar {
+/* .site-nav-bar {
     background: var(--brand-color, #e10600);
     border-top: none;
     border-bottom: 1px solid var(--border-color, var(--border-color));
@@ -603,7 +603,7 @@ body.dark-theme .site-nav-bar {
     gap: 6px;
     position: relative;
 
-    /* Prevent dropdown clipping */
+    // Prevent dropdown clipping 
     overflow: visible;
 
     scrollbar-width: none;
@@ -728,6 +728,131 @@ body.dark-theme .nav-item-link.active::after {
 .nav-dropdown-menu a:hover {
     background: #161616;
     color: var(--blue-accent);
+} */
+
+.site-nav-bar {
+    background-color: var(--brand-dark);            /* #b80500 */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: visible;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+body.dark-theme .site-nav-bar {
+    background-color: #8f0400;                      /* a little deeper on the dark page */
+    border-bottom-color: rgba(0, 0, 0, 0.4);
+}
+
+.site-nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 clamp(16px, 2.5vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+    gap: 6px;
+    position: relative;
+    overflow: visible;                              /* keeps the dropdowns from being clipped */
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.site-nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-item-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* One set of link rules for light and dark mode */
+.nav-item-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 10px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border-bottom: 3px solid transparent;           /* the only underline */
+    white-space: nowrap;
+    position: relative;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    text-transform: capitalize;
+    letter-spacing: 0.1px;
+    border-radius: 0;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: none;
+}
+.nav-item-link:hover {
+    background-color: rgba(0, 0, 0, 0.22);
+    color: #ffffff;
+}
+.nav-item-link.active,
+.nav-item-link[aria-current="page"] {
+    background-color: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    font-weight: 700;
+    border-bottom-color: #ffffff;
+}
+.nav-item-link.active::after { display: none; }     /* old underline, no longer needed */
+
+.nav-chevron {
+    width: 8px;
+    height: 5px;
+    margin-left: 2px;
+    transition: transform 0.2s ease;
+    opacity: 0.85;
+    stroke: currentColor;
+}
+.nav-item-wrap:hover .nav-chevron,
+.nav-item-wrap.open .nav-chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown: dark panel with a red top edge */
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 3px solid var(--brand-color);
+    border-radius: 0 0 10px 10px;
+    padding: 6px 0;
+    min-width: 200px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    z-index: 1001;
+}
+.nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -13px;
+    left: 0;
+    right: 0;
+    height: 13px;
+}
+.nav-item-wrap:hover .nav-dropdown-menu,
+.nav-item-wrap.open .nav-dropdown-menu {
+    display: block !important;
+}
+.nav-dropdown-menu a {
+    display: block;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 550;
+    color: #F6F6F7;
+    text-align: left;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+.nav-dropdown-menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ff6b66;
 }
 
 /* ================= 4. TRENDING TOPICS PILL BAR ================= */
@@ -1552,8 +1677,8 @@ body.dark-theme .portal-toast {
 
 /* "More" menu */
 button.nav-item-link {
-    background: none;
-    border: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
     font-family: inherit;
 }
 .nav-more .nav-dropdown-menu {
@@ -1677,23 +1802,40 @@ body.dark-theme .drawer-link.active {
     color: #ffffff;
 }
 
+/* ===== Menu bar: brand red ===== */
 .site-nav-bar {
-    background-color: #b80500;
+    background-color: var(--brand-dark);          /* #b80500 */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+body.dark-theme .site-nav-bar {
+    background-color: #8f0400;                    /* slightly deeper so it isn't glaring on the dark page */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.4);
 }
 
-.site-nav-bar .nav-item-link {
+body .site-nav-bar .nav-item-link {
     color: #ffffff;
     border-bottom: 3px solid transparent;
+    background: transparent;
 }
-
-.site-nav-bar .nav-item-link:hover {
-    background-color: #a00400;
+body .site-nav-bar .nav-item-link:hover {
+    background-color: rgba(0, 0, 0, 0.22);
     color: #ffffff;
 }
-
-.site-nav-bar .nav-item-link.active,
-.site-nav-bar .nav-item-link[aria-current="page"] {
-    background-color: var(--brand-color, #e10600);
+body .site-nav-bar .nav-item-link.active,
+body .site-nav-bar .nav-item-link[aria-current="page"] {
+    background-color: rgba(0, 0, 0, 0.28);
     color: #ffffff;
-    border-bottom: 3px solid #161616;
+    border-bottom-color: #ffffff;
+}
+body .site-nav-bar .nav-item-link.active::after {
+    display: none;                                /* the border above replaces the old underline */
+}
+
+/* Dropdown: dark panel with a red top edge */
+.site-nav-bar .nav-dropdown-menu {
+    border-top: 3px solid var(--brand-color);
+}
+.site-nav-bar .nav-dropdown-menu a.current {
+    color: #ff6b66;
 }
