@@ -1168,6 +1168,12 @@ body.dark-theme .search-modal-box {
     flex-wrap: wrap;
 }
 
+/* Remove global focus outline from search modal input */
+.modal-search-form input:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
 /* ================= 8. RESPONSIVE MOBILE DRAWER ================= */
 .mobile-drawer-overlay {
     position: fixed;

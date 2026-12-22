@@ -210,6 +210,35 @@ class AdminPortalController extends Controller
         return redirect()->route('admin.media')->with('status', 'File uploaded.');
     }
 
+    public function uploadEditorImage(Request $request)
+    {
+        abort_unless(Auth::user()->hasRole('super_admin') || Auth::user()->hasPermission('create_news'), 403);
+        $request->validate(['image' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120']]);
+
+        $file = $request->file('image');
+        $path = $file->store('uploads', 'public');
+
+        $mirrorDir = public_path('storage/uploads');
+        if (!is_dir($mirrorDir)) {
+            @mkdir($mirrorDir, 0755, true);
+        }
+        $sourcePath = storage_path('app/public/'.$path);
+        if (file_exists($sourcePath)) {
+            @copy($sourcePath, $mirrorDir.'/'.basename($path));
+        }
+
+        Media::create([
+            'filename' => $file->getClientOriginalName(),
+            'filepath' => 'storage/'.$path,
+            'filetype' => $file->getClientOriginalExtension(),
+            'size' => $file->getSize(),
+            'mime_type' => $file->getMimeType(),
+            'folder_name' => 'uploads',
+        ]);
+
+        return response()->json(['url' => asset('storage/'.$path)]);
+    }
+
     public function media()
     {
         $this->definition('authors');
@@ -371,6 +400,13 @@ class AdminPortalController extends Controller
         if (in_array($resource, ['news', 'videos'], true)) {
             if (($data['status'] ?? null) === 'published' && empty($data['publish_date'])) {
                 $data['publish_date'] = now();
+            }
+        }
+
+        if (in_array($resource, ['news', 'videos'], true) && isset($data['full_content'])) {
+            $data['full_content'] = \App\Support\HtmlSanitizer::clean($data['full_content']);
+            if (\App\Support\HtmlSanitizer::isEmpty($data['full_content'])) {
+                throw ValidationException::withMessages(['full_content' => 'Article content is required.']);
             }
         }
 

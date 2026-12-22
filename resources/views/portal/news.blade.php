@@ -228,7 +228,13 @@
 
             <!-- Full Article Body -->
             <div id="articleBodyText" style="font-family:'Merriweather', Georgia, serif; font-size:17.5px; line-height:1.85; color:var(--text-main);" class="article-rich-text">
-                {!! $news->full_content !!}
+                @php
+                    $body = (string) $news->full_content;
+                    if (!preg_match('/<\/?(p|div|br|ul|ol|h[1-6]|blockquote|table)\b/i', $body)) {
+                        $body = nl2br(e($body));
+                    }
+                @endphp
+                {!! $body !!}
             </div>
 
             <!-- ================= SOCIAL SHARE BAR ================= -->
@@ -648,6 +654,16 @@
         color: var(--text-muted);
         font-weight: 500;
     }
+
+
+    .article-rich-text p { margin: 0 0 1.15em; }
+    .article-rich-text h2 { font-size: 1.45em; line-height: 1.3; font-weight: 800; margin: 1.6em 0 .6em; }
+    .article-rich-text h3 { font-size: 1.2em; line-height: 1.3; font-weight: 800; margin: 1.4em 0 .5em; }
+    .article-rich-text ul, .article-rich-text ol { margin: 0 0 1.15em; padding-left: 1.5em; }
+    .article-rich-text li { margin-bottom: .4em; }
+    .article-rich-text blockquote { margin: 1.4em 0; padding: 12px 18px; border-left: 4px solid var(--brand-color); background: var(--page-bg); font-style: italic; }
+    .article-rich-text a { color: var(--brand-color); text-decoration: underline; text-underline-offset: 3px; }
+    .article-rich-text img { display: block; max-width: 100%; height: auto; margin: 1.4em auto; border-radius: 10px; }
 </style>
 @endpush
 

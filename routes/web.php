@@ -49,6 +49,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/media', [AdminPortalController::class, 'media'])->name('media');
     Route::post('/media', [AdminPortalController::class, 'uploadMedia'])->name('media.upload');
     Route::delete('/media/{id}', [AdminPortalController::class, 'deleteMedia'])->whereNumber('id')->name('media.delete');
+    Route::post('/editor-image', [AdminPortalController::class, 'uploadEditorImage'])->name('admin.editor-image');
 
     Route::get('/{resource}', [AdminPortalController::class, 'index'])
         ->where('resource', 'news|categories|subcategories|tags|authors|reporters|cricket|elections|videos|users|ads|seo|menus|pages|comments|social-links')
