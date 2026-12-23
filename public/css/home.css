@@ -524,30 +524,7 @@ body.dark-theme .hero-compact-title a:hover {
     color: var(--ds-crimson);
 }
 
-/* ================= 3. LIVE ELECTION & SPORTS DUAL BATTLEGROUND ================= */
-.battleground-section {
-    margin-top: 36px;
-    margin-bottom: 36px;
-}
-.battleground-grid-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
-    gap: 24px;
-    align-items: stretch;
-}
-.battleground-grid-split-reverse {
-    display: grid;
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 1.45fr);
-    gap: 24px;
-    align-items: stretch;
-}
-@media (max-width: 991px) {
-    .battleground-grid-split,
-    .battleground-grid-split-reverse {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-}
+/* ================= 3. SECTION HEADLINE BAR ================= */
 .section-headline-bar {
     display: flex;
     align-items: center;
@@ -1207,7 +1184,6 @@ body.dark-theme .bento-footer {
         font-size: 12.5px;
         line-height: 1.35;
     }
-    .battleground-section,
     .trending-hub-section,
     .desks-section {
         margin-top: 24px;

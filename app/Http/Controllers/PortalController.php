@@ -129,12 +129,6 @@ class PortalController extends Controller
             $trendingList = $trendingNews;
         }
 
-        $headlinesLeadArticle = $latestNews->skip(2)->first() ?? $latestNews->first();
-        $headlinesList = $latestNews->skip(3)->take(5);
-        if ($headlinesList->isEmpty()) {
-            $headlinesList = $latestNews->take(5);
-        }
-
         return view('portal.home', [
             'language' => $language,
             'categories' => $categories,
@@ -144,8 +138,6 @@ class PortalController extends Controller
             'trendingNews' => $trendingNews,
             'trendingLeadArticle' => $trendingLeadArticle,
             'trendingList' => $trendingList,
-            'headlinesLeadArticle' => $headlinesLeadArticle,
-            'headlinesList' => $headlinesList,
             'categoryBlocks' => $categoryBlocks,
             'cricketMatches' => CricketMatch::latest()->take(3)->get(),
             'electionResults' => ElectionResult::orderByDesc('seats_won')->take(6)->get(),
