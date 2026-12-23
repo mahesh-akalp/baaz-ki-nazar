@@ -88,10 +88,6 @@ class PortalFeaturesTest extends TestCase
         $this->assertStringContainsString('सात', $hi);
         $this->assertStringContainsString('नब्बे', $hi);
 
-        $gu = \App\Services\SpeechNormalizer::normalize('ચૂંટણી 7 તબક્કામાં થશે અને 90 કરોડ મતદારો.', 'gu');
-        $this->assertStringContainsString('સાત', $gu);
-        $this->assertStringContainsString('નેવું', $gu);
-
         $mr = \App\Services\SpeechNormalizer::normalize('निवडणूक 7 टप्प्यात होईल आणि 90 कोटी मतदार.', 'mr');
         $this->assertStringContainsString('सात', $mr);
         $this->assertStringContainsString('नव्वद', $mr);

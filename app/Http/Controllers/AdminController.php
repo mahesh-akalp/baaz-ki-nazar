@@ -151,7 +151,6 @@ class AdminController extends Controller
         // Invalidate cache
         Cache::forget("homepage_en");
         Cache::forget("homepage_hi");
-        Cache::forget("homepage_gu");
 
         return response()->json(['message' => 'News article created successfully.', 'news' => $news], 201);
     }
@@ -187,7 +186,6 @@ class AdminController extends Controller
         // Invalidate cache
         Cache::forget("homepage_en");
         Cache::forget("homepage_hi");
-        Cache::forget("homepage_gu");
 
         return response()->json(['message' => 'News article updated successfully.', 'news' => $news]);
     }
@@ -200,7 +198,6 @@ class AdminController extends Controller
         // Invalidate cache
         Cache::forget("homepage_en");
         Cache::forget("homepage_hi");
-        Cache::forget("homepage_gu");
 
         return response()->json(['message' => 'News article deleted successfully.']);
     }
@@ -794,7 +791,6 @@ class AdminController extends Controller
 
         Cache::forget('homepage_en');
         Cache::forget('homepage_hi');
-        Cache::forget('homepage_gu');
 
         return response()->json(['message' => 'SEO settings saved.', 'seo' => $seo], 201);
     }
@@ -840,7 +836,7 @@ class AdminController extends Controller
             'meta_title' => $request->meta_title ?: $request->title,
             'meta_description' => $request->meta_description ?: Str::limit(strip_tags($request->full_content), 150),
         ]));
-        Cache::forget('homepage_en'); Cache::forget('homepage_hi'); Cache::forget('homepage_gu');
+        Cache::forget('homepage_en'); Cache::forget('homepage_hi');
         return response()->json(['message' => 'Video news created.', 'news' => $news], 201);
     }
 
@@ -848,14 +844,14 @@ class AdminController extends Controller
     {
         $news = News::findOrFail($id);
         $news->update($request->all());
-        Cache::forget('homepage_en'); Cache::forget('homepage_hi'); Cache::forget('homepage_gu');
+        Cache::forget('homepage_en'); Cache::forget('homepage_hi');
         return response()->json(['message' => 'Video news updated.', 'news' => $news]);
     }
 
     public function destroyVideoNews($id)
     {
         News::findOrFail($id)->delete();
-        Cache::forget('homepage_en'); Cache::forget('homepage_hi'); Cache::forget('homepage_gu');
+        Cache::forget('homepage_en'); Cache::forget('homepage_hi');
         return response()->json(['message' => 'Video news deleted.']);
     }
 }

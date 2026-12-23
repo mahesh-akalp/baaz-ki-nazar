@@ -26,7 +26,7 @@ class IndicNlpService
         }
 
         // Only run Indic normalization for Indic scripts
-        if ($lang !== 'hi' && $lang !== 'gu' && $lang !== 'mr') {
+        if ($lang !== 'hi' && $lang !== 'mr') {
             return $text;
         }
 

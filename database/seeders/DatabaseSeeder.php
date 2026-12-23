@@ -226,21 +226,6 @@ class DatabaseSeeder extends Seeder
                 'district' => 'New Delhi',
                 'location' => 'नई दिल्ली',
                 'lang' => 'hi'
-            ],
-            [
-                'title' => 'ચૂંટણી પંચ દ્વારા સામાન્ય ચૂંટણીની તારીખો જાહેર: આચારસંહિતા અમલી',
-                'subtitle' => 'ગુજરાતમાં બહુચર્ચિત ચૂંટણી પ્રક્રિયા માટે તૈયારીઓ પૂર્ણ',
-                'short' => 'ચૂંટણી પંચે આજે બપોરે યોજાયેલી પત્રકાર પરિષદમાં સામાન્ય ચૂંટણીઓની જાહેરાત કરી છે. આ સાથે જ સમગ્ર દેશમાં આદર્શ આચારસંહિતા લાગુ થઈ ગઈ છે.',
-                'content' => '<p>ગુજરાત સહિત દેશભરમાં લોકસભા ચૂંટણીઓ માટે તારીખો જાહેર કરવામાં આવી છે. રાજ્યમાં કાયદો અને વ્યવસ્થા જળવાઈ રહે તે માટે લોખંડી બંદોબસ્ત ગોઠવવામાં આવશે.</p><p>ચૂંટણીની જાહેરાત સાથે જ કોઈ પણ નવી સરકારી યોજનાઓ કે લોકાર્પણ કરી શકાશે નહીં. ઈલેક્ટ્રોનિક વોટિંગ મશીન (EVM) ના યોગ્ય સંચાલન અંગે અધિકારીઓને જરૂરી તાલીમ પણ આપી દેવામાં આવી છે.</p>',
-                'category_slug' => 'politics',
-                'is_breaking' => true,
-                'is_featured' => true,
-                'is_trending' => true,
-                'is_exclusive' => false,
-                'state' => 'Gujarat',
-                'district' => 'Gandhinagar',
-                'location' => 'ગાંધીનગર',
-                'lang' => 'gu'
             ]
         ];
 
@@ -418,8 +403,8 @@ class DatabaseSeeder extends Seeder
         SeoSetting::create([
             'page_type' => 'homepage',
             'meta_title' => 'Baaz ki Nazar - India\'s Leading Digital News Portal',
-            'meta_description' => 'Breaking News, Latest News, Technology, Sports, Entertainment and State updates in English, Hindi, and Gujarati.',
-            'meta_keywords' => 'news, breaking news, india news, sports, technology, gujarat, hindi, gujarati'
+            'meta_description' => 'Breaking News, Latest News, Technology, Sports, Entertainment and State updates in English and Hindi.',
+            'meta_keywords' => 'news, breaking news, india news, sports, technology, gujarat, hindi'
         ]);
 
         // 12. Seed Analytics for Dashboard Charts

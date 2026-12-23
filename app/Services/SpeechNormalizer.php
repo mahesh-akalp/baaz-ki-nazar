@@ -13,9 +13,6 @@ class SpeechNormalizer
             // Devanagari (Hindi, Marathi)
             '०' => '0', '१' => '1', '२' => '2', '३' => '3', '४' => '4',
             '५' => '5', '६' => '6', '७' => '7', '८' => '8', '९' => '9',
-            // Gujarati
-            '૦' => '0', '૧' => '1', '૨' => '2', '૩' => '3', '૪' => '4',
-            '૫' => '5', '૬' => '6', '૭' => '7', '૮' => '8', '૯' => '9',
             // Bengali
             '০' => '0', '১' => '1', '২' => '2', '৩' => '3', '৪' => '4',
             '৫' => '5', '৬' => '6', '৭' => '7', '৮' => '8', '৯' => '9',
@@ -38,7 +35,6 @@ class SpeechNormalizer
 
         return match ($lang) {
             'hi' => self::normalizeHindi($text),
-            'gu' => self::normalizeGujarati($text),
             'mr' => self::normalizeMarathi($text),
             'bn' => self::normalizeBengali($text),
             'ta' => self::normalizeTamil($text),
@@ -146,79 +142,6 @@ class SpeechNormalizer
         // Convert any remaining isolated numbers (including attached with hindi words like 7चरणों -> सात चरणों)
         $text = preg_replace_callback('/(\d+)/u', function ($m) use ($numToHindi) {
             return ' ' . $numToHindi($m[1]) . ' ';
-        }, $text);
-
-        return trim(preg_replace('/\s+/u', ' ', $text));
-    }
-
-    private static function normalizeGujarati(string $text): string
-    {
-        $guWords = [
-            0 => 'શૂન્ય', 1 => 'એક', 2 => 'બે', 3 => 'ત્રણ', 4 => 'ચાર', 5 => 'પાંચ',
-            6 => 'છ', 7 => 'સાત', 8 => 'આઠ', 9 => 'નવ', 10 => 'દસ',
-            11 => 'અગિયાર', 12 => 'બાર', 13 => 'તેર', 14 => 'ચૌદ', 15 => 'પંદર',
-            16 => 'સોળ', 17 => 'સત્તર', 18 => 'અઢાર', 19 => 'ઓગણિસ', 20 => 'વીસ',
-            21 => 'એકવીસ', 22 => 'બાવીસ', 23 => 'તેવીસ', 24 => 'ચોવીસ', 25 => 'પચ્ચીસ',
-            26 => 'છવીસ', 27 => 'સત્તાવીસ', 28 => 'અઠ્ઠાવીસ', 29 => 'ઓગણત્રીસ', 30 => 'ત્રીસ',
-            31 => 'એકત્રીસ', 32 => 'બત્રીસ', 33 => 'તેત્રીસ', 34 => 'ચોત્રીસ', 35 => 'પાંત્રીસ',
-            36 => 'છત્રીસ', 37 => 'સડત્રીસ', 38 => 'અડત્રીસ', 39 => 'ઓગણચાલીસ', 40 => 'ચાલીસ',
-            41 => 'એકતાલીસ', 42 => 'બેતાલીસ', 43 => 'તેતાલીસ', 44 => 'ચુંમાલીસ', 45 => 'પીસ્તાલીસ',
-            46 => 'છેતાલીસ', 47 => 'સુડતાલીસ', 48 => 'અડતાલીસ', 49 => 'ઓગણપચાસ', 50 => 'પચાસ',
-            51 => 'એકાવન', 52 => 'બાવન', 53 => 'ત્રેપન', 54 => 'ચોપન', 55 => 'પંચાવન',
-            56 => 'છપ્પન', 57 => 'સત્તાવન', 58 => 'અઠ્ઠાવન', 59 => 'ઓગણસાઈઠ', 60 => 'સાઈઠ',
-            61 => 'એકસઠ', 62 => 'બાસઠ', 63 => 'તેરસઠ', 64 => 'ચોસઠ', 65 => 'પાંસઠ',
-            66 => 'છાસઠ', 67 => 'સડસઠ', 68 => 'અડસઠ', 69 => 'અગણોસિત્તેર', 70 => 'સિત્તેર',
-            71 => 'એકોતેર', 72 => 'બોતેર', 73 => 'તેરોતેર', 74 => 'ચોતેર', 75 => 'પંચોતેર',
-            76 => 'છોતેર', 77 => 'સંતોતેર', 78 => 'અઠોતેર', 79 => 'ઓગણાએંસી', 80 => 'એંસી',
-            81 => 'એક્યાસી', 82 => 'બ્યાસી', 83 => 'ત્યાંસી', 84 => 'ચોર્યાસી', 85 => 'પંચાસી',
-            86 => 'છ્યાસી', 87 => 'સત્તાસી', 88 => 'અઠ્યાસી', 89 => 'નેવ્યાસી', 90 => 'નેવું',
-            91 => 'એકાણું', 92 => 'બાણું', 93 => 'ત્રાણું', 94 => 'ચોરાણું', 95 => 'પંચાણું',
-            96 => 'છન્નું', 97 => 'સત્તાણું', 98 => 'અઠ્ઠાણું', 99 => 'નવ્વાણું', 100 => 'સો'
-        ];
-
-        $numToGu = function ($n) use (&$numToGu, $guWords): string {
-            $num = (int)$n;
-            if (isset($guWords[$num])) return $guWords[$num];
-            if ($num < 1000) {
-                $h = intdiv($num, 100);
-                $rem = $num % 100;
-                return ($guWords[$h] ?? $h) . ' સો' . ($rem > 0 ? ' ' . ($guWords[$rem] ?? $numToGu($rem)) : '');
-            }
-            if ($num < 100000) {
-                $th = intdiv($num, 1000);
-                $rem = $num % 1000;
-                return $numToGu($th) . ' હજાર' . ($rem > 0 ? ' ' . $numToGu($rem) : '');
-            }
-            if ($num < 10000000) {
-                $lakh = intdiv($num, 100000);
-                $rem = $num % 100000;
-                return $numToGu($lakh) . ' લાખ' . ($rem > 0 ? ' ' . $numToGu($rem) : '');
-            }
-            if ($num < 100000000000) {
-                $crore = intdiv($num, 10000000);
-                $rem = $num % 10000000;
-                return $numToGu($crore) . ' કરોડ' . ($rem > 0 ? ' ' . $numToGu($rem) : '');
-            }
-            return (string)$num;
-        };
-
-        $text = preg_replace('/(\d+)\s*%/u', '$1 ટકા', $text);
-        $text = preg_replace('/[₹]\s*(\d+)/u', '$1 રૂપિયા', $text);
-        $text = preg_replace('/\bRs\.?\s*(\d+)/ui', '$1 રૂપિયા', $text);
-        $text = preg_replace('/\$\s*(\d+)/u', '$1 ડોલર', $text);
-
-        // Decimals
-        $text = preg_replace_callback('/(\d+)\.(\d+)/u', function ($m) use ($numToGu) {
-            $intPart = $numToGu($m[1]);
-            $decDigits = str_split($m[2]);
-            $decWords = array_map(function ($d) use ($numToGu) {
-                return $numToGu($d);
-            }, $decDigits);
-            return $intPart . ' પોઇન્ટ ' . implode(' ', $decWords);
-        }, $text);
-
-        $text = preg_replace_callback('/(\d+)/u', function ($m) use ($numToGu) {
-            return ' ' . $numToGu($m[1]) . ' ';
         }, $text);
 
         return trim(preg_replace('/\s+/u', ' ', $text));

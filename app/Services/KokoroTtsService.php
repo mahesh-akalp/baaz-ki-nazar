@@ -20,7 +20,7 @@ class KokoroTtsService
     }
 
     /**
-     * Synthesize speech for English, Hindi, Gujarati, Marathi, Bengali, Tamil text.
+     * Synthesize speech for English, Hindi, Marathi, Bengali, Tamil text.
      * Returns binary audio data or null on failure.
      */
     public function synthesize(string $text, string $lang = 'en', float $speed = 1.0): ?string
@@ -55,7 +55,6 @@ class KokoroTtsService
         try {
             $ttsLang = match ($lang) {
                 'hi' => 'hi',
-                'gu' => 'gu',
                 'mr' => 'mr',
                 'bn' => 'bn',
                 'ta' => 'ta',

@@ -11,7 +11,7 @@ class SetLocaleMiddleware
     /**
      * Supported locales in the application.
      */
-    protected array $supportedLocales = ['hi', 'en', 'gu'];
+    protected array $supportedLocales = ['hi', 'en'];
 
     public function handle(Request $request, Closure $next): Response
     {
@@ -36,6 +36,12 @@ class SetLocaleMiddleware
         // 3. Fallback safety
         if (!in_array($locale, $this->supportedLocales, true)) {
             $locale = config('app.locale', 'hi');
+
+            // Replace a saved locale that is not supported, since views read it from the session
+            session([
+                'app_locale' => $locale,
+                'portal_lang' => $locale,
+            ]);
         }
 
         // 4. Set application locale globally

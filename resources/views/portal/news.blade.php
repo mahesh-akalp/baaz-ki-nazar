@@ -718,14 +718,6 @@
             statusTemplate: 'हिन्दी में समाचार वाचन',
             completedText: 'समाचार वाचन समाप्त हुआ।'
         },
-        gu: {
-            langTag: 'gu-IN',
-            playLabel: 'સમાચાર સાંભળો',
-            playingLabel: 'વાંચન ચાલુ...',
-            pausedLabel: 'અટકાવેલ',
-            statusTemplate: 'ગુજરાતીમાં સમાચાર વાંચન',
-            completedText: 'સમાચાર વાંચન પૂર્ણ થયું.'
-        },
         mr: {
             langTag: 'mr-IN',
             playLabel: 'बातमी ऐका',
@@ -814,7 +806,7 @@
             const cleaned = s.replace(/\s+/g, ' ').trim();
             if (cleaned.length > 1) {
                 if (cleaned.length > 140) {
-                    const subParts = cleaned.split(/([,;:—]|\s+(?:और|तथा|कि|लेकिन|પણ|આમ|आणि|এবং|மற்றும்|and|but|that)\s+)/);
+                    const subParts = cleaned.split(/([,;:—]|\s+(?:और|तथा|कि|लेकिन|आणि|এবং|மற்றும்|and|but|that)\s+)/);
                     let subBuf = '';
                     subParts.forEach(sp => {
                         if ((subBuf + sp).length > 120) {

@@ -143,7 +143,7 @@ return new class extends Migration
             $table->string('district')->nullable();
             $table->string('state')->nullable();
             $table->string('country')->default('India');
-            $table->string('language')->default('en'); // 'en', 'hi', 'gu' etc.
+            $table->string('language')->default('en'); // 'en', 'hi' etc.
             
             // SEO
             $table->string('meta_title')->nullable();

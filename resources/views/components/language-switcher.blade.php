@@ -3,7 +3,6 @@
         $curr = app()->getLocale();
         $label = match($curr) {
             'hi' => 'हिन्दी',
-            'gu' => 'ગુજરાતી',
             default => 'English'
         };
     @endphp
@@ -18,9 +17,6 @@
         </a>
         <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" class="{{ $curr === 'en' ? 'active' : '' }}">
             English
-        </a>
-        <a href="{{ request()->fullUrlWithQuery(['lang' => 'gu']) }}" class="{{ $curr === 'gu' ? 'active' : '' }}">
-            ગુજરાતી (Gujarati)
         </a>
     </div>
 </div>

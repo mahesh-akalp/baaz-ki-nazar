@@ -31,19 +31,6 @@ class LangHelper
             'comments'           => 'Comments',
             'footer_copyright'   => 'All Rights Reserved.',
         ],
-        'gu' => [
-            'brand_name'         => 'દલિત સમાચાર',
-            'tagline'            => 'સત્ય • નિષ્ઠા • સ્વતંત્રતા',
-            'nav_home'           => 'મુખ્ય પૃષ્ઠ',
-            'nav_breaking'       => 'બ્રેકિંગ ન્યૂઝ',
-            'nav_trending'       => 'ટ્રેન્ડિંગ',
-            'search_placeholder' => 'સમાચાર, વિષય, લેખક શોધો...',
-            'search_button'      => 'શોધો',
-            'read_more'          => 'વધુ વાંચો',
-            'published_on'       => 'પ્રકાશિત તારીખ',
-            'comments'           => 'ટિપ્પણીઓ',
-            'footer_copyright'   => 'સર્વાધિકાર સુરક્ષિત.',
-        ],
     ];
 
     public static function current(): string

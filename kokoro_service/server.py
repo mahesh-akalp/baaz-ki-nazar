@@ -55,7 +55,7 @@ def health():
         "status": "healthy",
         "engine": "kokoro-onnx",
         "indic_nlp": indic_engine.is_available(),
-        "supported_languages": ["en", "hi", "gu"],
+        "supported_languages": ["en", "hi"],
         "voices": ["af_heart", "am_michael", "hf_alpha", "hf_beta", "hm_omega", "hm_psi"]
     }
 
@@ -73,7 +73,7 @@ def list_models():
 @app.post("/v1/nlp/normalize")
 def nlp_normalize(req: NlpRequest):
     """
-    Normalize Indic text (Devanagari, Gujarati, etc.)
+    Normalize Indic text (Devanagari, etc.)
     """
     normalized = indic_engine.normalize(req.text, req.lang)
     return {"normalized_text": normalized, "lang": req.lang}

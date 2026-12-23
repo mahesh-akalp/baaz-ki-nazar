@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 class PortalLang
 {
     /**
-     * Complete translations dictionary for English, Hindi, and Gujarati.
+     * Complete translations dictionary for English and Hindi.
      */
     protected static array $dictionary = [
         'en' => [
@@ -391,116 +391,6 @@ class PortalLang
             'no_comments_yet' => 'अभी तक कोई टिप्पणी नहीं है। अपने विचार साझा करने वाले पहले व्यक्ति बनें!',
         ],
 
-        'gu' => [
-            // Top Bar & Branding
-            'brand_name' => 'બાજની નજર',
-            'breaking_news' => 'બ્રેકિંગ ન્યૂઝ',
-            // 'tagline' => 'સત્ય • નિષ્ઠા • સ્વતંત્રતા',
-            'motto' => 'સ્વદેશી ગૌરવ અને સ્વતંત્ર પત્રકારત્વનો અવાજ',
-            'search_placeholder' => 'સમાચાર, વિષય, લેખક શોધો...',
-            'search_button' => 'શોધો',
-            'welcome_msg' => 'બાજની નજર પોર્ટલમાં તમારું સ્વાગત છે - તમારું અગ્રણી ડિજિટલ દૈનિક',
-            'grassroots_msg' => 'જમીની પત્રકારત્વ • સત્ય • નિષ્ઠા • સ્વતંત્રતા',
-            'weather_loc' => 'અમદાવાદ, 33°C તડકો',
-            
-            // Navigation
-            'nav_home' => 'મુખ્ય પૃષ્ઠ',
-            'nav_world' => 'વિશ્વ',
-            'nav_live' => 'લાઈવ',
-            'nav_sports' => 'રમતગમત',
-            'nav_arts' => 'કળા અને સંસ્કૃતિ',
-            'nav_politics' => 'રાજકારણ',
-            'nav_health' => 'આરોગ્ય',
-            'nav_lifestyle' => 'જીવનશૈલી',
-            'nav_technology' => 'ટેકનોલોજી',
-            'nav_videos' => 'વિડિઓઝ',
-            'nav_epaper' => 'ઈ-પેપર',
-            'nav_fact_check' => 'ફેક્ટ ચેક',
-            // 'nav_live_elections' => '🗳️ લાઈવ ચૂંટણી પરિણામ',
-            'nav_live_sports' => '🏏 લાઈવ મેચ સેન્ટર',
-            'nav_national_regional' => 'રાષ્ટ્રીય અને પ્રાદેશિક',
-            'nav_cinema_culture' => 'સિનેમા અને સંસ્કૃતિ',
-            'nav_all_sports' => 'સમગ્ર રમતગમત કવરેજ',
-            'nav_video_desk' => 'વિડિઓ ડેસ્ક',
-            'nav_fact_check_desk' => 'ફેક્ટ ચેક ડેસ્ક',
-            'nav_more' => 'વધુ',
-            
-            // Home Sections
-            'section_breaking' => 'તાજા સમાચાર અને મુખ્ય અપડેટ્સ',
-            'section_breaking_desc' => 'ત્વરિત સૂચનાઓ અને ચકાસાયેલ અહેવાલો',
-            'section_elections' => 'ચૂંટણી 2026 પરિણામો અને સ્થિતિ',
-            'section_elections_live' => 'લાઈવ પરિણામો',
-            'section_majority_mark' => 'બહુમતીનો આંકડો',
-            'section_view_full_tally' => 'સંપૂર્ણ વિગતો જુઓ →',
-            'section_match_centre' => 'મેચ સેન્ટર',
-            'section_view_scorecards' => 'સ્કોરકાર્ડ જુઓ →',
-            'section_trending_now' => 'ટ્રેન્ડિંગ સમાચાર',
-            'section_trending_desc' => 'વાઈરલ અને સૌથી વધુ વંચાતા સમાચાર',
-            'section_view_all_trending' => 'તમામ ટ્રેન્ડિંગ જુઓ →',
-            'section_top_headlines' => 'મુખ્ય હેડલાઇન્સ',
-            'section_top_headlines_desc' => 'ટોચના રાષ્ટ્રીય અને આંતરરાષ્ટ્રીય સમાચાર',
-            'section_view_all_headlines' => 'તમામ હેડલાઇન્સ જુઓ →',
-            'section_editorial_headline' => 'સંપાદકીય હેડલાઇન્સ',
-            'section_more_top_stories' => 'અન્ય મુખ્ય સમાચારો',
-            'section_explore_desk' => 'ડેસ્ક જુઓ →',
-            'section_live_tracking' => 'લાઈવ બોલ-બાય-બોલ ટ્રેકિંગ • ક્રિકેટ ટુર્નામેન્ટ',
-            'section_full_scorecards' => 'સંપૂર્ણ સ્કોરકાર્ડ →',
-            'section_official_feed' => 'લાઈવ ટેલી • ચૂંટણી પંચ સત્તાવાર ફીડ',
-            'hero_sub' => 'દેશ, રાજ્ય અને દુનિયાના દરેક મોટા સમાચાર, સૌથી પહેલા',
-            'hero_more' => 'વધુ સમાચાર જુઓ',
-
-            // Common News Badges & Actions
-            'read_more' => 'સંપૂર્ણ અહેવાલ વાંચો',
-            'min_read' => 'મિનિટ વાંચન',
-            'views' => 'વખત જોવાયેલ',
-            'shares' => 'શેર',
-            'share' => 'શેર કરો',
-            'copy_link' => 'લિંક કોપી કરો',
-            'comments' => 'ટિપ્પણીઓ',
-            'leave_comment' => 'તમારો અભિપ્રાય આપો',
-            'related_stories' => 'સંબંધિત સમાચારો',
-            'published_on' => 'પ્રકાશિત તારીખ',
-            'by_author' => 'દ્વારા',
-            'reporter' => 'ગ્રાઉન્ડ રિપોર્ટર',
-            'listen_audio' => 'ઓડિયો બુલેટિન સાંભળો',
-            'audio_playing' => 'ઓડિયો ચાલી રહ્યો છે...',
-            'yet_to_bat' => 'બેટિંગ બાકી',
-            'final_status' => 'સમાપ્ત',
-            'live_badge' => 'લાઈવ',
-            'won_badge' => 'વિજય',
-            'lead_badge' => 'આગળ',
-            'total_seats' => 'કુલ બેઠકો',
-            'seats' => 'બેઠકો',
-            'stay_informed' => 'અપડેટ રહો',
-            'search_results_for' => 'શોધ પરિણામો:',
-            'no_articles_found' => 'આ વિભાગમાં કોઈ સમાચાર ઉપલબ્ધ નથી.',
-            
-            // Sports Page
-            'sports_hero_tag' => 'લાઈવ રમતગમત અને ટુર્નામેન્ટ હબ',
-            'sports_hero_title' => 'લાઈવ સ્પોર્ટ્સ હબ અને મેચ સેન્ટર',
-            'sports_hero_desc' => 'લાઈવ બોલ-બાય-બોલ સ્કોરકાર્ડ, ટુર્નામેન્ટ પોઈન્ટ ટેબલ, મેચ શિડ્યુલ અને રમતગમત ડેસ્ક તરફથી વિશેષ અહેવાલો.',
-            'sports_cricket_title' => 'લાઈવ ક્રિકેટ મેચ સેન્ટર',
-            'sports_football_title' => 'ફૂટબોલ અને વૈશ્વિક લીગ',
-            'sports_points_table' => 'ટુર્નામેન્ટ પોઈન્ટ ટેબલ અને સ્થિતિ',
-            'sports_upcoming_fixtures' => 'આગામી મેચ અને કાર્યક્રમ',
-            'sports_reports_analysis' => 'તાજા રમત અહેવાલો અને વિશ્લેષણ',
-            'team_col' => 'ટીમ',
-            'played_col' => 'મેચ',
-            'won_col' => 'જીત',
-            'lost_col' => 'હાર',
-            'points_col' => 'પોઈન્ટ્સ',
-            'nrr_col' => 'એનઆરઆર',
-            
-            // Footer
-            'footer_about_title' => 'બાજની નજર વિશે',
-            'footer_about_desc' => 'બાજની નજર એક અગ્રણી ડિજિટલ મીડિયા મંચ છે જે આદિવાસી પ્રજાના અવાજ, સંશોધનાત્મક પત્રકારત્વ, જમીની વિકાસ અને રાષ્ટ્રીય તથા વૈશ્વિક સમાચારોને નિષ્પક્ષતાથી રજૂ કરવા માટે પ્રતિબદ્ધ છે.',
-            'footer_quick_links' => 'ઝડપી લિંક્સ',
-            'footer_categories' => 'સમાચાર શ્રેણીઓ',
-            'footer_newsletter' => 'અપડેટ મેળવો',
-            'footer_newsletter_desc' => 'અમારા દૈનિક ન્યૂઝલેટર માટે તમારું ઈમેલ દાખલ કરો.',
-            'footer_subscribe_btn' => 'સબ્સ્ક્રાઇબ કરો',
-            'footer_copyright' => 'તમામ હકો સુરક્ષિત. સત્ય અને નિષ્પક્ષ પત્રકારત્વ માટે પ્રતિબદ્ધ.',
-        ]
     ];
 
     /**
@@ -510,132 +400,106 @@ class PortalLang
         'national-news' => [
             'en' => 'National News',
             'hi' => 'राष्ट्रीय समाचार',
-            'gu' => 'રાષ્ટ્રીય સમાચાર',
         ],
         'madhya-pradesh' => [
             'en' => 'Madhya Pradesh',
             'hi' => 'मध्य प्रदेश',
-            'gu' => 'મધ્ય પ્રદેશ',
         ],
         'politics' => [
             'en' => 'Politics',
             'hi' => 'राजनीति',
-            'gu' => 'રાજકારણ',
         ],
         'crime' => [
             'en' => 'Crime',
             'hi' => 'अपराध',
-            'gu' => 'ગુનો',
         ],
         'culture' => [
             'en' => 'Culture',
             'hi' => 'संस्कृति',
-            'gu' => 'સંસ્કૃતિ',
         ],
         'heroes' => [
             'en' => 'Heroes',
             'hi' => 'महानायक',
-            'gu' => 'મહાનાયક',
         ],
         'government-schemes' => [
             'en' => 'Government Schemes',
             'hi' => 'सरकारी योजनाएं',
-            'gu' => 'સરકારી યોજનાઓ',
         ],
         'innovation' => [
             'en' => 'Innovation',
             'hi' => 'नवाचार',
-            'gu' => 'નવીનતા',
         ],
         'articles-interviews' => [
             'en' => 'Articles & Interviews',
             'hi' => 'लेख और साक्षात्कार',
-            'gu' => 'લેખો અને મુલાકાતો',
         ],
         'social-media' => [
             'en' => 'Social Media',
             'hi' => 'सोशल मीडिया',
-            'gu' => 'સોશિયલ મીડિયા',
         ],
         'technology' => [
             'en' => 'Technology',
             'hi' => 'प्रौद्योगिकी',
-            'gu' => 'ટેકનોલોજી',
         ],
         'sports' => [
             'en' => 'Sports',
             'hi' => 'खेल',
-            'gu' => 'રમતગમત',
         ],
         'entertainment' => [
             'en' => 'Entertainment',
             'hi' => 'मनोरंजन',
-            'gu' => 'મનોરંજન',
         ],
         'health' => [
             'en' => 'Health',
             'hi' => 'स्वास्थ्य',
-            'gu' => 'આરોગ્ય',
         ],
         'lifestyle' => [
             'en' => 'Lifestyle',
             'hi' => 'जीवनशैली',
-            'gu' => 'જીવનશૈલી',
         ],
         'world' => [
             'en' => 'World',
             'hi' => 'विश्व',
-            'gu' => 'વિશ્વ',
         ],
         'religion' => [
             'en' => 'Religion',
             'hi' => 'धर्म',
-            'gu' => 'ધર્મ',
         ],
         'baaz-ki-nazar-news' => [
             'en' => 'Baaz ki Nazar News',
             'hi' => 'बाज़ की नज़र',
-            'gu' => 'બાજની નજર',
         ],
         'social-issues' => [
             'en' => 'Social Issues',
             'hi' => 'सामाजिक मुद्दे',
-            'gu' => 'સામાજિક મુદ્દાઓ',
         ],
         'education' => [
             'en' => 'Education',
             'hi' => 'शिक्षा',
-            'gu' => 'શિક્ષણ',
         ],
         'rights-justice' => [
             'en' => 'Rights & Justice',
             'hi' => 'अधिकार और न्याय',
-            'gu' => 'અધિકાર અને ન્યાય',
         ],
         'rights-and-justice' => [
             'en' => 'Rights & Justice',
             'hi' => 'अधिकार और न्याय',
-            'gu' => 'અધિકાર અને ન્યાય',
         ],
         'madhya-pradesh-news' => [
             'en' => 'Madhya Pradesh News',
             'hi' => 'मध्य प्रदेश समाचार',
-            'gu' => 'મધ્ય પ્રદેશ સમાચાર',
         ],
         'chhattisgarh' => [
             'en' => 'Chhattisgarh',
             'hi' => 'छत्तीसगढ़',
-            'gu' => 'છત્તીસગઢ',
         ],
         'uttar-pradesh' => [
             'en' => 'Uttar Pradesh',
             'hi' => 'उत्तर प्रदेश',
-            'gu' => 'ઉત્તર પ્રદેશ',
         ],
         'jobs-education' => [
             'en' => 'Jobs & Education',
             'hi' => 'नौकरी और शिक्षा',
-            'gu' => 'નોકરી અને શિક્ષણ',
         ],
     ];
 
@@ -647,79 +511,64 @@ class PortalLang
         'madhya-pradesh-bhopal' => [
             'en' => 'Bhopal',
             'hi' => 'भोपाल',
-            'gu' => 'ભોપાલ',
         ],
         'madhya-pradesh-indore' => [
             'en' => 'Indore',
             'hi' => 'इंदौर',
-            'gu' => 'ઇન્દોર',
         ],
         'madhya-pradesh-jabalpur' => [
             'en' => 'Jabalpur',
             'hi' => 'जबलपुर',
-            'gu' => 'જબલપુર',
         ],
         'madhya-pradesh-gwalior' => [
             'en' => 'Gwalior',
             'hi' => 'ग्वालियर',
-            'gu' => 'ગ્વાલિયર',
         ],
         'madhya-pradesh-ujjain' => [
             'en' => 'Ujjain',
             'hi' => 'उज्जैन',
-            'gu' => 'ઉજ્જૈન',
         ],
         'madhya-pradesh-sagar' => [
             'en' => 'Sagar',
             'hi' => 'सागर',
-            'gu' => 'સાગર',
         ],
         'madhya-pradesh-rewa' => [
             'en' => 'Rewa',
             'hi' => 'रीवा',
-            'gu' => 'રીવા',
         ],
         'madhya-pradesh-shahdol' => [
             'en' => 'Shahdol',
             'hi' => 'शहडोल',
-            'gu' => 'શહડોલ',
         ],
         'madhya-pradesh-narmadapuram' => [
             'en' => 'Narmadapuram',
             'hi' => 'नर्मदापुरम',
-            'gu' => 'નર્મદાપુરમ',
         ],
         'madhya-pradesh-chambal' => [
             'en' => 'Chambal',
             'hi' => 'चंबल',
-            'gu' => 'ચંબલ',
         ],
 
         // Chhattisgarh
         'chhattisgarh-raipur' => [
             'en' => 'Raipur',
             'hi' => 'रायपुर',
-            'gu' => 'રાયપુર',
         ],
         'chhattisgarh-bilaspur' => [
             'en' => 'Bilaspur',
             'hi' => 'बिलासपुर',
-            'gu' => 'બિલાસપુર',
         ],
         'chhattisgarh-durg' => [
             'en' => 'Durg',
             'hi' => 'दुर्ग',
-            'gu' => 'દુર્ગ',
         ],
         'chhattisgarh-bastar' => [
             'en' => 'Bastar',
             'hi' => 'बस्तर',
-            'gu' => 'બસ્તર',
         ],
         'chhattisgarh-surguja' => [
             'en' => 'Surguja',
             'hi' => 'सरगुजा',
-            'gu' => 'સરગુજા',
         ],
     ];
 
@@ -792,14 +641,6 @@ class PortalLang
         if ($lang === 'hi') {
             $days = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
             $months = ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'];
-            $dayName = $days[$carbon->dayOfWeek];
-            $monthName = $months[$carbon->month - 1];
-            return "{$dayName}, {$carbon->day} {$monthName} {$carbon->year}";
-        }
-
-        if ($lang === 'gu') {
-            $days = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર'];
-            $months = ['જાન્યુઆરી', 'ફેબ્રુઆરી', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટેમ્બર', 'ઓક્ટોબર', 'નવેમ્બર', 'ડિસેમ્બર'];
             $dayName = $days[$carbon->dayOfWeek];
             $monthName = $months[$carbon->month - 1];
             return "{$dayName}, {$carbon->day} {$monthName} {$carbon->year}";

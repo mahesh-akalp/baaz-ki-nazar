@@ -342,11 +342,6 @@ class PublicController extends Controller
                 'nav_home' => 'मुख्य पृष्ठ', 'nav_breaking' => 'ताज़ा खबर', 'nav_trending' => 'ट्रेंडिंग',
                 'nav_epaper' => 'ई-पेपर', 'search_placeholder' => 'खबरें खोजें...', 'comments_title' => 'टिप्पणियां',
                 'comments_post' => 'टिप्पणी करें', 'latest_stories' => 'नवीनतम समाचार', 'featured' => 'विशेष'
-            ],
-            'gu' => [
-                'nav_home' => 'મુખ્ય પૃષ્ઠ', 'nav_breaking' => 'બ્રેકિંગ ન્યૂઝ', 'nav_trending' => 'ટ્રેન્ડિંગ',
-                'nav_epaper' => 'ઈ-પેપર', 'search_placeholder' => 'સમાચાર શોધો...', 'comments_title' => 'ટિપ્પણીઓ',
-                'comments_post' => 'ટિપ્પણી પોસ્ટ કરો', 'latest_stories' => 'નવીનતમ સમાચાર', 'featured' => 'ખાસ'
             ]
         ]);
     }

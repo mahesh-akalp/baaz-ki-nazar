@@ -44,6 +44,32 @@ class PortalLocaleTest extends TestCase
         $hiResponse->assertSee('आदिवासी समाचार');
     }
 
+    public function test_unsupported_locale_falls_back_to_default(): void
+    {
+        $assertHindi = function ($response): void {
+            $response->assertStatus(200);
+            $this->assertSame('hi', app()->getLocale());
+            $this->assertSame('hi', PortalLang::current());
+            $response->assertSee('lang="hi"', false);
+            $response->assertDontSee('lang=xx', false);
+        };
+
+        // Unsupported value saved in the session
+        $response = $this->withSession(['app_locale' => 'xx', 'portal_lang' => 'xx'])->get('/');
+        $assertHindi($response);
+        $response->assertSessionHas('app_locale', 'hi');
+        $response->assertSessionHas('portal_lang', 'hi');
+
+        // Unsupported value saved in the cookie
+        $this->flushSession();
+        $assertHindi($this->withCookie('app_locale', 'xx')->get('/'));
+
+        // Unsupported value in the URL
+        $this->flushSession();
+        $this->get('/?lang=xx')->assertStatus(200)->assertSee('lang="hi"', false);
+        $this->assertSame('hi', PortalLang::current());
+    }
+
     public function test_portal_lang_has_full_en_and_hi_key_parity(): void
     {
         $reflection = new ReflectionClass(PortalLang::class);

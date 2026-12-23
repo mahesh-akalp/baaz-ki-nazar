@@ -107,9 +107,9 @@ class IndicEngine:
                 pass
         return cleaned.split()
 
-    def transliterate(self, text: str, source_lang: str = "hi", target_lang: str = "gu") -> str:
+    def transliterate(self, text: str, source_lang: str, target_lang: str) -> str:
         """
-        Transliterate between Indic scripts (e.g., Hindi to Gujarati).
+        Transliterate between Indic scripts.
         """
         if not text or not INDIC_NLP_AVAILABLE:
             return text

@@ -90,7 +90,6 @@
                             $currLang = \App\Helpers\PortalLang::current();
                             $langLabel = match($currLang) {
                                 'hi' => 'हिन्दी',
-                                'gu' => 'ગુજરાતી',
                                 default => 'English'
                             };
                         @endphp
@@ -101,7 +100,6 @@
                     <div class="lang-dropdown" id="langDropdownMenu">
                         <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}">English</a>
                         <a href="{{ request()->fullUrlWithQuery(['lang' => 'hi']) }}">हिन्दी</a>
-                        <a href="{{ request()->fullUrlWithQuery(['lang' => 'gu']) }}">ગુજરાતી</a>
                     </div>
                 </div>
 
@@ -430,9 +428,6 @@
                     </a>
                     <a href="{{ request()->fullUrlWithQuery(['lang' => 'en']) }}" style="flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:12.5px; font-weight:700; text-decoration:none; transition:all 0.2s; {{ $currLang === 'en' ? 'background:var(--brand-color); color:#ffffff; box-shadow:0 2px 8px var(--brand-glow);' : 'background:var(--card-bg); color:var(--text-main); border:1px solid var(--border-color);' }}">
                         English
-                    </a>
-                    <a href="{{ request()->fullUrlWithQuery(['lang' => 'gu']) }}" style="flex:1; text-align:center; padding:8px 6px; border-radius:8px; font-size:12.5px; font-weight:700; text-decoration:none; transition:all 0.2s; {{ $currLang === 'gu' ? 'background:var(--brand-color); color:#ffffff; box-shadow:0 2px 8px var(--brand-glow);' : 'background:var(--card-bg); color:var(--text-main); border:1px solid var(--border-color);' }}">
-                        ગુજરાતી
                     </a>
                 </div>
             </div>

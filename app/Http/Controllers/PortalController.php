@@ -27,7 +27,7 @@ class PortalController extends Controller
         $requestedLocale = $request->query('lang');
         $cookieLocale = $request->cookie('app_locale');
 
-        if ($requestedLocale && in_array($requestedLocale, ['en', 'hi', 'gu'], true)) {
+        if ($requestedLocale && in_array($requestedLocale, ['en', 'hi'], true)) {
             session([
                 'app_locale' => $requestedLocale,
                 'portal_lang' => $requestedLocale,
@@ -38,7 +38,7 @@ class PortalController extends Controller
             $language = $sessionLocale ?: ($cookieLocale ?: config('app.locale', 'hi'));
         }
 
-        if (!in_array($language, ['en', 'hi', 'gu'], true)) {
+        if (!in_array($language, ['en', 'hi'], true)) {
             $language = config('app.locale', 'hi');
         }
 
@@ -108,7 +108,6 @@ class PortalController extends Controller
                 $q->whereHas('categories', fn ($cat) => $cat->whereIn('slug', ['politics', 'elections', 'national-news']))
                   ->orWhere('title', 'like', '%election%')
                   ->orWhere('title', 'like', '%चुनाव%')
-                  ->orWhere('title', 'like', '%ચૂંટણી%')
                   ->orWhere('title', 'like', '%conduct%');
             })
             ->latest('publish_date')
@@ -119,7 +118,6 @@ class PortalController extends Controller
                 $q->whereHas('categories', fn ($cat) => $cat->whereIn('slug', ['sports', 'cricket', 'games']))
                   ->orWhere('title', 'like', '%cricket%')
                   ->orWhere('title', 'like', '%क्रिकेट%')
-                  ->orWhere('title', 'like', '%ક્રિકેટ%')
                   ->orWhere('title', 'like', '%match%');
             })
             ->latest('publish_date')
@@ -538,7 +536,7 @@ class PortalController extends Controller
         $lang = strtolower($request->get('lang', $defaultLang));
         $speed = (float) $request->get('speed', 1.0);
 
-        if (!in_array($lang, ['en', 'hi', 'gu', 'mr', 'bn', 'ta'], true)) {
+        if (!in_array($lang, ['en', 'hi', 'mr', 'bn', 'ta'], true)) {
             $lang = $defaultLang;
         }
 
