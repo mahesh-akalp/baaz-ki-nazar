@@ -30,8 +30,8 @@ class PublicController extends Controller
     {
         $lang = $request->get('lang', config('app.locale', 'hi'));
         
-        // Cache homepage data for 5 minutes (invalidated when news updates)
-        $data = Cache::remember("homepage_{$lang}", 300, function() use ($lang) {
+        // Cache homepage data for 5 minutes, or until the next article goes live (invalidated when news updates)
+        $data = Cache::remember("homepage_{$lang}", News::secondsUntilNextLive(300), function() use ($lang) {
             // Lists don't need the article body. Leaving it out keeps the cached data under MySQL's
             // max_allowed_packet; the full text comes from /news/detail/{slug}.
             $listColumns = array_values(array_diff(Schema::getColumnListing('news'), ['full_content']));
@@ -129,7 +129,7 @@ class PublicController extends Controller
      */
     public function getNewsDetail(Request $request, $slug)
     {
-        $news = News::where('slug', $slug)->with(['category', 'subCategory', 'categories', 'subCategories', 'author', 'reporter', 'tags'])->firstOrFail();
+        $news = News::published()->where('slug', $slug)->with(['category', 'subCategory', 'categories', 'subCategories', 'author', 'reporter', 'tags'])->firstOrFail();
         
         // Increment view count asynchronously/safely
         $news->increment('view_count');

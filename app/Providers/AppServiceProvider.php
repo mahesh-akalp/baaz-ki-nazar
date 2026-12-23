@@ -48,10 +48,7 @@ class AppServiceProvider extends ServiceProvider
                             ->get();
 
                         if ($breaking->isEmpty()) {
-                            $breaking = News::where('is_breaking', true)->latest('publish_date')->take(6)->get();
-                        }
-                        if ($breaking->isEmpty()) {
-                            $breaking = News::latest('publish_date')->take(6)->get();
+                            $breaking = News::published()->latest('publish_date')->take(6)->get();
                         }
                         $view->with('breakingNews', $breaking);
                     }

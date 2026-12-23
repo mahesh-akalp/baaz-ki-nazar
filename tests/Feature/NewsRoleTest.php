@@ -77,6 +77,7 @@ class NewsRoleTest extends TestCase
         foreach (self::ROLES as $role => [$opens, $seesAll]) {
             foreach (['news', 'videos'] as $page) {
                 $user = $this->staff($role);
+                News::query()->delete(); // The list shows 20 per page, so start each round empty.
                 $old = $this->article(null);
                 $other = $this->article($this->staff('reporter'));
                 $this->actingAs($user);
@@ -123,8 +124,9 @@ class NewsRoleTest extends TestCase
             foreach (['news' => ['published', 'scheduled', 'archived'], 'videos' => ['published']] as $page => $statuses) {
                 foreach ($statuses as $status) {
                     $own = $this->article($user);
-                    $new = $this->form(['status' => $status]);
-                    $update = $this->put("/admin/{$page}/{$own->id}", $this->form(['status' => $status]));
+                    $date = $status === 'scheduled' ? ['publish_date' => now()->addDay()->format('Y-m-d\TH:i')] : [];
+                    $new = $this->form(['status' => $status] + $date);
+                    $update = $this->put("/admin/{$page}/{$own->id}", $this->form(['status' => $status] + $date));
                     $create = $this->post("/admin/{$page}", $new);
 
                     if ($publishes) {

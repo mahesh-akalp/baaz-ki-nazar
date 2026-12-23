@@ -115,18 +115,35 @@ class News extends Model
         return $this->hasMany(Comment::class);
     }
 
-    // Scope for active/published news
+    // Scope for news that visitors can see: published, or scheduled with a publish date that has passed
     public function scopePublished($query)
     {
-        return $query->where('status', 'published')
-                     ->where(function ($q) {
-                         $q->whereNull('publish_date')
-                           ->orWhere('publish_date', '<=', now());
+        return $query->where(function ($q) {
+                         $q->where(fn ($published) => $published
+                               ->where('status', 'published')
+                               ->where(fn ($date) => $date->whereNull('publish_date')->orWhere('publish_date', '<=', now())))
+                           ->orWhere(fn ($scheduled) => $scheduled
+                               ->where('status', 'scheduled')
+                               ->where('publish_date', '<=', now()));
                      })
                      ->where(function ($q) {
                          $q->whereNull('expiry_date')
                            ->orWhere('expiry_date', '>', now());
                      });
+    }
+
+    /** A scheduled article whose publish date has passed, so visitors can see it. */
+    public function isScheduledAndLive(): bool
+    {
+        return $this->status === 'scheduled' && $this->publish_date?->isPast();
+    }
+
+    /** Seconds until the next article goes live, so that cached lists don't delay it. At most $max. */
+    public static function secondsUntilNextLive(int $max): int
+    {
+        $next = static::whereIn('status', ['published', 'scheduled'])->where('publish_date', '>', now())->min('publish_date');
+
+        return $next ? (int) max(1, min($max, ceil(now()->diffInSeconds($next)))) : $max;
     }
 
     /**
@@ -137,7 +154,7 @@ class News extends Model
         $locale = $locale ?: app()->getLocale() ?: config('app.locale', 'hi');
 
         return $query->when(
-            static::where('status', 'published')->where('language', $locale)->exists(),
+            static::published()->where('language', $locale)->exists(),
             fn ($q) => $q->where('language', $locale)
         );
     }

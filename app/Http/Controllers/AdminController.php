@@ -120,6 +120,7 @@ class AdminController extends Controller
             'full_content' => 'required|string',
             'category_id' => 'required|exists:categories,id',
             'status' => 'required|in:draft,pending_review,published,scheduled,archived',
+            'publish_date' => 'nullable|required_if:status,scheduled|date',
         ]);
 
         $slug = $request->filled('slug')
@@ -175,6 +176,7 @@ class AdminController extends Controller
             'full_content' => 'required|string',
             'category_id' => 'required|exists:categories,id',
             'status' => 'required|in:draft,pending_review,published,scheduled,archived',
+            'publish_date' => 'nullable|required_if:status,scheduled|date',
         ]);
 
         $news->update($request->all());

@@ -82,6 +82,9 @@
                                 if ($column === 'category_id') {
                                     $cell = $item->category?->name ?? '-';
                                 }
+                                if ($column === 'status' && $item instanceof \App\Models\News && $item->isScheduledAndLive()) {
+                                    $cell = 'scheduled (live now)';
+                                }
                             @endphp
                             <td>@if(is_bool($cell)){{ $cell ? 'Yes' : 'No' }}@elseif(is_array($cell)){{ \Illuminate\Support\Str::limit(json_encode($cell), 120) }}@else{{ \Illuminate\Support\Str::limit((string)$cell, 180) }}@endif</td>
                         @endforeach

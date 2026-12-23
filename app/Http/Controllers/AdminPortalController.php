@@ -52,7 +52,7 @@ class AdminPortalController extends Controller
         $newsStatus = fn (array $published) => $select('status', 'Status', $canPublish
             ? ['draft' => 'Draft', 'pending_review' => 'Pending review'] + $published
             : ['draft' => 'Draft', 'pending_review' => 'Send for review'], true);
-        $publishDate = $canPublish ? [$date('publish_date', 'Publish date')] : [];
+        $publishDate = $canPublish ? [$date('publish_date', 'Publish date (India time)')] : [];
 
         return [
             'news' => ['label' => 'News Desk', 'permission' => 'create_news', 'model' => News::class,
@@ -106,7 +106,7 @@ class AdminPortalController extends Controller
 
         return view('admin.dashboard', [
             'newsCount' => News::count(),
-            'publishedCount' => News::where('status', 'published')->count(),
+            'publishedCount' => News::published()->count(),
             'draftCount' => News::where('status', 'draft')->count(),
             'commentsCount' => Comment::where('status', 'pending')->count(),
         ]);
@@ -153,6 +153,7 @@ class AdminPortalController extends Controller
         }
 
         $data = $this->validatedData($request, $definition, $resource, false);
+        $this->checkSchedule($data);
         if ($resource === 'users') {
             $roleId = $data['role_id'];
             unset($data['role_id']);
@@ -179,6 +180,7 @@ class AdminPortalController extends Controller
             throw ValidationException::withMessages(['status' => 'This article is already published, scheduled or archived. Please ask an editor to change it.']);
         }
         $data = $this->validatedData($request, $definition, $resource, true);
+        $this->checkSchedule($data, $record instanceof News ? $record : null);
 
         if ($resource === 'users') {
             $roleId = $data['role_id'];
@@ -486,6 +488,23 @@ class AdminPortalController extends Controller
         }
 
         return $slug;
+    }
+
+    /** A scheduled article needs a future publish date. One that is already scheduled may keep its date. */
+    private function checkSchedule(array $data, ?News $record = null): void
+    {
+        if (($data['status'] ?? null) !== 'scheduled') {
+            return;
+        }
+        if (empty($data['publish_date'])) {
+            throw ValidationException::withMessages(['publish_date' => 'Please choose a publish date for a scheduled article.']);
+        }
+
+        $date = \Illuminate\Support\Carbon::parse($data['publish_date']);
+        $sameDate = $record?->status === 'scheduled' && $record->publish_date?->format('Y-m-d H:i') === $date->format('Y-m-d H:i');
+        if (!$date->isFuture() && !$sameDate) {
+            throw ValidationException::withMessages(['publish_date' => 'The publish date of a scheduled article must be in the future (India time).']);
+        }
     }
 
     private function flushNewsCache(string $resource): void
