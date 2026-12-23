@@ -18,6 +18,9 @@ class Reporter extends Model
         'photo',
     ];
 
+    // The only fields sent to the public API. Phone and email stay private.
+    protected $visible = ['id', 'name', 'state', 'district', 'photo'];
+
     public function news()
     {
         return $this->hasMany(News::class);

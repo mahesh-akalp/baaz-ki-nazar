@@ -486,6 +486,7 @@ class AdminController extends Controller
     {
         $status = $request->get('status', 'pending');
         $comments = Comment::where('status', $status)->with('news')->orderBy('id', 'desc')->paginate(20);
+        $comments->getCollection()->makeVisible(['user_id', 'email', 'status', 'ip_address', 'updated_at', 'news']);
         return response()->json($comments);
     }
 
@@ -494,6 +495,7 @@ class AdminController extends Controller
         $request->validate(['status' => 'required|in:approved,rejected,spam']);
         $comment = Comment::findOrFail($id);
         $comment->update(['status' => $request->status]);
+        $comment->makeVisible(['user_id', 'email', 'status', 'ip_address', 'updated_at', 'news']);
         return response()->json(['message' => 'Comment status updated successfully.', 'comment' => $comment]);
     }
 

@@ -20,6 +20,9 @@ class Comment extends Model
         'parent_id',
     ];
 
+    // The only fields sent to the public API. The reader's email and IP address stay private.
+    protected $visible = ['id', 'news_id', 'parent_id', 'name', 'comment', 'created_at', 'replies'];
+
     public function news()
     {
         return $this->belongsTo(News::class);

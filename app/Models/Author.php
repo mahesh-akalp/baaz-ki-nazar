@@ -20,6 +20,9 @@ class Author extends Model
         'mobile',
     ];
 
+    // The only fields sent to the public API. Phone, email and login account stay private.
+    protected $visible = ['id', 'name', 'designation', 'profile_photo', 'biography', 'social_links'];
+
     protected $casts = [
         'social_links' => 'array',
     ];
