@@ -14,15 +14,11 @@
         $lead = $mainHero ?? $heroNews ?? null;
         $used = collect([$lead?->id])->filter();
 
-        // Right-hand list: featured first, then latest, then breaking. 5 stories, no repeats.
-        $listItems = collect($sideHeadlines ?? [])
-            ->concat($latestNews ?? [])
-            ->concat($breakingNews ?? [])
+        // Right-hand list: the 5 latest published stories from any category, without the lead story.
+        $listItems = collect($latestNews ?? [])
             ->reject(fn ($n) => $used->contains($n->id))
-            ->unique('id')->take(5)->values();
+            ->take(5)->values();
 
-        // Where the "see more news" button shows: 'header', 'bottom' or 'both'. Change this one word to decide later.
-        $moreAt = 'header';
         $moreUrl = route('category.show', ($categories ?? collect())->first()?->slug ?? 'national-news');
 
         $lang = $language ?? app()->getLocale();
@@ -49,12 +45,6 @@
                 <h1 class="hx-title">{{ \App\Helpers\PortalLang::t('section_breaking') }}</h1>
                 <p class="hx-sub">{{ \App\Helpers\PortalLang::t('hero_sub') }}</p>
             </div>
-            @if(in_array($moreAt, ['header', 'both'], true))
-                <a href="{{ $moreUrl }}" class="hx-more">
-                    <span>{{ \App\Helpers\PortalLang::t('hero_more') }}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                </a>
-            @endif
         </header>
 
         <div class="hx-grid {{ $listItems->isEmpty() ? 'hx-single' : '' }}">
@@ -137,18 +127,16 @@
                             </span>
                         </article>
                     @endforeach
+
+                    <div class="hx-foot">
+                        <a href="{{ $moreUrl }}" class="hx-more">
+                            <span>{{ \App\Helpers\PortalLang::t('hero_more') }}</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                        </a>
+                    </div>
                 </div>
             @endif
         </div>
-
-        @if(in_array($moreAt, ['bottom', 'both'], true))
-            <div class="hx-foot">
-                <a href="{{ $moreUrl }}" class="hx-more">
-                    <span>{{ \App\Helpers\PortalLang::t('hero_more') }}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                </a>
-            </div>
-        @endif
     </section>
 
     <!-- ================= 2. VIRAL HEATMAP & TRENDING MATRIX ================= -->

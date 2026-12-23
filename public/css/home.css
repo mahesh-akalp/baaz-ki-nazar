@@ -1595,13 +1595,21 @@ body.dark-theme .hx-chip { filter: brightness(1.4); }
     height: 24px;
 }
 
+/* Button under the stories: right-aligned, full width on phones */
 .hx-foot {
-    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 8px 0 10px;
 }
 
 .hx-more {
-    padding: 6px 14px;
-    font-size: 12px;
+    justify-content: center;
+    padding: 8px 16px;
+    border-color: transparent;
+    border-radius: 10px;
+    background: var(--brand-light);
+    font-size: 13px;
 }
 
 /* Mobile */
@@ -1625,5 +1633,10 @@ body.dark-theme .hx-chip { filter: brightness(1.4); }
 
     .hx-wrap {
         padding: 10px;
+    }
+
+    .hx-more {
+        flex: 1;
+        padding: 10px 14px;
     }
 }

@@ -140,7 +140,6 @@ class PortalController extends Controller
             'categories' => $categories,
             'breakingNews' => $breakingNews,
             'heroNews' => $featuredNews->first() ?? $latestNews->first(),
-            'sideHeadlines' => $featuredNews->skip(1)->take(4),
             'latestNews' => $latestNews,
             'trendingNews' => $trendingNews,
             'trendingLeadArticle' => $trendingLeadArticle,
