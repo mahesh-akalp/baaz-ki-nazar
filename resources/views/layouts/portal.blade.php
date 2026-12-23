@@ -339,12 +339,6 @@
                         {{ \App\Helpers\PortalLang::t('footer_ethics_badge') }}
                     </span>
                 </div>
-                <div style="margin-top:18px;">
-                    <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:#ffffff; margin-bottom:10px;">
-                        {{ \App\Helpers\PortalLang::t('follow_us') }}
-                    </div>
-                    @include('components.social-links')
-                </div>
             </div>
             <div>
                 <h4 class="footer-col-title">{{ \App\Helpers\PortalLang::t('footer_categories') }}</h4>
@@ -372,6 +366,12 @@
                 <p style="font-size:12px; color:var(--text-muted);">
                     {{ \App\Helpers\PortalLang::t('footer_office_tagline') }}
                 </p>
+                @if(collect($socialLinks ?? [])->isNotEmpty())
+                    <div class="footer-social">
+                        <div class="footer-social-title">{{ \App\Helpers\PortalLang::t('follow_us') }}</div>
+                        @include('components.social-links')
+                    </div>
+                @endif
             </div>
         </div>
         <div class="footer-bottom">

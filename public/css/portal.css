@@ -1076,6 +1076,17 @@ body.dark-theme .trending-tag:hover {
     color: #ffffff;
     padding-left: 3px;
 }
+.footer-social {
+    margin-top: 18px;
+}
+.footer-social-title {
+    margin-bottom: 10px;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
 .footer-bottom {
     max-width: var(--max-w);
     margin: 44px auto 0;
@@ -1513,12 +1524,36 @@ body.dark-theme #backToTopBtn {
         font-size: 10px;
         letter-spacing: 1.5px;
     }
+    /* Brand and office span the full width; the two link lists sit side by side */
     .footer-inner {
-        grid-template-columns: 1fr;
-        gap: 28px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px 20px;
+    }
+    .footer-inner > :first-child,
+    .footer-inner > :last-child {
+        grid-column: 1 / -1;
     }
     .site-footer {
-        padding: 36px 0 24px;
+        padding: 36px 16px 24px;
+    }
+    .footer-desc {
+        max-width: none;
+    }
+    .footer-link-list {
+        gap: 2px;
+    }
+    .footer-link-list a {
+        display: block;
+        padding: 6px 0;
+    }
+    .footer-social .social-icon-btn {
+        width: 40px;
+        height: 40px;
+    }
+    /* Space on the right keeps the text clear of the back-to-top button */
+    .footer-bottom {
+        margin-top: 28px;
+        padding: 20px 56px 0 0;
     }
     .modal-search-box {
         margin: 20px 12px;

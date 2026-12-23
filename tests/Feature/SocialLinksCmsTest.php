@@ -159,6 +159,7 @@ class SocialLinksCmsTest extends TestCase
         $response->assertDontSee('https://facebook.com/adivasi_inactive', false);
         $response->assertDontSee('Inactive FB');
         $response->assertSee('social-links-header', false);
+        $response->assertSee('footer-social', false);
     }
 
     public function test_social_icons_are_hidden_until_a_link_is_active(): void
@@ -169,6 +170,7 @@ class SocialLinksCmsTest extends TestCase
 
         $this->get('/')
             ->assertStatus(200)
-            ->assertDontSee('social-icon-btn', false);
+            ->assertDontSee('social-icon-btn', false)
+            ->assertDontSee('footer-social', false);
     }
 }
