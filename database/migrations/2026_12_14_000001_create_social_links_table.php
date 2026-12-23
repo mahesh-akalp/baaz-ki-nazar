@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name', 100);
             $table->string('url', 2048);
             $table->integer('order_index')->default(0);
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(false);
             $table->timestamps();
         });
 
@@ -29,7 +29,7 @@ return new class extends Migration
                 'name' => 'Instagram',
                 'url' => 'https://www.instagram.com/dalitsamacharin/',
                 'order_index' => 1,
-                'is_active' => true,
+                'is_active' => false,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
@@ -38,7 +38,7 @@ return new class extends Migration
                 'name' => 'Facebook',
                 'url' => 'https://www.facebook.com/dalitsamchar',
                 'order_index' => 2,
-                'is_active' => true,
+                'is_active' => false,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
@@ -47,7 +47,7 @@ return new class extends Migration
                 'name' => 'YouTube',
                 'url' => 'https://www.youtube.com/@DalitSamachar',
                 'order_index' => 3,
-                'is_active' => true,
+                'is_active' => false,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
@@ -56,7 +56,7 @@ return new class extends Migration
                 'name' => 'X (Twitter)',
                 'url' => 'https://x.com/DalitSamachar',
                 'order_index' => 4,
-                'is_active' => true,
+                'is_active' => false,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],

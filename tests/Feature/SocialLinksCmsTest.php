@@ -158,5 +158,17 @@ class SocialLinksCmsTest extends TestCase
         $response->assertSee('Active Insta');
         $response->assertDontSee('https://facebook.com/adivasi_inactive', false);
         $response->assertDontSee('Inactive FB');
+        $response->assertSee('social-links-header', false);
+    }
+
+    public function test_social_icons_are_hidden_until_a_link_is_active(): void
+    {
+        // The links added by the migration start as inactive
+        $this->assertGreaterThan(0, SocialLink::count());
+        $this->assertSame(0, SocialLink::where('is_active', true)->count());
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertDontSee('social-icon-btn', false);
     }
 }

@@ -83,6 +83,9 @@
             </div>
 
             <div class="top-bar-right">
+                <!-- Date & Time (desktop) -->
+                <time class="header-datetime top-bar-datetime" data-live-datetime="long"></time>
+
                 <!-- Language Selector -->
                 <div class="lang-select-wrap">
                     <button class="lang-btn" id="langToggleBtn" type="button" aria-label="Select Language">
@@ -113,15 +116,14 @@
                 <!-- Staff Controls (if logged in) -->
                 @auth
                     <div class="lang-select-wrap">
-                        <button class="top-login-btn" id="userMenuBtn" type="button" style="background:rgba(255,255,255,0.08); cursor:pointer;">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <button class="profile-icon-btn" id="userMenuBtn" type="button" title="{{ Auth::user()->name }}" aria-label="{{ Auth::user()->name }}" aria-haspopup="true" aria-expanded="false">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="8" r="5"></circle>
                                 <path d="M20 21a8 8 0 0 0-16 0"></path>
                             </svg>
-                            <span>{{ Auth::user()->name }}</span>
-                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                         </button>
-                        <div class="lang-dropdown" id="userDropdownMenu" style="min-width:160px;">
+                        <div class="lang-dropdown" id="userDropdownMenu" style="min-width:170px;">
+                            <div class="profile-menu-name">{{ Auth::user()->name }}</div>
                             <a href="{{ url('/admin') }}" style="display:flex; align-items:center; gap:8px;">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
                                 <span>{{ \App\Helpers\PortalLang::t('staff_cms') }}</span>
@@ -143,10 +145,9 @@
     <!-- 2. MASTHEAD -->
     <header class="masthead">
         <div class="masthead-inner">
-            <!-- Left: Date & Weather -->
+            <!-- Left: Social icons (active links from the admin panel) -->
             <div class="masthead-left">
-                <span class="masthead-date" id="current-date"></span>
-                <span class="masthead-date" id="current-time"></span>
+                @include('components.social-links', ['class' => 'social-links-header'])
             </div>
 
             <!-- Center: Logo & Tagline -->
@@ -159,6 +160,8 @@
                     <span class="tagline-text">{{ \App\Helpers\PortalLang::t('tagline') }}</span>
                     <span class="tagline-rule"></span>
                 </div> -->
+                <!-- Date & Time (mobile & tablet) -->
+                <time class="header-datetime masthead-datetime" data-live-datetime="short"></time>
             </div>
 
             <!-- Right: Search Button & Mobile Toggle -->
@@ -599,11 +602,19 @@
         if (userBtn && userDropdown) {
             userBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                userDropdown.classList.toggle('show');
+                if (langDropdown) langDropdown.classList.remove('show');
+                const isOpen = userDropdown.classList.toggle('show');
+                userBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             });
-            document.addEventListener('click', () => {
+            const closeUserMenu = () => {
                 userDropdown.classList.remove('show');
+                userBtn.setAttribute('aria-expanded', 'false');
+            };
+            document.addEventListener('click', closeUserMenu);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeUserMenu();
             });
+            if (langBtn) langBtn.addEventListener('click', closeUserMenu);
         }
 
         // 5. Command Search Modal (Ctrl+K / Cmd+K)
@@ -708,30 +719,29 @@
         });
 
         document.addEventListener('DOMContentLoaded', function () {
-            const dateElement = document.getElementById('current-date');
-            const timeElement = document.getElementById('current-time');
+            const elements = document.querySelectorAll('[data-live-datetime]');
+            if (!elements.length) return;
 
-            if (!dateElement || !timeElement) return;
+            const locale = document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN';
+            const timeZone = 'Asia/Kolkata';
+            const dateFormats = {
+                long: new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone }),
+                short: new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'short', timeZone })
+            };
+            const timeFormat = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: true, timeZone });
 
-            const now = new Date();
+            function renderDateTime() {
+                const now = new Date();
+                const time = timeFormat.format(now);
+                elements.forEach((el) => {
+                    el.dateTime = now.toISOString();
+                    el.textContent = dateFormats[el.dataset.liveDatetime].format(now) + ' | ' + time;
+                });
+                // Run again when the next minute starts
+                setTimeout(renderDateTime, 60000 - (Date.now() % 60000) + 50);
+            }
 
-            const date = new Intl.DateTimeFormat('hi-IN', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                timeZone: 'Asia/Kolkata'
-            }).format(now);
-
-            const time = new Intl.DateTimeFormat('en-IN', {
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true,
-                timeZone: 'Asia/Kolkata'
-            }).format(now);
-
-            dateElement.textContent = date;
-            timeElement.textContent = time;
+            renderDateTime();
         });
     </script>
 

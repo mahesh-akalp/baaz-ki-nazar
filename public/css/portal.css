@@ -279,6 +279,25 @@ body.dark-theme .top-bar {
     white-space: nowrap;
     flex-shrink: 0;
 }
+/* Date & time on one line: black bar on desktop, beside the logo on smaller screens */
+.header-datetime {
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.top-bar-datetime {
+    color: var(--topbar-text);
+    font-size: 12px;
+}
+.masthead-datetime {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #161616;
+}
+body.dark-theme .masthead-datetime {
+    color: #F8FAFC;
+}
 .lang-select-wrap {
     position: relative;
 }
@@ -345,19 +364,35 @@ body.dark-theme .top-bar {
     background: rgba(255, 255, 255, 0.22);
     border-color: rgba(255, 255, 255, 0.45);
 }
-.top-login-btn {
-    color: #ffffff;
+/* Staff profile icon (logged-in staff only) */
+.profile-icon-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font-size: 12px;
-    padding: 4px 8px;
-    border-radius: var(--radius-sm);
-    transition: background 0.2s;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: var(--brand-color);
+    color: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.2s;
 }
-.top-login-btn:hover {
-    background: rgba(255,255,255,0.08);
+.profile-icon-btn:hover,
+.profile-icon-btn[aria-expanded="true"] {
+    border-color: #ffffff;
+}
+.profile-menu-name {
+    max-width: 220px;
+    padding: 6px 14px 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* ================= 2. MASTHEAD ================= */
@@ -409,15 +444,6 @@ body.dark-theme .masthead-inner::before {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-left: clamp(20px, 3vw, 48px);
-}
-.masthead-date {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    color: #161616;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
 }
 .masthead-weather {
     font-size: 12px;
@@ -427,10 +453,6 @@ body.dark-theme .masthead-inner::before {
     align-items: center;
     gap: 6px;
     text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
-}
-body.dark-theme .masthead-date {
-    color: #F8FAFC;
-    text-shadow: 0 0 12px rgba(13, 13, 13, 0.95), 0 1px 3px rgba(0, 0, 0, 0.95);
 }
 body.dark-theme .masthead-weather {
     color: #E2E8F0;
@@ -445,6 +467,7 @@ body.dark-theme .masthead-weather {
 }
 .brand-logo-wrap {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 8px;
     text-decoration: none;
@@ -565,7 +588,6 @@ body.dark-theme .search-pill-btn {
     color: var(--text-main);
 }
 
-body.light-theme .masthead-date,
 body.light-theme .masthead-weather {
     color: #161616;
 }
@@ -1102,6 +1124,23 @@ body.dark-theme .trending-tag:hover {
     color: #ffffff;
 }
 
+.social-links-header .social-icon-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(225, 6, 0, 0.24);
+    color: #161616;
+}
+body.dark-theme .social-links-header .social-icon-btn {
+    background: rgba(22, 22, 22, 0.92);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #F8FAFC;
+}
+.social-links-header .social-icon-btn:hover,
+body.dark-theme .social-links-header .social-icon-btn:hover {
+    background: var(--brand-color);
+    border-color: var(--brand-color);
+    color: #ffffff;
+}
+
 /* ================= 7. COMMAND SEARCH MODAL (Ctrl+K) ================= */
 .search-modal-overlay {
     position: fixed;
@@ -1272,9 +1311,17 @@ body.dark-theme #backToTopBtn {
     }
     .masthead-center {
         min-width: 0;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
         text-align: left;
         padding-left: clamp(10px, 3.5vw, 22px);
+    }
+    .top-bar-datetime {
+        display: none;
+    }
+    .masthead-datetime {
+        display: block;
     }
     .tagline-container {
         justify-content: flex-start;
@@ -1680,6 +1727,7 @@ body.dark-theme .portal-toast {
 
 .brand-logo-img { height: 88px; width: 88px; border-radius: 50%; object-fit: cover; display: block; }
 @media (max-width: 768px) { .brand-logo-img { height: 60px; width: 60px; } }
+@media (max-width: 350px) { .masthead-datetime { font-size: 10px; } }
 
 /* "More" menu */
 button.nav-item-link {
