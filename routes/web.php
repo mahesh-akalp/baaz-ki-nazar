@@ -15,8 +15,15 @@ Route::get('/videos', [PortalController::class, 'videos'])->name('videos');
 Route::view('/epaper', 'portal.epaper')->name('epaper');
 
 // Specialized Public Sections
-Route::get('/elections', [PortalController::class, 'elections'])->name('elections');
-Route::get('/sports', [PortalController::class, 'sports'])->name('sports');
+// The public /elections and /sports pages are turned off because they show made-up results.
+// To turn them back on:
+//   1. Replace the made-up numbers in PortalController (elections, sports) and in
+//      portal/elections.blade.php and portal/sports.blade.php with real data.
+//   2. Uncomment the two routes below.
+//   3. Restore the links marked "Election page link" and "Elections and sports links"
+//      in layouts/portal.blade.php.
+// Route::get('/elections', [PortalController::class, 'elections'])->name('elections');
+// Route::get('/sports', [PortalController::class, 'sports'])->name('sports');
 Route::get('/fact-check', [PortalController::class, 'factChecks'])->name('fact-check');
 
 // Interactive Public Actions (Share, Comment, Breaking News, TTS Audio, Live Stats)

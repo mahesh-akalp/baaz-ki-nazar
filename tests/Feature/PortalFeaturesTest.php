@@ -18,18 +18,35 @@ class PortalFeaturesTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_elections_dashboard_loads_successfully()
+    // Both pages are off until they have real data (see routes/web.php).
+    public function test_elections_and_sports_pages_are_turned_off()
     {
-        $response = $this->get('/elections?lang=en');
-        $response->assertStatus(200);
-        $response->assertSee('Election Standings');
+        foreach (['/elections', '/sports'] as $url) {
+            foreach (['en', 'hi'] as $lang) {
+                $this->get("{$url}?lang={$lang}")
+                    ->assertStatus(404)
+                    ->assertSee('Page not found');
+            }
+        }
     }
 
-    public function test_sports_dashboard_loads_successfully()
+    public function test_menu_works_without_elections_and_sports_pages()
     {
-        $response = $this->get('/sports?lang=en');
-        $response->assertStatus(200);
-        $response->assertSee('Match Centre');
+        // Without categories in the database the layout uses its default menu.
+        $this->get('/')->assertStatus(200)
+            ->assertDontSee(url('/elections') . '"', false)
+            ->assertDontSee(url('/sports') . '"', false);
+
+        $politics = Category::create(['name' => 'Politics', 'slug' => 'politics', 'order_index' => 1, 'is_active' => true]);
+        $politics->subCategories()->create(['name' => 'Parliament', 'slug' => 'parliament', 'is_active' => true]);
+        Category::create(['name' => 'Sports', 'slug' => 'sports', 'order_index' => 2, 'is_active' => true]);
+
+        $this->get('/')->assertStatus(200)
+            ->assertSee(route('fact-check'), false)
+            ->assertDontSee(url('/elections') . '"', false)
+            ->assertDontSee(url('/sports') . '"', false);
+
+        $this->get('/category/sports')->assertStatus(200);
     }
 
     public function test_fact_check_desk_loads_successfully()

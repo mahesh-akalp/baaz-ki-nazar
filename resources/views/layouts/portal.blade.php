@@ -239,7 +239,7 @@
                         $hasSub = $activeSubs->isNotEmpty();
                         $isActive = ($currSlug === $catItem->slug);
                         $catName = $catItem->display_name ?? \App\Helpers\PortalLang::categoryName($catItem->slug, $catItem->name);
-                        $ddCount = $activeSubs->count() + ($catItem->slug === 'politics' ? 2 : 0);
+                        $ddCount = $activeSubs->count() + ($catItem->slug === 'politics' ? 1 : 0);
                     @endphp
                     @if($hasSub)
                         <div class="nav-item-wrap">
@@ -251,7 +251,7 @@
                                 <a href="{{ route('category.show', $catItem->slug) }}" class="dd-head">{{ $catName }}</a>
                                 <div class="dd-grid">
                                     @if($catItem->slug === 'politics')
-                                        <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a>
+                                        {{-- Election page link (page is off, see routes/web.php): <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a> --}}
                                         <a href="{{ route('fact-check') }}">{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</a>
                                     @endif
                                     @foreach($activeSubs as $sub)
@@ -276,7 +276,7 @@
                             </a>
                             <div class="nav-dropdown-menu">
                                 <a href="{{ route('category.show', 'politics') }}">{{ \App\Helpers\PortalLang::t('nav_national_regional') }}</a>
-                                <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a>
+                                {{-- Election page link (page is off, see routes/web.php): <a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a> --}}
                                 <a href="{{ route('fact-check') }}">{{ \App\Helpers\PortalLang::t('nav_fact_check_desk') }}</a>
                             </div>
                         </div>
@@ -351,9 +351,10 @@
             <div>
                 <h4 class="footer-col-title">{{ \App\Helpers\PortalLang::t('footer_quick_links') }}</h4>
                 <ul class="footer-link-list">
-                    <!-- <li><a href="{{ route('videos') }}">{{ \App\Helpers\PortalLang::t('nav_videos') }}</a></li>
+                    <!-- <li><a href="{{ route('videos') }}">{{ \App\Helpers\PortalLang::t('nav_videos') }}</a></li> -->
+                    {{-- Elections and sports links (pages are off, see routes/web.php):
                     <li><a href="{{ route('elections') }}">{{ \App\Helpers\PortalLang::t('nav_live_elections') }}</a></li>
-                    <li><a href="{{ route('sports') }}">{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</a></li> -->
+                    <li><a href="{{ route('sports') }}">{{ \App\Helpers\PortalLang::t('nav_live_sports') }}</a></li> --}}
                     <li><a href="{{ route('login') }}">{{ \App\Helpers\PortalLang::t('staff_editor_login') }}</a></li>
                 </ul>
             </div>
