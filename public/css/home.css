@@ -46,26 +46,6 @@ body.light-theme {
     .tech-container { padding: 0; }
 }
 
-/* Cyber Glow & Glassmorphism */
-.cyber-card {
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-surface-border);
-    border-radius: var(--ds-radius-md);
-    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-}
-body.dark-theme .cyber-card {
-    background: rgba(22, 22, 22, 0.88);
-    backdrop-filter: blur(12px);
-    border-color: rgba(255, 255, 255, 0.08);
-}
-.cyber-card:hover {
-    border-color: rgba(225, 6, 0, 0.4);
-    box-shadow: 0 12px 32px -8px var(--ds-crimson-glow);
-    transform: translateY(-3px);
-}
-
 .cyber-badge {
     display: inline-flex;
     align-items: center;
@@ -524,42 +504,7 @@ body.dark-theme .hero-compact-title a:hover {
     color: var(--ds-crimson);
 }
 
-/* ================= 3. SECTION HEADLINE BAR ================= */
-.section-headline-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid var(--ds-surface-border);
-    flex-wrap: wrap;
-    gap: 12px;
-}
-body.dark-theme .section-headline-bar {
-    border-color: rgba(255, 255, 255, 0.1);
-}
-.section-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.section-icon-box {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(225, 6, 0, 0.14);
-    color: var(--ds-crimson);
-}
-.section-title-text {
-    font-size: 22px;
-    font-weight: 850;
-    color: var(--ds-text-primary);
-    letter-spacing: -0.3px;
-    margin: 0;
-}
+/* ================= 3. SECTION ACTION LINK ================= */
 .section-action-link {
     font-size: 12.5px;
     font-weight: 800;
@@ -710,56 +655,6 @@ body.dark-theme .match-arena-box {
 body.dark-theme .scoreboard-teams-row {
     background: rgba(22, 22, 22, 0.82);
     border-color: rgba(255, 255, 255, 0.08);
-}
-
-/* ================= 4. VIRAL HEATMAP & TRENDING MATRIX ================= */
-.trending-hub-section {
-    margin-top: 36px;
-    margin-bottom: 36px;
-}
-.trending-matrix-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-}
-@media (min-width: 1024px) {
-    .trending-matrix-grid {
-        grid-template-columns: minmax(320px, 1fr) minmax(0, 1.45fr);
-    }
-}
-.trending-rank-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 16px;
-    border-radius: var(--ds-radius-sm);
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-surface-border);
-    transition: all 0.25s;
-    margin-bottom: 12px;
-}
-body.dark-theme .trending-rank-item {
-    background: rgba(22, 22, 22, 0.72);
-    border-color: rgba(255, 255, 255, 0.06);
-}
-.trending-rank-item:hover {
-    transform: translateX(6px);
-    border-color: var(--ds-crimson);
-    box-shadow: 0 8px 24px var(--ds-crimson-glow);
-}
-.rank-num-stencil {
-    font-family: ui-monospace, SFMono-Regular, monospace;
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--ds-crimson);
-    min-width: 48px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-.trending-rank-item:nth-child(n+3) .rank-num-stencil {
-    color: var(--ds-text-muted);
 }
 
 /* ================= 5. BENTO & CATEGORY DESKS ================= */
@@ -1184,7 +1079,6 @@ body.dark-theme .bento-footer {
         font-size: 12.5px;
         line-height: 1.35;
     }
-    .trending-hub-section,
     .desks-section {
         margin-top: 24px;
         margin-bottom: 24px;
@@ -1203,15 +1097,6 @@ body.dark-theme .bento-footer {
     }
     .party-stat-box {
         padding: 12px;
-    }
-    .trending-rank-item {
-        padding: 10px 12px;
-        gap: 12px;
-        border-radius: 10px;
-    }
-    .rank-num-stencil {
-        font-size: 20px;
-        min-width: 36px;
     }
     .bento-desk-grid {
         gap: 14px;

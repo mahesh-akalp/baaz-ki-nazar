@@ -81,11 +81,6 @@ class PortalController extends Controller
         }
 
         $latestNews = $published()->latest('publish_date')->take(12)->get();
-        $trendingNews = $published()->where('is_trending', true)
-            ->orderByDesc('view_count')->take(6)->get();
-        if ($trendingNews->count() < 4) {
-            $trendingNews = $published()->orderByDesc('view_count')->take(6)->get();
-        }
 
         $categories = Category::where('is_active', true)
             ->orderBy('order_index')->get();
@@ -123,21 +118,12 @@ class PortalController extends Controller
             ->latest('publish_date')
             ->first() ?? $latestNews->skip(1)->first();
 
-        $trendingLeadArticle = $trendingNews->first();
-        $trendingList = $trendingNews->skip(1)->take(5);
-        if ($trendingList->isEmpty()) {
-            $trendingList = $trendingNews;
-        }
-
         return view('portal.home', [
             'language' => $language,
             'categories' => $categories,
             'breakingNews' => $breakingNews,
             'heroNews' => $featuredNews->first() ?? $latestNews->first(),
             'latestNews' => $latestNews,
-            'trendingNews' => $trendingNews,
-            'trendingLeadArticle' => $trendingLeadArticle,
-            'trendingList' => $trendingList,
             'categoryBlocks' => $categoryBlocks,
             'cricketMatches' => CricketMatch::latest()->take(3)->get(),
             'electionResults' => ElectionResult::orderByDesc('seats_won')->take(6)->get(),
