@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AdminController;
+use App\Http\Middleware\EnsureSuperAdmin;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,8 +60,8 @@ Route::prefix('v1')->group(function () {
         Route::post('/auth/2fa/confirm', [AuthController::class, 'confirm2FA']);
         Route::post('/auth/2fa/disable', [AuthController::class, 'disable2FA']);
 
-        // Admin CMS Routes
-        Route::prefix('admin')->group(function () {
+        // Admin CMS Routes. The admin panel does not use these, so they are for Super Admins only.
+        Route::prefix('admin')->middleware(EnsureSuperAdmin::class)->group(function () {
             
             // Dashboard Stats
             Route::get('/dashboard', [AdminController::class, 'getDashboardStats']);

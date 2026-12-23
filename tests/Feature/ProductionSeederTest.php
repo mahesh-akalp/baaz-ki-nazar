@@ -42,7 +42,7 @@ class ProductionSeederTest extends TestCase
         $this->assertSame(15, SubCategory::count());
         $this->assertSame(10, Role::count());
         $this->assertCount(10, $this->permissionSlugs('super_admin'));
-        $this->assertSame(['create_news', 'edit_news'], $this->permissionSlugs('reporter'));
+        $this->assertSame(['create_news'], $this->permissionSlugs('reporter'));
 
         $admin = User::where('email', 'owner@example.test')->firstOrFail();
         $this->assertTrue($admin->hasRole('super_admin'));

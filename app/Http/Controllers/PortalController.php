@@ -13,6 +13,7 @@ use App\Models\Bookmark;
 use App\Models\Role;
 use App\Models\User;
 use App\Services\LoginLimiter;
+use App\Support\AdminAccess;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -631,7 +632,13 @@ class PortalController extends Controller
             throw ValidationException::withMessages(['email' => 'This account is currently deactivated. Please contact support.']);
         }
 
-        return redirect()->intended(route('admin.home'));
+        // Go back to the page they asked for before login, unless it is an admin page their role can't open
+        $askedFor = parse_url((string) $request->session()->get('url.intended'), PHP_URL_PATH) ?: '';
+        if (preg_match('~/admin/([^/]+)~', $askedFor, $match) && !AdminAccess::canOpen($user, $match[1])) {
+            $request->session()->forget('url.intended');
+        }
+
+        return redirect()->intended(AdminAccess::firstUrl($user) ?? route('admin.home'));
     }
 
     public function logout(Request $request)

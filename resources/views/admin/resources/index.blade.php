@@ -86,6 +86,12 @@
                             <td>@if(is_bool($cell)){{ $cell ? 'Yes' : 'No' }}@elseif(is_array($cell)){{ \Illuminate\Support\Str::limit(json_encode($cell), 120) }}@else{{ \Illuminate\Support\Str::limit((string)$cell, 180) }}@endif</td>
                         @endforeach
                         <td><div class="inline-actions">
+                            @php
+                                $isNews = $item instanceof \App\Models\News;
+                                $canChange = !$isNews || \App\Support\AdminAccess::canChangeNews(auth()->user(), $item);
+                                $canDelete = !$isNews || \App\Support\AdminAccess::canDeleteNews(auth()->user());
+                            @endphp
+                            @if($canChange)
                             <details><summary class="admin-button light" style="cursor:pointer">Edit</summary>
                                 <form method="post" action="{{ route('admin.resources.update', [$resource, $item->id]) }}" enctype="multipart/form-data" class="form-grid panel" style="min-width:min(620px,75vw)">
                                     @csrf @method('PUT')
@@ -139,7 +145,12 @@
                                     <div class="field wide"><button class="admin-button">Save changes</button></div>
                                 </form>
                             </details>
+                            @else
+                                <span class="muted">Only an editor can change this</span>
+                            @endif
+                            @if($canDelete)
                             <form method="post" action="{{ route('admin.resources.destroy', [$resource, $item->id]) }}" onsubmit="return confirm('Delete this item?')">@csrf @method('DELETE')<button class="admin-button danger">Delete</button></form>
+                            @endif
                         </div></td>
                     </tr>
                 @empty

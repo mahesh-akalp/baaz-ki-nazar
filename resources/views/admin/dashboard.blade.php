@@ -10,5 +10,5 @@
         <div class="metric">Drafts<strong>{{ $draftCount }}</strong></div>
         <div class="metric">Comments pending<strong>{{ $commentsCount }}</strong></div>
     </section>
-    <section class="panel"><h2>Newsroom</h2><p>Use the navigation to publish and manage stories, categories, contributors, media, and site settings.</p><a class="admin-button" href="{{ route('admin.resources.index', 'news') }}">Open news desk</a></section>
+    <section class="panel"><h2>Newsroom</h2><p>Use the navigation to publish and manage stories, categories, contributors, media, and site settings.</p>@if(\App\Support\AdminAccess::canOpen(auth()->user(), 'news'))<a class="admin-button" href="{{ route('admin.resources.index', 'news') }}">Open news desk</a>@endif</section>
 @endsection

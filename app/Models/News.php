@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 
 class News extends Model
 {
@@ -55,6 +56,9 @@ class News extends Model
         'fact_verdict',
         'fact_sources',
     ];
+
+    // Staff account that created the article; not shown in the public API
+    protected $hidden = ['created_by'];
 
     protected $casts = [
         'gallery_images' => 'array',
@@ -140,6 +144,10 @@ class News extends Model
 
     protected static function booted(): void
     {
+        static::creating(function (News $news) {
+            $news->created_by ??= Auth::id();
+        });
+
         static::saved(function (News $news) {
             if ($news->category_id && !$news->categories()->whereKey($news->category_id)->exists()) {
                 $news->categories()->attach($news->category_id);

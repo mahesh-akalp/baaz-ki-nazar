@@ -13,18 +13,8 @@
     <aside class="sidebar">
         <a class="admin-brand" href="{{ route('admin.home') }}">BAAZ KI NAZAR<small>Editorial CMS</small></a>
         <nav class="admin-nav" aria-label="CMS navigation">
-            @if(auth()->user()->hasRole('super_admin') || auth()->user()->hasPermission('view_analytics') || auth()->user()->hasPermission('create_news'))<a href="{{ route('admin.home') }}">Dashboard</a>@endif
-            @foreach(['news'=>'News','categories'=>'Categories','subcategories'=>'Subcategories','authors'=>'Authors','reporters'=>'Reporters','tags'=>'Tags','cricket'=>'Cricket','elections'=>'Elections','videos'=>'Videos','users'=>'Users','seo'=>'SEO','media'=>'Media','permissions'=>'Permissions','menus'=>'Menus','social-links'=>'Social Links','ads'=>'Ads','pages'=>'Pages','comments'=>'Comments'] as $path=>$label)
-                @php($requiredPermission = match($path) { 'categories', 'subcategories', 'menus', 'social-links' => 'manage_categories', 'authors', 'reporters', 'users', 'media', 'permissions' => 'manage_users', 'tags' => 'manage_tags', 'seo', 'pages' => 'manage_seo', 'ads' => 'manage_ads', 'comments' => 'view_analytics', default => 'create_news' })
-                @if(auth()->user()->hasRole('super_admin') || auth()->user()->hasPermission($requiredPermission))
-                    @if($path === 'media')
-                        <a class="{{ request()->is('admin/media') ? 'active' : '' }}" href="{{ route('admin.media') }}">{{ $label }}</a>
-                    @elseif($path === 'permissions')
-                        @if(auth()->user()->hasRole('super_admin'))<a class="{{ request()->is('admin/permissions') ? 'active' : '' }}" href="{{ route('admin.permissions') }}">{{ $label }}</a>@endif
-                    @else
-                        <a class="{{ request()->is('admin/'.$path) ? 'active' : '' }}" href="{{ route('admin.resources.index', $path) }}">{{ $label }}</a>
-                    @endif
-                @endif
+            @foreach(\App\Support\AdminAccess::menu(auth()->user()) as $path => $label)
+                <a class="{{ request()->is($path === 'dashboard' ? 'admin' : 'admin/'.$path) ? 'active' : '' }}" href="{{ \App\Support\AdminAccess::url($path) }}">{{ $label }}</a>
             @endforeach
         </nav>
         <div class="sidebar-bottom">

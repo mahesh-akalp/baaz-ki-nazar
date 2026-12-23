@@ -23,7 +23,7 @@ class CoreAccessSeeder extends Seeder
     {
         $permissions = [
             ['name' => 'Create News', 'slug' => 'create_news', 'description' => 'Create new news articles'],
-            ['name' => 'Edit News', 'slug' => 'edit_news', 'description' => 'Edit existing news articles'],
+            ['name' => 'Edit News', 'slug' => 'edit_news', 'description' => 'See and edit news from everyone. Without it, staff see only their own'],
             ['name' => 'Delete News', 'slug' => 'delete_news', 'description' => 'Delete news articles'],
             ['name' => 'Publish News', 'slug' => 'publish_news', 'description' => 'Approve and publish news articles'],
             ['name' => 'Manage Categories', 'slug' => 'manage_categories', 'description' => 'Manage categories and sub-categories'],
@@ -52,7 +52,7 @@ class CoreAccessSeeder extends Seeder
             'admin' => ['name' => 'Admin', 'description' => 'General administrative access', 'permissions' => ['create_news', 'edit_news', 'delete_news', 'publish_news', 'manage_categories', 'manage_tags', 'manage_ads', 'manage_seo', 'view_analytics']],
             'editor' => ['name' => 'Editor', 'description' => 'Review and publish content', 'permissions' => ['create_news', 'edit_news', 'delete_news', 'publish_news', 'manage_categories', 'manage_tags', 'view_analytics']],
             'sub_editor' => ['name' => 'Sub Editor', 'description' => 'Draft and edit content', 'permissions' => ['create_news', 'edit_news', 'manage_tags']],
-            'reporter' => ['name' => 'Reporter', 'description' => 'Submit field reports', 'permissions' => ['create_news', 'edit_news']],
+            'reporter' => ['name' => 'Reporter', 'description' => 'Submit field reports', 'permissions' => ['create_news']],
             'content_writer' => ['name' => 'Content Writer', 'description' => 'Write news articles', 'permissions' => ['create_news']],
             'seo_manager' => ['name' => 'SEO Manager', 'description' => 'Manage SEO metadata and keywords', 'permissions' => ['manage_seo', 'view_analytics']],
             'advertisement_manager' => ['name' => 'Advertisement Manager', 'description' => 'Manage banner and script ads', 'permissions' => ['manage_ads', 'view_analytics']],
