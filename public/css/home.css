@@ -1422,7 +1422,7 @@ body.dark-theme .hx-chip { filter: brightness(1.4); }
 }
 
 .hx-row {
-    padding: 5px 0;
+    padding: 9px 0;
     gap: 10px;
 }
 
@@ -1432,11 +1432,17 @@ body.dark-theme .hx-chip { filter: brightness(1.4); }
     border-radius: 6px;
 }
 
+/* Category and time share one line, so the button fits without making the hero taller */
 .hx-rowbody {
-    gap: 3px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 8px;
 }
 
 .hx-rowtitle {
+    grid-column: 1 / -1;
+    grid-row: 2;
     font-size: 13px;
     line-height: 1.25;
     -webkit-line-clamp: 2;
@@ -1461,16 +1467,16 @@ body.dark-theme .hx-chip { filter: brightness(1.4); }
     display: flex;
     justify-content: flex-end;
     margin: 0;
-    padding: 8px 0 10px;
+    padding: 7px 0;
 }
 
 .hx-more {
     justify-content: center;
-    padding: 8px 16px;
+    padding: 5px 14px;
     border-color: transparent;
     border-radius: 10px;
     background: var(--brand-light);
-    font-size: 13px;
+    font-size: 12.5px;
 }
 
 /* Mobile */
