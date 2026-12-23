@@ -420,6 +420,15 @@ class AdminPortalController extends Controller
                 : \App\Helpers\PortalLang::slugify($data['title']);
             $data['slug'] = $baseSlug . '-' . Str::lower(Str::random(5));
         }
+
+        if(in_array($resource, ['news', 'videos'], true) && isset($data['title'])) {
+            if($updating) {
+                // The web address is created once and never changes when a story is edited
+                unset($data['slug']);
+            } else {
+                $data['slug'] = $this->uniqueNewsSlug($data['title']);
+            }
+        }
         if ($resource === 'social-links') {
             $data['order_index'] = (int) ($data['order_index'] ?? 0);
         }
@@ -427,6 +436,26 @@ class AdminPortalController extends Controller
             return ['status' => $data['status']];
         }
         return $data;
+    }
+
+    /**
+     * Clean web address from the title. A number is added only if that address is already taken.
+     */
+    private function uniqueNewsSlug(string $title): string
+    {
+        $base = \App\Helpers\PortalLang::slugify($title);
+        $base = trim(mb_substr($base, 0, 100, 'UTF-8'), '-');
+        if ($base === '') {
+            $base = 'news-' . date('YmdHis');
+        }
+
+        $slug = $base;
+        $i = 2;
+        while (News::where('slug', $slug)->exists()) {
+            $slug = $base . '-' . $i++;
+        }
+
+        return $slug;
     }
 
     private function flushNewsCache(string $resource): void
