@@ -11,7 +11,8 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 /**
- * Required data only (no demo content). Safe to run more than once.
+ * Required data only (no demo content). Safe to run more than once:
+ * a second run adds what is missing and never changes existing records.
  * Usage: php artisan db:seed --class=ProductionSeeder --force
  */
 class ProductionSeeder extends Seeder
@@ -27,18 +28,24 @@ class ProductionSeeder extends Seeder
 
     private function seedAdmin(): void
     {
-        $email = env('ADMIN_EMAIL');
-        $password = env('ADMIN_PASSWORD');
+        // Once a super admin exists, accounts are managed in the admin panel
+        if (User::whereHas('roles', fn ($query) => $query->where('slug', 'super_admin'))->exists()) {
+            return;
+        }
+
+        // Read through config: env() returns null once the config is cached
+        $email = config('portal.admin.email');
+        $password = config('portal.admin.password');
 
         if (! $email || ! $password) {
-            throw new \RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env before running this seeder.');
+            throw new \RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env, run "php artisan config:clear", then run this seeder again.');
         }
 
         // firstOrCreate: a re-run never resets the password of an existing admin
         $user = User::firstOrCreate(
             ['email' => $email],
             [
-                'name' => env('ADMIN_NAME', 'Administrator'),
+                'name' => config('portal.admin.name'),
                 'password' => Hash::make($password),
                 'email_verified_at' => now(),
                 'is_active' => true,
@@ -74,8 +81,10 @@ class ProductionSeeder extends Seeder
         ];
 
         foreach ($pages as [$title, $slug, $content]) {
-            // firstOrCreate: edits made later in the admin panel are never overwritten
-            Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'content' => $content, 'is_active' => true]);
+            // Edits made later in the admin panel are never overwritten, including a changed slug
+            if (Page::where('slug', $slug)->orWhere('title', $title)->doesntExist()) {
+                Page::create(['slug' => $slug, 'title' => $title, 'content' => $content, 'is_active' => true]);
+            }
         }
     }
 

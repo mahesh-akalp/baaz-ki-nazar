@@ -5,10 +5,21 @@ namespace Database\Seeders;
 use App\Models\Permission;
 use App\Models\Role;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
+/**
+ * Adds missing permissions and roles only. Existing roles keep the permissions staff gave them;
+ * they only receive permissions that are new to this database.
+ */
 class CoreAccessSeeder extends Seeder
 {
     public function run(): void
+    {
+        // All or nothing: a half-finished run would leave new permissions without their roles
+        DB::transaction(fn () => $this->seedAccess());
+    }
+
+    private function seedAccess(): void
     {
         $permissions = [
             ['name' => 'Create News', 'slug' => 'create_news', 'description' => 'Create new news articles'],
@@ -24,12 +35,16 @@ class CoreAccessSeeder extends Seeder
         ];
 
         $permissionIds = [];
+        $newPermissions = [];
         foreach ($permissions as $permission) {
-            $record = Permission::updateOrCreate(
+            $record = Permission::firstOrCreate(
                 ['slug' => $permission['slug']],
                 $permission
             );
             $permissionIds[$permission['slug']] = $record->id;
+            if ($record->wasRecentlyCreated) {
+                $newPermissions[] = $permission['slug'];
+            }
         }
 
         $roles = [
@@ -46,13 +61,19 @@ class CoreAccessSeeder extends Seeder
         ];
 
         foreach ($roles as $slug => $role) {
-            $record = Role::updateOrCreate(
+            $record = Role::firstOrCreate(
                 ['slug' => $slug],
                 ['name' => $role['name'], 'description' => $role['description']]
             );
-            $record->permissions()->sync(array_map(
+
+            // A new role gets its full default set, an existing role only the new permissions
+            $toAdd = $record->wasRecentlyCreated
+                ? $role['permissions']
+                : array_intersect($role['permissions'], $newPermissions);
+
+            $record->permissions()->syncWithoutDetaching(array_map(
                 fn (string $permission) => $permissionIds[$permission],
-                $role['permissions']
+                array_values($toAdd)
             ));
         }
     }

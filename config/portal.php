@@ -1,6 +1,13 @@
 <?php
 
 return [
+    // First super admin, created by ProductionSeeder
+    'admin' => [
+        'name' => env('ADMIN_NAME', 'Administrator'),
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
     'social_links' => [
         'instagram' => [
             'label' => 'Instagram',
