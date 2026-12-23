@@ -18,6 +18,7 @@ use App\Models\CricketMatch;
 use App\Models\ElectionResult;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class PublicController extends Controller
@@ -31,7 +32,10 @@ class PublicController extends Controller
         
         // Cache homepage data for 5 minutes (invalidated when news updates)
         $data = Cache::remember("homepage_{$lang}", 300, function() use ($lang) {
-            $baseQuery = News::published()->where('language', $lang)->with(['category', 'author', 'reporter']);
+            // Lists don't need the article body. Leaving it out keeps the cached data under MySQL's
+            // max_allowed_packet; the full text comes from /news/detail/{slug}.
+            $listColumns = array_values(array_diff(Schema::getColumnListing('news'), ['full_content']));
+            $baseQuery = News::published()->select($listColumns)->where('language', $lang)->with(['category', 'author', 'reporter']);
             
             // 1. Breaking News
             $breakingNews = (clone $baseQuery)->where('is_breaking', true)->orderBy('publish_date', 'desc')->take(5)->get();
@@ -98,7 +102,8 @@ class PublicController extends Controller
             $cricketMatches = CricketMatch::orderBy('id', 'desc')->get();
             $electionResults = ElectionResult::orderBy('seats_won', 'desc')->get();
 
-            return [
+            // Cache plain arrays: serialized models are several times larger.
+            return json_decode(json_encode([
                 'breakingNews' => $breakingNews,
                 'topHeadlines' => $topHeadlines,
                 'latestNews' => $latestNews,
@@ -113,7 +118,7 @@ class PublicController extends Controller
                 'cricketMatches' => $cricketMatches,
                 'electionResults' => $electionResults,
                 'seo' => SeoSetting::where('page_type', 'homepage')->first()
-            ];
+            ]), true);
         });
 
         return response()->json($data);
