@@ -12,6 +12,7 @@ use App\Models\Page;
 use App\Models\Bookmark;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\LoginLimiter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
@@ -609,10 +610,17 @@ class PortalController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        $limiter = new LoginLimiter($request);
+        if ($wait = $limiter->start()) {
+            throw ValidationException::withMessages(['email' => LoginLimiter::message($wait)])->status(429);
+        }
+
         if (!Auth::attempt($credentials, $request->boolean('remember'))) {
+            $limiter->failed();
             throw ValidationException::withMessages(['email' => 'The provided login details are incorrect.']);
         }
 
+        $limiter->succeeded();
         $request->session()->regenerate();
         $user = Auth::user();
 

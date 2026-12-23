@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Role;
+use App\Services\LoginLimiter;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -67,13 +69,27 @@ class AuthController extends Controller
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        $user = User::where('email', $request->email)->first();
+        $limiter = new LoginLimiter($request);
+        if ($wait = $limiter->start()) {
+            $lang = $request->input('lang') === 'hi' ? 'hi' : 'en';
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json([
+                'message' => LoginLimiter::message($wait, $lang),
+                'retry_after' => $wait,
+            ], 429)->header('Retry-After', (string) $wait);
+        }
+
+        // validate() takes the same time whether or not the email exists
+        $guard = Auth::guard('web');
+        if (!$guard->validate($request->only('email', 'password'))) {
+            $limiter->failed();
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
 
+        $user = $guard->getLastAttempted();
+
         if (!$user->is_active) {
+            $limiter->succeeded();
             return response()->json(['message' => 'Your account is deactivated'], 403);
         }
 
@@ -92,10 +108,12 @@ class AuthController extends Controller
 
             // Verify mock code (default to '123456' for ease of development)
             if ($request->two_factor_code !== '123456') {
+                $limiter->failed();
                 return response()->json(['message' => 'Invalid two factor authentication code'], 401);
             }
         }
 
+        $limiter->succeeded();
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
